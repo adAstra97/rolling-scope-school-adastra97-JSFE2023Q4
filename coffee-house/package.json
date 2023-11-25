@@ -1,14 +1,18 @@
 {
   "name": "coffee-house",
   "private": true,
+  "homepage": "https://rolling-scopes-school.github.io/adastra97-JSFE2023Q4/coffee-house",
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "predeploy" : "npm run build",
+    "deploy" : "gh-pages -d dist"
   },
   "devDependencies": {
+    "gh-pages": "^6.1.0",
     "sass": "^1.69.5",
     "vite": "^5.0.0"
   },
