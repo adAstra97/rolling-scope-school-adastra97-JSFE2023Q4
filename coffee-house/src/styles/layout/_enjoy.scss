@@ -1,0 +1,33 @@
+.enjoy {
+   background-image: url('/src/assets/images/img-hero.png');
+   background-repeat: no-repeat;
+   background-size: cover;
+   background-position: center;
+   border-radius: 40px;
+   padding: 100px 100px;
+   margin-bottom: 100px;
+
+   &__content {
+      max-width: 530px;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+   }
+
+   &__title {
+      @include font(600, 7.2rem, 1.05);
+      color: $text-light;
+      margin: 0;
+      user-select: none;
+
+      em {
+         color: $text-accent;
+      }
+   }
+
+   &__text {
+      @include font(400, 1.6rem, 1.5);
+      color: $text-light;
+      margin: 0;
+   }
+}

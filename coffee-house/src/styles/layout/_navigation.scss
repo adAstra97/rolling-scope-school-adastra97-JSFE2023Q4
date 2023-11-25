@@ -1,0 +1,12 @@
+.nav {
+   list-style: none;
+   display: flex;
+   gap: 40px;
+   align-items: center;
+   margin-right: 40px;
+   margin-top: 5px;
+
+   &__link {
+      display: inline-block;
+   }
+}

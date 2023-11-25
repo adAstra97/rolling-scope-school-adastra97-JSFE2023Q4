@@ -1,0 +1,85 @@
+.footer {
+   background-color: $background-container;
+   border-radius: 40px;
+   padding: 100px;
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   gap: 100px;
+
+   &__left {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+      flex: 1;
+
+      h2 {
+         color: $text-light;
+      }
+   }
+
+   &__right {
+      flex: 1;
+
+      h3 {
+         @include font(600, 2.4rem, 1.25);
+         color: $text-light;
+         margin: 0;
+         margin-bottom: 40px;
+      }
+   }
+
+   &__links {
+      display: flex;
+      gap: 12px;
+
+      > a {
+         width: 60px;
+         height: 60px;
+         border: 1px solid $border-light;
+         border-radius: 50%;
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         background-color: transparent;
+         transition: .7s ease;
+
+         svg path {
+            transition: .7s ease;
+         }
+
+         &:hover {
+            background-color: $background-body;
+
+            svg path {
+               stroke: $text-dark;
+            }
+         }
+      }
+   }
+
+   &__contacts {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      gap: 16px;
+   }
+
+   &__contact {
+      @include font(600, 1.6rem, 1.5);
+      color: $text-light;
+
+      &.link {
+         color: $text-light;
+
+         &::after {
+            background: $text-light;
+         }
+      }
+
+      img {
+         margin-right: 5px;
+      }
+   }
+}

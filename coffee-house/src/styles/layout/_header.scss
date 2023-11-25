@@ -1,0 +1,13 @@
+.header {
+   margin-bottom: 18px;
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+
+   &__menu {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      margin-bottom: 5px;
+   }
+}

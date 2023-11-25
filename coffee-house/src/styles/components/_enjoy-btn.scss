@@ -1,0 +1,37 @@
+.enjoy__btn {
+   @include font(600, 1.6rem, 1.5);
+   display: block;
+   color: $text-dark;
+   width: 200px;
+   min-height: 64px;
+   background-color: $background-body;
+   border-radius: 100px;
+   position: relative;
+
+   span {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      margin: 0;
+      padding: 0;
+      transition: .6s ease;
+   }
+
+   img {
+      position: absolute;
+      top: 50%;
+      right: 30%;
+      transform: translateY(-50%);
+      opacity: 0;
+      transition: .6s ease;
+   }
+
+   &:hover span {
+      left: 44%;
+   }
+
+   &:hover img {
+      opacity: 1;
+   }
+}

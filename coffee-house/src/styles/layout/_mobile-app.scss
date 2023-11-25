@@ -1,0 +1,28 @@
+.mobile-app {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   margin-bottom: 95px;
+
+   &__content {
+      display: flex;
+      flex-direction: column;
+      max-width: 630px;
+   }
+
+   &__text {
+      @include font(400, 1.6rem, 1.5);
+      margin: 40px 0;
+   }
+
+   &__btns {
+      display: flex;
+      gap: 20px;
+   }
+
+   &__image {
+      img {
+         max-width: 100%;
+      }
+   }
+}
