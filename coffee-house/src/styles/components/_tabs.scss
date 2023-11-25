@@ -31,6 +31,7 @@
    &.active {
       background-color: $background-container;
       color: $text-light;
+      cursor: default;
 
       .tab__img {
          background-color: $background-body;

@@ -21,4 +21,21 @@
       left: 0;
       opacity: 1;
    }
+
+   &.active {
+      user-select: none;
+
+      &::after {
+         content: "";
+         position: absolute;
+         bottom: -5px;
+         left: 0;
+         display: block;
+         height: 2px;
+         width: 100%;
+         background: $text-dark;
+         opacity: 1;
+         transition: none;
+      }
+   }
 }
