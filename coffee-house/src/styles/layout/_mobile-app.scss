@@ -4,6 +4,10 @@
    justify-content: space-between;
    margin-bottom: 95px;
 
+   @media (max-width: $point990) {
+      gap: 50px;
+   }
+
    &__content {
       display: flex;
       flex-direction: column;

@@ -6,6 +6,10 @@
    margin-right: 40px;
    margin-top: 5px;
 
+   @media (max-width: $point990) {
+      gap: 3rem;
+   }
+
    &__link {
       display: inline-block;
    }

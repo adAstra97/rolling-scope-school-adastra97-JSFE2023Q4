@@ -47,3 +47,11 @@ h2 {
       color: $text-accent;
    }
 }
+
+.no-scroll {
+   overflow: hidden;
+}
+
+.visible-menu {
+   transform: translateX(0) !important;
+}
