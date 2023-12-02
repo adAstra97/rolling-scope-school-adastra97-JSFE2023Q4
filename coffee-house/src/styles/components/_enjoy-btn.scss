@@ -48,7 +48,7 @@
       }
    }
 
-   @media (hover: hover) {
+   @media (hover: hover) and (pointer: fine) {
       &:hover span {
          left: 44%;
       }
