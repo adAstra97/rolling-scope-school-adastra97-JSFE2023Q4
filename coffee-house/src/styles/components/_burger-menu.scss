@@ -5,6 +5,8 @@
    position: relative;
    width: 44px;
    height: 44px;
+   background-color: transparent;
+   cursor: pointer;
 
    @media (max-width: $point768) {
       display: flex;

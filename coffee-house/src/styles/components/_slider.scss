@@ -4,6 +4,14 @@
    align-items: center;
    justify-content: space-between;
 
+   @media (max-width: $point715) {
+      justify-content: center;
+   }
+
+   @media (max-width: $point380) {
+      margin: 0 0 25px;
+   }
+
    &__prev, &__next {
       width: 60px;
       height: 60px;
@@ -17,15 +25,21 @@
       justify-content: center;
       margin-top: -15px;
 
+      @media (max-width: $point715) {
+         display: none;
+      }
+
       svg path {
          transition: .7s ease;
       }
 
-      &:hover {
-         background-color: $background-container;
+      @media (hover: hover) {
+         &:hover {
+            background-color: $background-container;
 
-         svg path {
-            stroke: $text-light;
+            svg path {
+               stroke: $text-light;
+            }
          }
       }
    }
@@ -44,6 +58,10 @@
       img {
          margin-bottom: 20px;
          max-width: 100%;
+
+         @media (max-width: $point380) {
+            margin-bottom: 15px;
+         }
       }
 
       span {

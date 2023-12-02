@@ -4,6 +4,10 @@
    align-items: center;
    justify-content: center;
    margin-bottom: 38px;
+
+   @media (max-width: $point380) {
+      gap: 8px;
+   }
 }
 
 .tab {
@@ -20,12 +24,14 @@
    transition: .6s ease;
    user-select: none;
 
-   &:hover {
-      background-color: $background-container;
-      color: $text-light;
-
-      .tab__img {
-         background-color: $background-body;
+   @media (hover: hover) {
+      &:hover {
+         background-color: $background-container;
+         color: $text-light;
+   
+         .tab__img {
+            background-color: $background-body;
+         }
       }
    }
 

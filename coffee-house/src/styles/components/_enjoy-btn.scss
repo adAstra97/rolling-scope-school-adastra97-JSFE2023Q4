@@ -48,11 +48,13 @@
       }
    }
 
-   &:hover span {
-      left: 44%;
-   }
+   @media (hover: hover) {
+      &:hover span {
+         left: 44%;
+      }
 
-   &:hover img {
-      opacity: 1;
+      &:hover img {
+         opacity: 1;
+      }
    }
 }

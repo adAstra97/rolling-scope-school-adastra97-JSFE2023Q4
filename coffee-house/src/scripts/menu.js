@@ -1,7 +1,13 @@
 import '../styles/main.scss';
 
-import { showMenu } from './render-menu';
 import { toggleBurgerMenu } from './burger-menu';
+import { showMenu } from './render-menu';
+import { loadingMenu } from './loading-menu';
 
-showMenu();
-toggleBurgerMenu();
+const runCode = async () => {
+   await toggleBurgerMenu();
+   await showMenu();
+   await loadingMenu();
+};
+
+runCode();

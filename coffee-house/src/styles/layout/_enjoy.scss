@@ -11,6 +11,10 @@
       padding: 100px 60px;
    }
 
+   @media (max-width: $point500) {
+      padding: 60px 16px;
+   }
+
    &__content {
       max-width: 530px;
       display: flex;
@@ -23,6 +27,10 @@
       color: $text-light;
       margin: 0;
       user-select: none;
+
+      @media (max-width: $point715) {
+         @include font(600, 4.2rem, 1.15);
+      }
 
       em {
          color: $text-accent;

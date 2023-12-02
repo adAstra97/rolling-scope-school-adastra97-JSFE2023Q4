@@ -16,10 +16,12 @@
       transition: width .7s ease, left .7s ease, opacity .7s ease;
    }
 
-   &:hover::after {
-      width: 100%;
-      left: 0;
-      opacity: 1;
+   @media (hover: hover) {
+      &:hover::after {
+         width: 100%;
+         left: 0;
+         opacity: 1;
+      }
    }
 
    &.active {

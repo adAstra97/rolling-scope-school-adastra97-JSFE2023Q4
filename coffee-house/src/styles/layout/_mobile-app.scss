@@ -8,10 +8,24 @@
       gap: 50px;
    }
 
+   @media (max-width: $point768) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 100px;
+   }
+
+   @media (max-width: $point500) {
+      gap: 40px;
+   }
+
    &__content {
       display: flex;
       flex-direction: column;
       max-width: 630px;
+
+      @media (max-width: $point768) {
+         max-width: none;
+      }
    }
 
    &__text {
@@ -22,9 +36,17 @@
    &__btns {
       display: flex;
       gap: 20px;
+
+      @media (max-width: $point500) {
+         flex-direction: column;
+      }
    }
 
    &__image {
+      @media (max-width: $point768) {
+         align-self: center;
+      }
+
       img {
          max-width: 100%;
       }

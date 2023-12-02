@@ -25,6 +25,10 @@ a {
       max-width: 1440px;
       margin: 0 auto;
       padding: 0 39px;
+
+      @media (max-width: $point500) {
+         padding: 0 15px;
+      }
    }
 
    .wrapper {
@@ -43,6 +47,10 @@ h2 {
    color: $text-dark;
    margin: 0;
 
+   @media (max-width: $point715) {
+      @include font(600, 3.2rem, 1.25);
+   }
+
    em {
       color: $text-accent;
    }
@@ -54,4 +62,8 @@ h2 {
 
 .visible-menu {
    transform: translateX(0) !important;
+}
+
+.hidden {
+   display: none !important;
 }
