@@ -7,6 +7,20 @@
    align-items: center;
    gap: 100px;
 
+   @media (max-width: $point1070) {
+      padding: 100px 60px;
+   }
+
+   @media (max-width: $point990) {
+      flex-direction: column;
+      align-items: flex-start;
+   }
+
+   @media (max-width: $point500) {
+      padding: 60px 16px;
+      gap: 40px;
+   }
+
    &__left {
       display: flex;
       flex-direction: column;
@@ -48,11 +62,13 @@
             transition: .7s ease;
          }
 
-         &:hover {
-            background-color: $background-body;
-
-            svg path {
-               stroke: $text-dark;
+         @media (hover: hover) {
+            &:hover {
+               background-color: $background-body;
+   
+               svg path {
+                  stroke: $text-dark;
+               }
             }
          }
       }

@@ -14,12 +14,14 @@
       transition: .7s ease;
    }
 
-   &:hover {
-      background-color: $background-container;
-      color: $text-light;
+   @media (hover: hover) {
+      &:hover {
+         background-color: $background-container;
+         color: $text-light;
 
-      svg path {
-         fill: $text-light;
+         svg path {
+            fill: $text-light;
+         }
       }
    }
 

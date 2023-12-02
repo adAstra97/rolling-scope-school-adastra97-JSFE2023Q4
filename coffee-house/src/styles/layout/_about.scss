@@ -8,6 +8,10 @@
    &__images {
       display: flex;
       gap: 40px;
+
+      @media (max-width: $point768) {
+         flex-direction: column;
+      }
    }
 
    &__left, &__right {
@@ -21,6 +25,11 @@
       border-radius: 20px;
       max-height: 590px;
 
+      @media (max-width: $point768) {
+         height: 590px;
+         max-height: none;
+      }
+
       img {
          max-width: 660px;
          width: 100%;
@@ -29,13 +38,34 @@
          transform: scale(1.1);
          transition: transform .6s ease;
 
-         &:hover {
-            transform: scale(1);
+         @media (max-width: $point768) {
+            max-width: 100%;
+            object-position: 0px -48px;
+            object-fit: cover;
+            transform: scale(1.06);
+         }
+
+         @media (max-width: $point715) {
+            object-position: unset;
+         }
+
+         @media (max-width: $point380) {
+            transform: scale(1.23);
+         }
+
+         @media (hover: hover) {
+            &:hover {
+               transform: scale(1);
+            }
          }
       }
 
       &.small {
          max-height: 430px;
+
+         @media (max-width: $point768) {
+            display: none;
+         }
       }
    }
 }
