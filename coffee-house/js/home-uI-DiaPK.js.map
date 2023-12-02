@@ -1,1 +1,0 @@
-{"version":3,"file":"home-uI-DiaPK.js","sources":["../../src/scripts/main.js"],"sourcesContent":["import '../styles/main.scss';\r\n\r\nimport { toggleBurgerMenu } from './burger-menu';\r\n\r\ntoggleBurgerMenu();"],"names":["toggleBurgerMenu"],"mappings":"8CAIAA,EAAkB"}
