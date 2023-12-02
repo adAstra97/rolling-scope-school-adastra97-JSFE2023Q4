@@ -16,7 +16,7 @@
       transition: width .7s ease, left .7s ease, opacity .7s ease;
    }
 
-   @media (hover: hover) {
+   @media (hover: hover) and (pointer: fine) {
       &:hover::after {
          width: 100%;
          left: 0;

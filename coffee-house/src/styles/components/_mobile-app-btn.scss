@@ -14,7 +14,7 @@
       transition: .7s ease;
    }
 
-   @media (hover: hover) {
+   @media (hover: hover) and (pointer: fine) {
       &:hover {
          background-color: $background-container;
          color: $text-light;
