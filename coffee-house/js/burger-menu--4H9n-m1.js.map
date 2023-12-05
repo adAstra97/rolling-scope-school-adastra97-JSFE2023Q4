@@ -1,1 +1,0 @@
-{"version":3,"file":"burger-menu--4H9n-m1.js","sources":["../../src/scripts/burger-menu.js"],"sourcesContent":["export const toggleBurgerMenu = () => {\r\n   console.log('burger');\r\n}"],"names":["toggleBurgerMenu"],"mappings":"ssBAAY,MAACA,EAAmB,IAAM,CACnC,QAAQ,IAAI,QAAQ,CACvB"}
