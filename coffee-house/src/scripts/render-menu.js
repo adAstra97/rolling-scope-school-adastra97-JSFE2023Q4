@@ -9,7 +9,7 @@ const changeCategory = (parent, menu, category = 'coffee') => {
                <div class="item__info">
                   <h3 class="item__title">${item.name}</h3>
                   <p class="item__description">${item.description}</p>
-                  <span class="item__price">$${item.price}</span>
+                  <span class="item__price">${item.price}</span>
                </div>
             </div>
          `;
@@ -27,6 +27,24 @@ const renderMenu = () => {
    const menu = JSON.parse(localStorage.getItem('data'));
 
    changeCategory(menuContent, menu);
+
+   tabsParent.addEventListener('click', (event) => {
+      const tabEl = event.target.closest('.tab');
+
+      if (!tabEl) return;
+
+      for (let i = 0; i < tabs.length; i++) {
+         tabs[i].classList.remove('active');
+      }
+
+      tabEl.classList.add('active');
+      menuContent.innerHTML = '';
+
+      const dataValue = tabEl.dataset.category;
+
+      changeCategory(menuContent, menu, dataValue);
+
+   });
 };
 
 const getDataForMenu = async () => {

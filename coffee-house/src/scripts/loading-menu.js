@@ -11,7 +11,18 @@ const hideItems = () => {
 };
 
 const showItems = () => {
-   console.log('show');
+   const loadingBtn = document.querySelector('.menu__loading');
+   const menuItems = document.querySelectorAll('.item');
+
+   loadingBtn.addEventListener('click', () => {
+      menuItems.forEach(item => {
+         if (item.classList.contains('hidden')) {
+            item.classList.remove('hidden');
+         }
+      });
+
+      loadingBtn.classList.add('hidden');
+   });
 };
 
 export const loadingMenu = () => {
