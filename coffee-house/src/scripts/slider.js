@@ -7,6 +7,7 @@ export const showSlider = () => {
    const prevButton = slider.querySelector('.slider__prev');
    const nextButton = slider.querySelector('.slider__next');
 
+   const TIME = 6000;
    let currentSlide = 0;
    let intervalId;
    let x1 = null;
@@ -16,7 +17,7 @@ export const showSlider = () => {
       progressBarFills.forEach((bar, index) => {
          if (index === currentSlide) {
             bar.style.width = '40px';
-            bar.style.transition = 'all 6s linear';
+            bar.style.transition = `all ${TIME}ms linear`;
          } else if (index !== currentSlide) {
             bar.style.width = '0';
             bar.style.transition = 'all .2s linear';
@@ -57,15 +58,15 @@ export const showSlider = () => {
    };
 
    const startCarousel = (time) => {
-      if (time === 6000) {
+      if (time === TIME) {
          intervalId = setInterval(() => {
             showNextSlide();
          }, time);
-      } else if (time < 6000) {
+      } else if (time < TIME) {
          intervalId = setInterval(() => {
             showNextSlide();
             stopCarousel();
-            startCarousel(6000);
+            startCarousel(TIME);
          }, time);
       }
    };
@@ -81,8 +82,8 @@ export const showSlider = () => {
       let x2 = event.clientX;
       let y2 = event.clientY;
 
-      let xDiff = x2 - x1;
-      let yDiff = y2 - y1;
+      let xDiff = x2 - x1 - 40;
+      let yDiff = y2 - y1 - 40;
 
       if (Math.abs(xDiff) > Math.abs(yDiff)) {
          if (xDiff > 0) {
@@ -116,18 +117,18 @@ export const showSlider = () => {
       let x2 = endTouch.clientX;
       let y2 = endTouch.clientY;
 
-      let xDiff = x2 - x1;
-      let yDiff = y2 - y1;
+      let xDiff = x2 - x1 - 40;
+      let yDiff = y2 - y1 - 40;
 
       if (Math.abs(xDiff) > Math.abs(yDiff)) {
          if (xDiff > 0) {
             stopCarousel();
             showPrevSlide();
-            startCarousel(6000);
+            startCarousel(TIME);
          } else {
             stopCarousel();
             showNextSlide();
-            startCarousel(6000);
+            startCarousel(TIME);
          }
       } else {
          return false;
@@ -139,20 +140,20 @@ export const showSlider = () => {
 
    setTimeout(changeProgressBar, 0);
 
-   startCarousel(6000);
+   startCarousel(TIME);
 
    //----event listeners----
 
    nextButton.addEventListener('click', () => {
       stopCarousel();
       showNextSlide();
-      startCarousel(6000);
+      startCarousel(TIME);
    });
 
    prevButton.addEventListener('click', () => {
       stopCarousel();
       showPrevSlide();
-      startCarousel(6000);
+      startCarousel(TIME);
    });
 
    slides.forEach((slide) => {
@@ -160,7 +161,7 @@ export const showSlider = () => {
 
       slide.addEventListener('pointerenter', () => {
          let widthEl = progressBarFills[currentSlide].clientWidth;
-         transitionNew = 6000 - widthEl * 6000 / 40;
+         transitionNew = TIME - widthEl * TIME / 40;
 
          stopCarousel();
          progressBarFills[currentSlide].style.width = `${widthEl}px`;
@@ -171,12 +172,12 @@ export const showSlider = () => {
          progressBarFills[currentSlide].style.width = '40px';
          progressBarFills[currentSlide].style.transition = `all ${transitionNew}ms linear`;
 
-         startCarousel(6000 - progressBarFills[currentSlide].clientWidth * 6000 / 40);
+         startCarousel(TIME - progressBarFills[currentSlide].clientWidth * TIME / 40);
       });
    });
 
-   slider.addEventListener('mousedown', handleMouseDown);
-   slider.addEventListener('mouseup', handleMouseUp);
-   slider.addEventListener('touchstart', handleTouchStart);
-   slider.addEventListener('touchend', handleTouchEnd);
+   slidesContainer.addEventListener('mousedown', handleMouseDown);
+   slidesContainer.addEventListener('mouseup', handleMouseUp);
+   slidesContainer.addEventListener('touchstart', handleTouchStart);
+   slidesContainer.addEventListener('touchend', handleTouchEnd);
 };

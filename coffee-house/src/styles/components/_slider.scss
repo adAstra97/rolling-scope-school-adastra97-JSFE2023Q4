@@ -74,6 +74,10 @@
          max-width: 100%;
          pointer-events: none;
 
+         @media (max-width: $point990) {
+            pointer-events: auto;
+         }
+
          @media (max-width: $point380) {
             margin-bottom: 15px;
          }
