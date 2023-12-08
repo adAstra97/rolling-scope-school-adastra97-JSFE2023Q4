@@ -3,6 +3,8 @@
    display: flex;
    align-items: center;
    justify-content: space-between;
+   overflow: hidden;
+   width: 100%;
 
    @media (max-width: $point715) {
       justify-content: center;
@@ -15,6 +17,7 @@
    &__prev, &__next {
       width: 60px;
       height: 60px;
+      min-width: 60px;
       border-radius: 50%;
       border: 1px solid $border-dark;
       cursor: pointer;
@@ -26,6 +29,12 @@
       margin-top: -15px;
 
       @media (max-width: $point715) {
+         width: 50px;
+         height: 50px;
+         min-width: 50px;
+      }
+
+      @media (max-width: $point500) {
          display: none;
       }
 
@@ -44,20 +53,26 @@
       }
    }
 
+   &__slides {
+      display: flex;
+      max-width: 600px;
+      overflow: hidden;
+      cursor: pointer;
+   }
+
    .slide {
       color: $text-dark;
-      display: none;
+      display: flex;
       flex-direction: column;
       align-items: center;
-      max-width: 480px;
-
-      &.active {
-         display: flex;
-      }
+      flex: 0 0 100%;
+      transition: transform 0.5s ease-in-out;
+      user-select: none;
 
       img {
          margin-bottom: 20px;
          max-width: 100%;
+         pointer-events: none;
 
          @media (max-width: $point380) {
             margin-bottom: 15px;
@@ -75,6 +90,7 @@
          margin: 0;
          margin-bottom: 16px;
          text-align: center;
+         max-width: 480px;
       }
    }
 }
@@ -92,8 +108,12 @@
       border-radius: 100px;
       background-color: $border-light;
 
-      &.active {
+      &--fill {
+         display: block;
+         border-radius: 100px;
          background-color: $border-dark;
+         height: inherit;
+         width: 0;
       }
    }
 }
