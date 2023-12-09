@@ -1,3 +1,45 @@
+const showItems = (parent) => {
+   const loadingBtn = document.querySelector('.menu__loading');
+   const menuItems = [...parent.children];
+
+   loadingBtn.addEventListener('click', () => {
+      loadingBtn.classList.add('rotate');
+
+      setTimeout(() => {
+         menuItems.forEach(item => {
+            if (item.classList.contains('hidden')) {
+               item.classList.remove('hidden');
+            }
+         });
+         loadingBtn.classList.add('hidden');
+         loadingBtn.classList.remove('rotate');
+      }, 2000);
+   });
+
+};
+
+const hideItems = (parent) => {
+   const menuItems = parent.children;
+
+   for (let i = 0; i < menuItems.length; i++) {
+      if (i > 3 && window.innerWidth <= 768) {
+         menuItems[i].classList.add('hidden');
+      } else {
+         menuItems[i].classList.remove('hidden');
+      }
+   }
+};
+
+const toggleLoadingBtn = (parent) => {
+   const loadingBtn = document.querySelector('.menu__loading');
+
+   if (parent.children.length < 5) {
+      loadingBtn.classList.add('hidden');
+   } else {
+      loadingBtn.classList.remove('hidden');
+   }
+};
+
 const changeCategory = (parent, menu, category = 'coffee') => {
    menu.forEach(item => {
       if (item.category === category) {
@@ -27,9 +69,20 @@ const renderMenu = () => {
    const menu = JSON.parse(localStorage.getItem('data'));
 
    changeCategory(menuContent, menu);
+   hideItems(menuContent);
+   showItems(menuContent);
+   toggleLoadingBtn(menuContent);
+
+
+   window.addEventListener('resize', () => {
+      showItems(menuContent);
+      hideItems(menuContent);
+      toggleLoadingBtn(menuContent);
+   });
 
    tabsParent.addEventListener('click', (event) => {
       const tabEl = event.target.closest('.tab');
+      const dataValue = tabEl.dataset.category;
 
       if (!tabEl) return;
 
@@ -40,9 +93,10 @@ const renderMenu = () => {
       tabEl.classList.add('active');
       menuContent.innerHTML = '';
 
-      const dataValue = tabEl.dataset.category;
-
       changeCategory(menuContent, menu, dataValue);
+      hideItems(menuContent);
+      showItems(menuContent);
+      toggleLoadingBtn(menuContent);
 
    });
 };

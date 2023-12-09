@@ -100,16 +100,13 @@ export const showSlider = () => {
    };
 
    const handleTouchStart = (event) => {
-      event.preventDefault();
-
+      // event.preventDefault();
       const firstTouch = event.touches[0];
       x1 = firstTouch.clientX;
       y1 = firstTouch.clientY;
    };
 
    const handleTouchEnd = (event) => {
-      event.preventDefault();
-
       const endTouch = event.changedTouches[0];
 
       if (!x1 || !y1) return false;
