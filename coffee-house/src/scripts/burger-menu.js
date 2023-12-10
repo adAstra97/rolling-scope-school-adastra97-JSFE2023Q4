@@ -1,6 +1,19 @@
 export const toggleBurgerMenu = () => {
    const togglerButton = document.querySelector('.header__burger');
    const burgerMenu = document.querySelector('.header__burger-menu');
+   const burgerMenuLinks = document.querySelectorAll('.burger-menu__link');
+
+   burgerMenuLinks.forEach(link => {
+      link.addEventListener('click', (event) => {
+         event.preventDefault();
+
+         if (link.hasAttribute('href')) {
+            setTimeout(() => {
+               window.location = link.getAttribute('href');
+            }, 400);
+         }
+      });
+   });
 
    const handlerBurgerMenu = () => {
       window.scrollTo(0, 0);
