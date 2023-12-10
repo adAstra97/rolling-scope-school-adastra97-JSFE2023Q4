@@ -8,7 +8,7 @@
    padding: 0 40px;
    user-select: none;
    opacity: 1;
-   z-index: 1;
+   z-index: 5000;
    transition: opacity .5s ease, z-index .5s ease;
 
    @media (max-width: $point500) {
