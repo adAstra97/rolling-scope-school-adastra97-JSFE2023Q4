@@ -25,6 +25,7 @@ const changePrice = (priceObj) => {
             if (!priceObj.add1) {
                priceObj.add1 = dataAdd;
                btnAdd.classList.add('active');
+               btnAdd.classList.add('pointer');
             } else {
                priceObj.add1 = null;
                btnAdd.classList.remove('active');
@@ -34,6 +35,7 @@ const changePrice = (priceObj) => {
             if (!priceObj.add2) {
                priceObj.add2 = dataAdd;
                btnAdd.classList.add('active');
+               btnAdd.classList.add('pointer');
             } else {
                priceObj.add2 = null;
                btnAdd.classList.remove('active');
@@ -43,6 +45,7 @@ const changePrice = (priceObj) => {
             if (!priceObj.add3) {
                priceObj.add3 = dataAdd;
                btnAdd.classList.add('active');
+               btnAdd.classList.add('pointer');
             } else {
                priceObj.add3 = null;
                btnAdd.classList.remove('active');

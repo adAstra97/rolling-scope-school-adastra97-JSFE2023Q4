@@ -123,6 +123,10 @@
             color: $text-dark;
             background-color: $background-body;
          }
+
+         &.pointer {
+            cursor: pointer;
+         }
       }
    }
 
