@@ -4,6 +4,11 @@
    justify-content: space-between;
    align-items: center;
 
+   .logo {
+      position: relative;
+      z-index: 4001;
+   }
+
    nav {
       @media (max-width: $point768) {
          display: none;
