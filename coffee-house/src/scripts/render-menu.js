@@ -68,6 +68,8 @@ const renderMenu = () => {
 
    const menu = JSON.parse(localStorage.getItem('data'));
 
+   let screenWidth = window.innerWidth;
+
    changeCategory(menuContent, menu);
    hideItems(menuContent);
    showItems(menuContent);
@@ -75,9 +77,13 @@ const renderMenu = () => {
 
 
    window.addEventListener('resize', () => {
-      showItems(menuContent);
-      hideItems(menuContent);
-      toggleLoadingBtn(menuContent);
+      if (screenWidth !== window.innerWidth) {
+         screenWidth = window.innerWidth;
+
+         showItems(menuContent);
+         hideItems(menuContent);
+         toggleLoadingBtn(menuContent);
+      }
    });
 
    tabsParent.addEventListener('click', (event) => {
