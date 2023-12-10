@@ -13,6 +13,13 @@ html, body {
    min-height: 100vh;
 }
 
+body {
+   @media (min-width: $point990) {
+      margin-right: calc(-1 * (100vw - 100%));
+      overflow-x: hidden;
+   }
+}
+
 a {
    text-decoration: none;
 }
@@ -67,4 +74,9 @@ h2 {
 
 .hidden {
    display: none !important;
+}
+
+.invisible {
+   opacity: 0 !important;
+   z-index: -1 !important;
 }

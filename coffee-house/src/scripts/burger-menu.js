@@ -18,7 +18,7 @@ export const toggleBurgerMenu = () => {
    });
 
    window.addEventListener('resize', () => {
-      if (window.innerWidth > 769) {
+      if (window.innerWidth > 769 && burgerMenu. classList.contains('visible-menu')) {
          burgerMenu.classList.remove('visible-menu');
          togglerButton.classList.remove('close');
          document.body.classList.remove('no-scroll');

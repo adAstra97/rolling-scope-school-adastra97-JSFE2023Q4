@@ -44,14 +44,14 @@ const changeCategory = (parent, menu, category = 'coffee') => {
    menu.forEach(item => {
       if (item.category === category) {
          const menuItem = `
-            <div class="item">
+            <div class="item" data-id=${item.id}>
                <div class="item__img">
                   <img src=${item.image} alt="${item.name}">
                </div>
                <div class="item__info">
                   <h3 class="item__title">${item.name}</h3>
                   <p class="item__description">${item.description}</p>
-                  <span class="item__price">${item.price}</span>
+                  <span class="item__price">$${item.price}</span>
                </div>
             </div>
          `;
@@ -81,10 +81,10 @@ const renderMenu = () => {
    });
 
    tabsParent.addEventListener('click', (event) => {
+      if (!event.target.closest('.tab')) return;
+
       const tabEl = event.target.closest('.tab');
       const dataValue = tabEl.dataset.category;
-
-      if (!tabEl) return;
 
       for (let i = 0; i < tabs.length; i++) {
          tabs[i].classList.remove('active');
