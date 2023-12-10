@@ -10,4 +10,4 @@ const runCode = async () => {
    await toggleModal();
 };
 
-runCode();
+window.addEventListener('load', () => runCode());
