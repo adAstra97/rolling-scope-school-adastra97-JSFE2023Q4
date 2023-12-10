@@ -7,10 +7,10 @@
    <link rel="icon" type="image/png" sizes="32x32" href="./favicon/favicon-32x32.png">
    <link rel="icon" type="image/png" sizes="16x16" href="./favicon/favicon-16x16.png">
    <link rel="manifest" href="./favicon/site.webmanifest">
-   <title>Menu page</title>
-  <script type="module" crossorigin src="./js/menu-yfPH8Kl9.js"></script>
-  <link rel="modulepreload" crossorigin href="./js/burger-menu-cuUmF5Og.js">
-  <link rel="stylesheet" crossorigin href="./css/burger-menu-M3WZeJRA.css">
+   <title>Menu</title>
+  <script type="module" crossorigin src="./js/menu-srO5uS6k.js"></script>
+  <link rel="modulepreload" crossorigin href="./js/burger-menu-6vGoPmIk.js">
+  <link rel="stylesheet" crossorigin href="./css/burger-menu-tMSk5E8x.css">
 </head>
 <body>
    <div class="site">
@@ -48,26 +48,26 @@
                   <ul class="burger-menu">
                      <li class="burger-menu__item">
                         <a
-                           href="#favorite-coffee"
-                           class="burger-menu__link">Favorite coffee</a>
+                           href="./#favorite-coffee"
+                           class="burger-menu__link link">Favorite coffee</a>
                      </li>
                      <li class="burger-menu__item">
                         <a
-                           href="#about"
-                           class="burger-menu__link">About</a>
+                           href="./#about"
+                           class="burger-menu__link link">About</a>
                      </li>
                      <li class="burger-menu__item">
                         <a
-                           href="#mobile-app"
-                           class="burger-menu__link">Mobile app</a>
+                           href="./#mobile-app"
+                           class="burger-menu__link link">Mobile app</a>
                      </li>
                      <li class="burger-menu__item">
                         <a
                            href="#contact-us"
-                           class="burger-menu__link">Contact us</a>
+                           class="burger-menu__link link">Contact us</a>
                      </li>
                   </ul>
-                  <a href="./menu.html" class="burger-menu__link">
+                  <a class="burger-menu__link link active">
                      <span>Menu</span>
                      <img src="data:image/svg+xml,%3csvg%20width='41'%20height='40'%20viewBox='0%200%2041%2040'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='coffee-cup'%3e%3cpath%20id='Vector'%20d='M28.8333%2018.9333V25C28.8333%2030.5228%2024.3561%2035%2018.8332%2035H15.4999C9.97707%2035%205.49992%2030.5228%205.49992%2025V18.9333C5.49992%2018.602%205.76855%2018.3333%206.09992%2018.3333H28.2333C28.5646%2018.3333%2028.8333%2018.602%2028.8333%2018.9333Z'%20stroke='%23403F3D'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3cpath%20id='Vector%2013'%20d='M20.4999%2015C20.4999%2013.3334%2021.6904%2011.6667%2024.0713%2011.6667C24.5919%2011.6667%2025.2136%2011.6667%2025.8333%2011.6667C27.4901%2011.6667%2028.8333%2010.3236%2028.8333%208.66671V5.83337'%20stroke='%23403F3D'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3cpath%20id='Vector%2014'%20d='M13.8334%2015V12.1667C13.8334%2010.5098%2015.1766%209.16667%2016.8334%209.16667H20.1667C21.2713%209.16667%2022.1667%208.27124%2022.1667%207.16667V5'%20stroke='%23403F3D'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3cpath%20id='Vector_2'%20d='M27.1667%2018.3334H31.3334C33.6346%2018.3334%2035.5001%2020.1989%2035.5001%2022.5C35.5001%2024.8012%2033.6346%2026.6667%2031.3334%2026.6667H28.8334'%20stroke='%23403F3D'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/g%3e%3c/svg%3e" alt="coffee-cup">
                   </a>
@@ -101,6 +101,60 @@
                      <img src="data:image/svg+xml,%3csvg%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M21.8883%2013.5C21.1645%2018.3113%2017.013%2022%2012%2022C6.47715%2022%202%2017.5228%202%2012C2%206.47715%206.47715%202%2012%202C16.1006%202%2019.6248%204.46819%2021.1679%208'%20stroke='%23403F3D'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3cpath%20d='M17%208H21.4C21.7314%208%2022%207.73137%2022%207.4V3'%20stroke='%23403F3D'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/svg%3e" alt="refresh">
                   </button>
                </section>
+               <div class="modal invisible">
+                  <div class="modal__inner">
+                     <div class="modal__image">
+                        <img src="./menu/coffee/coffee-1.png" alt="Irish coffee">
+                     </div>
+                     <div class="modal__content">
+                        <h3 class="modal__title">Irish coffee</h3>
+                        <p class="modal__text">Fragrant black coffee with Jameson Irish whiskey and whipped milk</p>
+                        <div class="modal__sizes">
+                           <span>Size</span>
+                           <div class="modal__buttons">
+                              <button class="modal__btn active">
+                                 <span>S</span>
+                                 <span id="S">200 ml</span>
+                              </button>
+                              <button class="modal__btn">
+                                 <span>M</span>
+                                 <span id="M">300 ml</span>
+                              </button>
+                              <button class="modal__btn">
+                                 <span>L</span>
+                                 <span id="L">400 ml</span>
+                              </button>
+                           </div>
+                        </div>
+                        <div class="modal__additives">
+                           <span>Additives</span>
+                           <div class="modal__buttons">
+                              <button class="modal__btn">
+                                 <span>1</span>
+                                 <span id="add1">Sugar</span>
+                              </button>
+                              <button class="modal__btn">
+                                 <span>2</span>
+                                 <span id="add2">Cinnamon</span>
+                              </button>
+                              <button class="modal__btn">
+                                 <span>3</span>
+                                 <span id="add3">Syrup</span>
+                              </button>
+                           </div>
+                        </div>
+                        <div class="modal__total">
+                           <span>Total:</span>
+                           <span id="total">$7.00</span>
+                        </div>
+                        <div class="modal__alert">
+                           <img src="data:image/svg+xml,%3csvg%20width='16'%20height='16'%20viewBox='0%200%2016%2016'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20clip-path='url(%23clip0_268_12877)'%3e%3cpath%20d='M8%207.66663V11'%20stroke='%23403F3D'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3cpath%20d='M8%205.00667L8.00667%204.99926'%20stroke='%23403F3D'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3cpath%20d='M7.99967%2014.6667C11.6816%2014.6667%2014.6663%2011.6819%2014.6663%208.00004C14.6663%204.31814%2011.6816%201.33337%207.99967%201.33337C4.31778%201.33337%201.33301%204.31814%201.33301%208.00004C1.33301%2011.6819%204.31778%2014.6667%207.99967%2014.6667Z'%20stroke='%23403F3D'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/g%3e%3cdefs%3e%3cclipPath%20id='clip0_268_12877'%3e%3crect%20width='16'%20height='16'%20fill='white'/%3e%3c/clipPath%3e%3c/defs%3e%3c/svg%3e" alt="info">
+                           <p>The cost is not final. Download our mobile app to see the final price and place your order. Earn loyalty points and enjoy your favorite coffee with up to 20% discount.</p>
+                        </div>
+                        <button class="modal__close">Close</button>
+                     </div>
+                  </div>
+               </div>
             </main>
             <footer class="footer" id="contact-us">
                <div class="footer__left">

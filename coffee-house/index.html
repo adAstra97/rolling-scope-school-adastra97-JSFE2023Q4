@@ -7,10 +7,10 @@
    <link rel="icon" type="image/png" sizes="32x32" href="./favicon/favicon-32x32.png">
    <link rel="icon" type="image/png" sizes="16x16" href="./favicon/favicon-16x16.png">
    <link rel="manifest" href="./favicon/site.webmanifest">
-   <title>Main page</title>
-  <script type="module" crossorigin src="./js/home-v4nGafcF.js"></script>
-  <link rel="modulepreload" crossorigin href="./js/burger-menu-cuUmF5Og.js">
-  <link rel="stylesheet" crossorigin href="./css/burger-menu-M3WZeJRA.css">
+   <title>Main</title>
+  <script type="module" crossorigin src="./js/home-VLM-aOoY.js"></script>
+  <link rel="modulepreload" crossorigin href="./js/burger-menu-6vGoPmIk.js">
+  <link rel="stylesheet" crossorigin href="./css/burger-menu-tMSk5E8x.css">
 </head>
 <body>
    <div class="site">
@@ -49,25 +49,25 @@
                      <li class="burger-menu__item">
                         <a
                            href="#favorite-coffee"
-                           class="burger-menu__link">Favorite coffee</a>
+                           class="burger-menu__link link">Favorite coffee</a>
                      </li>
                      <li class="burger-menu__item">
                         <a
                            href="#about"
-                           class="burger-menu__link">About</a>
+                           class="burger-menu__link link">About</a>
                      </li>
                      <li class="burger-menu__item">
                         <a
                            href="#mobile-app"
-                           class="burger-menu__link">Mobile app</a>
+                           class="burger-menu__link link">Mobile app</a>
                      </li>
                      <li class="burger-menu__item">
                         <a
                            href="#contact-us"
-                           class="burger-menu__link">Contact us</a>
+                           class="burger-menu__link link">Contact us</a>
                      </li>
                   </ul>
-                  <a href="./menu.html" class="burger-menu__link">
+                  <a href="./menu.html" class="burger-menu__link link">
                      <span>Menu</span>
                      <img src="data:image/svg+xml,%3csvg%20width='41'%20height='40'%20viewBox='0%200%2041%2040'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='coffee-cup'%3e%3cpath%20id='Vector'%20d='M28.8333%2018.9333V25C28.8333%2030.5228%2024.3561%2035%2018.8332%2035H15.4999C9.97707%2035%205.49992%2030.5228%205.49992%2025V18.9333C5.49992%2018.602%205.76855%2018.3333%206.09992%2018.3333H28.2333C28.5646%2018.3333%2028.8333%2018.602%2028.8333%2018.9333Z'%20stroke='%23403F3D'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3cpath%20id='Vector%2013'%20d='M20.4999%2015C20.4999%2013.3334%2021.6904%2011.6667%2024.0713%2011.6667C24.5919%2011.6667%2025.2136%2011.6667%2025.8333%2011.6667C27.4901%2011.6667%2028.8333%2010.3236%2028.8333%208.66671V5.83337'%20stroke='%23403F3D'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3cpath%20id='Vector%2014'%20d='M13.8334%2015V12.1667C13.8334%2010.5098%2015.1766%209.16667%2016.8334%209.16667H20.1667C21.2713%209.16667%2022.1667%208.27124%2022.1667%207.16667V5'%20stroke='%23403F3D'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3cpath%20id='Vector_2'%20d='M27.1667%2018.3334H31.3334C33.6346%2018.3334%2035.5001%2020.1989%2035.5001%2022.5C35.5001%2024.8012%2033.6346%2026.6667%2031.3334%2026.6667H28.8334'%20stroke='%23403F3D'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/g%3e%3c/svg%3e" alt="coffee-cup">
                   </a>
@@ -75,6 +75,10 @@
             </header>
             <main class="main">
                <section class="enjoy">
+                  <div class="overlay"></div>
+                  <video autoplay muted loop class="enjoy__video">
+                     <source src="./video/coffee.webm" type="video/webm">
+                  </video>
                   <div class="enjoy__content">
                      <h1 class="enjoy__title"><em>Enjoy</em> premium coffee at our charming cafe</h1>
                      <p class="enjoy__text">
@@ -95,7 +99,7 @@
                         </svg>
                      </button>
                      <div class="slider__slides">
-                        <div class="slide active">
+                        <div class="slide">
                            <img src="./img/coffee-slider-1-EHFUZgXG.png" alt="slide1">
                            <span>S’mores Frappuccino</span>
                            <p>This new drink takes an espresso and mixes it with brown sugar and cinnamon before being topped with oat milk.</p>
@@ -121,9 +125,15 @@
                      </button>
                   </div>
                   <div class="slider-indicators">
-                     <span class="indicator active"></span>
-                     <span class="indicator"></span>
-                     <span class="indicator"></span>
+                     <span class="indicator">
+                        <span class="indicator--fill"></span>
+                     </span>
+                     <span class="indicator">
+                        <span class="indicator--fill"></span>
+                     </span>
+                     <span class="indicator">
+                        <span class="indicator--fill"></span>
+                     </span>
                   </div>
                </section>
                <section class="about" id="about">
