@@ -7,7 +7,7 @@
    <link rel="icon" type="image/png" sizes="32x32" href="./favicon/favicon-32x32.png">
    <link rel="icon" type="image/png" sizes="16x16" href="./favicon/favicon-16x16.png">
    <link rel="manifest" href="./favicon/site.webmanifest">
-   <title>Menu page</title>
+   <title>Menu</title>
 </head>
 <body>
    <div class="site">
@@ -45,26 +45,26 @@
                   <ul class="burger-menu">
                      <li class="burger-menu__item">
                         <a
-                           href="#favorite-coffee"
-                           class="burger-menu__link">Favorite coffee</a>
+                           href="./#favorite-coffee"
+                           class="burger-menu__link link">Favorite coffee</a>
                      </li>
                      <li class="burger-menu__item">
                         <a
-                           href="#about"
-                           class="burger-menu__link">About</a>
+                           href="./#about"
+                           class="burger-menu__link link">About</a>
                      </li>
                      <li class="burger-menu__item">
                         <a
-                           href="#mobile-app"
-                           class="burger-menu__link">Mobile app</a>
+                           href="./#mobile-app"
+                           class="burger-menu__link link">Mobile app</a>
                      </li>
                      <li class="burger-menu__item">
                         <a
                            href="#contact-us"
-                           class="burger-menu__link">Contact us</a>
+                           class="burger-menu__link link">Contact us</a>
                      </li>
                   </ul>
-                  <a href="./menu.html" class="burger-menu__link">
+                  <a class="burger-menu__link link active">
                      <span>Menu</span>
                      <img src="./src/assets/icons/coffee-cup-burger-menu.svg" alt="coffee-cup">
                   </a>
@@ -98,6 +98,60 @@
                      <img src="./src/assets/icons/refresh.svg" alt="refresh">
                   </button>
                </section>
+               <div class="modal invisible">
+                  <div class="modal__inner">
+                     <div class="modal__image">
+                        <img src="./menu/coffee/coffee-1.png" alt="Irish coffee">
+                     </div>
+                     <div class="modal__content">
+                        <h3 class="modal__title">Irish coffee</h3>
+                        <p class="modal__text">Fragrant black coffee with Jameson Irish whiskey and whipped milk</p>
+                        <div class="modal__sizes">
+                           <span>Size</span>
+                           <div class="modal__buttons">
+                              <button class="modal__btn active">
+                                 <span>S</span>
+                                 <span id="S">200 ml</span>
+                              </button>
+                              <button class="modal__btn">
+                                 <span>M</span>
+                                 <span id="M">300 ml</span>
+                              </button>
+                              <button class="modal__btn">
+                                 <span>L</span>
+                                 <span id="L">400 ml</span>
+                              </button>
+                           </div>
+                        </div>
+                        <div class="modal__additives">
+                           <span>Additives</span>
+                           <div class="modal__buttons">
+                              <button class="modal__btn">
+                                 <span>1</span>
+                                 <span id="add1">Sugar</span>
+                              </button>
+                              <button class="modal__btn">
+                                 <span>2</span>
+                                 <span id="add2">Cinnamon</span>
+                              </button>
+                              <button class="modal__btn">
+                                 <span>3</span>
+                                 <span id="add3">Syrup</span>
+                              </button>
+                           </div>
+                        </div>
+                        <div class="modal__total">
+                           <span>Total:</span>
+                           <span id="total">$7.00</span>
+                        </div>
+                        <div class="modal__alert">
+                           <img src="./src/assets/icons/info.svg" alt="info">
+                           <p>The cost is not final. Download our mobile app to see the final price and place your order. Earn loyalty points and enjoy your favorite coffee with up to 20% discount.</p>
+                        </div>
+                        <button class="modal__close">Close</button>
+                     </div>
+                  </div>
+               </div>
             </main>
             <footer class="footer" id="contact-us">
                <div class="footer__left">

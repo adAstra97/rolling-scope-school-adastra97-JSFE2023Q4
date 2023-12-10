@@ -7,7 +7,7 @@
    <link rel="icon" type="image/png" sizes="32x32" href="./favicon/favicon-32x32.png">
    <link rel="icon" type="image/png" sizes="16x16" href="./favicon/favicon-16x16.png">
    <link rel="manifest" href="./favicon/site.webmanifest">
-   <title>Main page</title>
+   <title>Main</title>
 </head>
 <body>
    <div class="site">
@@ -46,25 +46,25 @@
                      <li class="burger-menu__item">
                         <a
                            href="#favorite-coffee"
-                           class="burger-menu__link">Favorite coffee</a>
+                           class="burger-menu__link link">Favorite coffee</a>
                      </li>
                      <li class="burger-menu__item">
                         <a
                            href="#about"
-                           class="burger-menu__link">About</a>
+                           class="burger-menu__link link">About</a>
                      </li>
                      <li class="burger-menu__item">
                         <a
                            href="#mobile-app"
-                           class="burger-menu__link">Mobile app</a>
+                           class="burger-menu__link link">Mobile app</a>
                      </li>
                      <li class="burger-menu__item">
                         <a
                            href="#contact-us"
-                           class="burger-menu__link">Contact us</a>
+                           class="burger-menu__link link">Contact us</a>
                      </li>
                   </ul>
-                  <a href="./menu.html" class="burger-menu__link">
+                  <a href="./menu.html" class="burger-menu__link link">
                      <span>Menu</span>
                      <img src="./src/assets/icons/coffee-cup-burger-menu.svg" alt="coffee-cup">
                   </a>
@@ -72,6 +72,10 @@
             </header>
             <main class="main">
                <section class="enjoy">
+                  <div class="overlay"></div>
+                  <video autoplay muted loop class="enjoy__video">
+                     <source src="./video/coffee.webm" type="video/webm">
+                  </video>
                   <div class="enjoy__content">
                      <h1 class="enjoy__title"><em>Enjoy</em> premium coffee at our charming cafe</h1>
                      <p class="enjoy__text">
@@ -92,7 +96,7 @@
                         </svg>
                      </button>
                      <div class="slider__slides">
-                        <div class="slide active">
+                        <div class="slide">
                            <img src="./src/assets/images/coffee-slider-1.png" alt="slide1">
                            <span>S’mores Frappuccino</span>
                            <p>This new drink takes an espresso and mixes it with brown sugar and cinnamon before being topped with oat milk.</p>
@@ -118,9 +122,15 @@
                      </button>
                   </div>
                   <div class="slider-indicators">
-                     <span class="indicator active"></span>
-                     <span class="indicator"></span>
-                     <span class="indicator"></span>
+                     <span class="indicator">
+                        <span class="indicator--fill"></span>
+                     </span>
+                     <span class="indicator">
+                        <span class="indicator--fill"></span>
+                     </span>
+                     <span class="indicator">
+                        <span class="indicator--fill"></span>
+                     </span>
                   </div>
                </section>
                <section class="about" id="about">

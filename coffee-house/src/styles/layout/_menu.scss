@@ -94,5 +94,18 @@
       @media (max-width: $point768) {
          display: flex;
       }
+
+      &.rotate {
+         animation: rotate-center 2s linear infinite both;
+      }
+   }
+}
+
+@keyframes rotate-center {
+   0% {
+      transform: rotate(0);
+   }
+   100% {
+      transform: rotate(360deg);
    }
 }

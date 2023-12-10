@@ -58,10 +58,12 @@
       right: 0;
       bottom: 0;
       background-color: $background-body;
-      padding: 40px 40px 0;
+      padding: 60px 40px 0;
       flex-direction: column;
       gap: 100px;
       align-items: center;
+      text-align: center;
+      overflow-y: auto;
       transform: translateX(100%);
       transition: transform 0.3s ease;
    }
@@ -77,9 +79,7 @@
    padding: 0;
 
    &__link {
-      font-size: 3.2rem;
-      font-weight: 600;
-      line-height: 1.25;
+      @include font(600, 3.2rem, 1.25);
       color: $text-dark;
       display: flex;
       align-items: center;
