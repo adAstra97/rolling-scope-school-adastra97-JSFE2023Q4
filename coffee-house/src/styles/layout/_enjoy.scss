@@ -46,7 +46,6 @@
       @include font(600, 7.2rem, 1.05);
       color: $text-light;
       margin: 0;
-      user-select: none;
 
       @media (max-width: $point715) {
          @include font(600, 4.2rem, 1.15);

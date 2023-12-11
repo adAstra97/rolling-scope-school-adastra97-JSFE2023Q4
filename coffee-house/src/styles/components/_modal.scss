@@ -1,12 +1,13 @@
 .modal {
    position: fixed;
+   padding: 0;
+   margin: 0;
    inset: 0;
    display: flex;
    align-items: center;
    justify-content: center;
    background-color: $background-backdrop;
    padding: 0 40px;
-   user-select: none;
    opacity: 1;
    z-index: 5000;
    transition: opacity .5s ease, z-index .5s ease;
@@ -78,6 +79,7 @@
    &__btn {
       @include font(600, 1.6rem, 1.5);
       color: $text-dark;
+      height: 46px;
       display: flex;
       padding: 8px 16px 8px 8px;
       justify-content: center;
@@ -142,7 +144,7 @@
       display: flex;
       align-items: flex-start;
       gap: 8px;
-      padding: 10px 0;
+      padding: 12px 0;
       border-top: 1px solid $border-light;
       letter-spacing: -0.11px;
 
@@ -155,9 +157,9 @@
       @include font(600, 1.6rem, 1.5);
       color: $text-dark;
       display: flex;
+      height: 44px;
       justify-content: center;
       align-items: center;
-      padding: 10px 0;
       width: 100%;
       border: 1px solid $border-dark;
       border-radius: 100px;
