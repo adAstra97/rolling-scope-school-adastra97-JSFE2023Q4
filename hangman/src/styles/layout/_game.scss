@@ -1,0 +1,102 @@
+.game {
+   display: flex;
+   align-items: center;
+   gap: 80px;
+   width: 900px;
+   border-radius: 15px;
+   background-color: $game-background;
+   padding: 50px;
+
+   @media (max-width: 782px) {
+      flex-direction: column;
+      padding: 20px 50px;
+      gap: 40px;
+   }
+
+   @media (max-width: 520px) {
+      padding: 20px;
+   }
+
+   &__image {
+      width: 280px;
+
+      @media (max-width: 782px) {
+         width: 120px;
+      }
+
+      img {
+         max-width: 100%;
+      }
+   }
+
+   &__column-left {
+
+      @media (max-width: 782px) {
+         position: relative;
+      }
+   }
+
+   &__column-right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: $letter;
+      gap: 25px;
+   }
+
+   &__word {
+      display: flex;
+      gap: 10px;
+      list-style: none;
+      margin-bottom: 20px;
+
+      .game__letter {
+         border-bottom: 2px solid $border-bottom;
+         width: 35px;
+         height: 35px;
+         font-size: 2.8rem;
+         font-weight: 500;
+         text-transform: uppercase;
+         text-align: center;
+
+         &.visible {
+            border-bottom: 2px solid transparent;
+         }
+      }
+   }
+
+   &__hint,
+   &__attempts {
+      font-size: 2rem;
+      text-align: center;
+      font-style: italic;
+
+      span {
+         font-weight: 600;
+         font-style: normal;
+      }
+   }
+
+   &__attempts span {
+      color: $attention;
+   }
+
+   &__keyboard {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 10px;
+
+      button {
+         width: 40px;
+         height: 40px;
+         border-radius: 50%;
+
+         @media (max-width: 782px) {
+            width: 36px;
+            height: 36px;
+         }
+      }
+   }
+}

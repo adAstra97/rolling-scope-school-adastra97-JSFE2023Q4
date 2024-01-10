@@ -1,0 +1,87 @@
+*,
+*::before,
+*::after {
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+   font-family: "Roboto", sans-serif;
+   -webkit-tap-highlight-color: transparent;
+}
+
+html {
+   font-size: 62.5%;
+
+   @media (max-width: 782px) {
+      font-size: 58.5%;
+   }
+
+   @media (max-width: 520px) {
+      font-size: 52.5%;
+   }
+}
+
+body {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   background-color: $body-background;
+   min-height: 100dvh;
+}
+
+h1 {
+   color: $title;
+   font-size: 2.6rem;
+   text-align: center;
+   margin: 30px 0 0;
+   text-transform: uppercase;
+
+   @media (max-width: 782px) {
+      white-space: nowrap;
+      position: absolute;
+      transform: rotate(270deg) translate(5%, -115px);
+      top: 50%;
+      margin: 0;
+   }
+
+   @media (max-width: 520px) {
+      letter-spacing: 1.2px;
+   }
+}
+
+h2 {
+   font-size: 2.4rem;
+   text-transform: uppercase;
+}
+
+h2.lose {
+   color: $attention;
+}
+
+h2.win {
+   color: $win;
+}
+
+button {
+   background-color: transparent;
+   cursor: pointer;
+   outline: none;
+   border: 2px solid $button;
+   color: $button;
+   font-size: 2.2rem;
+   text-transform: uppercase;
+   box-shadow: 1px 1px $button, 2px 2px $button;
+   transform: translateX(-8px) translateY(-8px);
+   transition: all 0.2s ease-out;
+   will-change: transform;
+
+   @media (hover: hover) and (pointer: fine) {
+      &:hover {
+         background-color: $button-hover;
+      }
+   }
+
+   &:active {
+      transform: translateX(-6px) translateY(-6px);
+      box-shadow: none;
+   }
+}
