@@ -3,7 +3,7 @@ export const createKeyboard = () => {
 
   for (let i = 97; i < 123; i++) {
     const button = document.createElement('button');
-    button.innerText = String.fromCharCode(i);
+    button.textContent = String.fromCharCode(i);
     keyboard.append(button);
   }
 };

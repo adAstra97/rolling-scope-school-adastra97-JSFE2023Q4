@@ -26,8 +26,9 @@ export const renderLayout = () => {
   imageGallows.src = './assets/gallows.png';
   imageGallows.alt = 'gallows';
 
-  title.innerText = 'Hangman Game';
-  hint.innerHTML = 'Hint: &nbsp;<span>Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum </span>';
+  title.textContent = 'Hangman Game';
+  hint.innerHTML =
+    'Hint: &nbsp;<span>Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum </span>';
   attempts.innerHTML = 'Incorrect guesses: &nbsp;<span>0 / 6</span>';
 
   for (let i = 0; i < 7; i++) {

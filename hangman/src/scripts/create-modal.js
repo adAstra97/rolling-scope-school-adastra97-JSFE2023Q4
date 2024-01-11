@@ -13,9 +13,9 @@ export const createModal = () => {
   modalImage.src = './assets/lose.png';
   modalImage.alt = 'Dead smile';
 
-  modalTitle.innerText = 'You lose!';
+  modalTitle.textContent = 'You lose!';
   modalAnswer.innerHTML = 'The secret word was: &nbsp;<span>horse</span>';
-  repeatButton.innerText = 'Play Again';
+  repeatButton.textContent = 'Play Again';
 
   document.body.append(modalWindow);
   modalWindow.append(modalInner);
