@@ -1,4 +1,5 @@
 import { wordsArray } from './words';
+import { debounce } from './debounce';
 
 export const runGame = () => {
   const MAX_VALUE = 6;
@@ -21,6 +22,10 @@ export const runGame = () => {
   const modalTitleEl = modalEl.querySelector('h2');
   const modalImgEl = modalEl.querySelector('img');
   const repeatButtonEl = modalEl.querySelector('button');
+
+  const checkLettersDebounce = debounce((letter) => {
+    checkLetters(letter);
+  }, 120);
 
   const restartGame = () => {
     event.target.blur();
@@ -175,7 +180,7 @@ export const runGame = () => {
   };
 
   keyboardContainer.addEventListener('click', checkLetters);
-  document.addEventListener('keyup', checkLetters);
+  document.addEventListener('keyup', (event) => checkLettersDebounce(event));
 
   addDataForGame();
 };
