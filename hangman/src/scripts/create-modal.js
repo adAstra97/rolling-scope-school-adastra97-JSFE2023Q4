@@ -10,7 +10,7 @@ export const createModal = () => {
   modalInner.className = 'modal__inner';
   modalAnswer.className = 'modal__answer';
 
-  modalImage.src = './assets/lose.png';
+  modalImage.src = '';
   modalImage.alt = 'Dead emoji';
 
   modalTitle.textContent = 'You lose!';

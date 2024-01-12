@@ -54,7 +54,9 @@ export const runGame = () => {
 
     isModalOpen = true;
     modalAnswerEl.textContent = rightWord;
-    modalEl.classList.add('visible');
+    setTimeout(() => {
+      modalEl.classList.add('visible');
+    }, 0);
 
     repeatButtonEl.addEventListener('click', restartGame);
   };
@@ -92,7 +94,8 @@ export const runGame = () => {
 
     if (rightLetters.length === word.length) {
       isWin = true;
-      finishGame(word);
+
+      setTimeout(() => finishGame(word), 200);
     }
   };
 
@@ -111,7 +114,7 @@ export const runGame = () => {
 
     if (countClicks === MAX_VALUE) {
       isWin = false;
-      finishGame(word);
+      setTimeout(() => finishGame(word), 200);
     }
   };
 
