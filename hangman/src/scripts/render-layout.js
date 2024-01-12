@@ -7,6 +7,7 @@ export const renderLayout = () => {
   const imageGallows = document.createElement('img');
   const nextHangman = document.createElement('img');
   const title = document.createElement('h1');
+  const blood = document.createElement('img');
 
   //word & keyboard
   const gameColumnRight = document.createElement('div');
@@ -28,11 +29,14 @@ export const renderLayout = () => {
   attempts.className = 'game__attempts';
   keyboard.className = 'game__keyboard';
   nextHangman.className = 'next-state';
+  blood.className = 'blood';
 
   imageGallows.src = './assets/state-0.png';
   imageGallows.alt = 'Hangman Game';
   nextHangman.src = '';
   nextHangman.alt = 'Next Hangman State';
+  blood.src = './assets/blood.png';
+  blood.alt = 'Blood Spot';
 
   title.textContent = 'Hangman Game';
   lang.textContent = 'Only english letters!';
@@ -53,4 +57,5 @@ export const renderLayout = () => {
   gameColumnRight.append(hint);
   gameColumnRight.append(attempts);
   gameColumnRight.append(keyboard);
+  gameColumnRight.append(blood);
 };

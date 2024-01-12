@@ -5,7 +5,8 @@
   width: 900px;
   border-radius: 15px;
   background-color: $game-background;
-  padding: 40px;
+  padding: 40px 35px;
+  overflow: hidden;
 
   @media (max-width: 782px) {
     flex-direction: column;
@@ -46,6 +47,8 @@
 
   &__column-right {
     display: flex;
+    position: relative;
+    z-index: 2;
     flex-direction: column;
     align-items: center;
     color: $letter;
@@ -131,6 +134,7 @@
 
   &__keyboard {
     display: flex;
+    z-index: inherit;
     flex-wrap: wrap;
     justify-content: center;
     gap: 7px;
@@ -141,6 +145,7 @@
     }
 
     button {
+      font-family: monospace;
       width: 40px;
       height: 40px;
       border-radius: 50%;

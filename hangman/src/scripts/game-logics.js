@@ -45,16 +45,24 @@ export const runGame = () => {
 
     addDataForGame();
 
-    modalEl.classList.remove('visible');
+    modalEl.addEventListener('animationend', (event) => {
+      if (event.animationName === 'fade-out') {
+        modalEl.classList.remove('visible', 'invisible');
+      }
+    });
+
+    setTimeout(() => {
+      modalEl.classList.add('invisible');
+    }, 20);
   };
 
   const finishGame = (rightWord) => {
     if (isWin) {
-      modalTitleEl.textContent = 'You won!';
+      modalTitleEl.textContent = 'You alive!';
       modalImgEl.src = './assets/win.png';
       modalImgEl.alt = 'Happy Emoji';
     } else {
-      modalTitleEl.textContent = 'You lose!';
+      modalTitleEl.textContent = 'You died!';
       modalImgEl.src = './assets/lose.png';
       modalImgEl.alt = 'Dead Emoji';
     }
@@ -128,7 +136,6 @@ export const runGame = () => {
     nextHangmanState.classList.add('next-state');
     nextHangmanState.style.opacity = '1';
 
-
     if (countClicks === MAX_VALUE) {
       isWin = false;
       finishGame(word);
@@ -155,8 +162,10 @@ export const runGame = () => {
 
       touchedLetter = event.key;
       isKeyboard = true;
-    } else {
+    } else if (event.key.length === 1 && !/[a-zA-Z]/.test(event.key)) {
       warningLangEl.classList.add('visible');
+      return;
+    } else {
       return;
     }
 

@@ -9,9 +9,14 @@
   background-color: #130e18b3;
   user-select: none;
   padding: 20px;
+  transition: opacity 0.3s;
 
   &.visible {
     animation: fade-in 0.4s forwards 0.4s;
+  }
+
+  &.invisible {
+    animation: fade-out 0.3s forwards;
   }
 
   &__inner {
