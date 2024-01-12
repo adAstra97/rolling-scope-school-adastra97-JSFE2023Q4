@@ -137,7 +137,7 @@ export const runGame = () => {
       timerId = setTimeout(() => {
         hangmanImage.src = `./assets/state-${countClicks}.png`;
         nextHangmanState.style.opacity = '0';
-      }, 400);
+      }, 300);
     };
 
     nextHangmanState.classList.add('next-state');
