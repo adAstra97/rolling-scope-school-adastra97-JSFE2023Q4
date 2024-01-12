@@ -9,6 +9,7 @@ export const runGame = () => {
   let isWin = false;
   let isKeyboard = false;
   let isModalOpen = false;
+  let timerId;
 
   const wordEl = document.querySelector('.game__word');
   const warningLangEl = document.querySelector('.game__lang');
@@ -38,6 +39,7 @@ export const runGame = () => {
     isKeyboard = false;
     isModalOpen = false;
     usedLetters = new Set();
+    clearTimeout(timerId);
     hangmanImage.src = './assets/state-0.png';
     attempts.textContent = `${countClicks} / ${MAX_VALUE}`;
 
@@ -132,7 +134,7 @@ export const runGame = () => {
     attempts.textContent = `${countClicks} / ${MAX_VALUE}`;
     nextHangmanState.src = `./assets/state-${countClicks}.png`;
     nextHangmanState.onload = () => {
-      setTimeout(() => {
+      timerId = setTimeout(() => {
         hangmanImage.src = `./assets/state-${countClicks}.png`;
         nextHangmanState.style.opacity = '0';
       }, 400);
