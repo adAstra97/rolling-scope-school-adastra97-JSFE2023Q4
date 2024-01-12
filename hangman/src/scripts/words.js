@@ -79,101 +79,84 @@ export const wordsArray = [
   },
   {
     id: 16,
-    word: 'warm',
-    definition:
-      'of or at a fairly high temperature; having a sensation of heat.',
-  },
-  {
-    id: 17,
-    word: 'happy',
-    definition: 'feeling or showing pleasure or contentment.',
-  },
-  {
-    id: 18,
     word: 'funny',
     definition: 'causing laughter or amusement; humorous.',
   },
   {
-    id: 19,
+    id: 17,
     word: 'brave',
     definition: 'ready to face and endure danger or pain; showing courage.',
   },
   {
-    id: 20,
+    id: 18,
     word: 'quiet',
     definition: 'making little or no noise; free from disturbance or tumult.',
   },
   {
-    id: 21,
-    word: 'abacus',
-    definition:
-      'a counting device that uses beads on rods to represent numbers.',
-  },
-  {
-    id: 22,
+    id: 19,
     word: 'balloon',
     definition:
       'a rubber bag that is inflated with air and used as a decoration or toy.',
   },
   {
-    id: 23,
+    id: 20,
     word: 'computer',
     definition:
       'an electronic device that can store, retrieve, and process data.',
   },
   {
-    id: 24,
+    id: 21,
     word: 'guitar',
     definition:
       'a stringed musical instrument with a fretted fingerboard and a hollow body.',
   },
   {
-    id: 25,
+    id: 22,
     word: 'lemonade',
     definition: 'a sweetened beverage made from lemon juice, sugar, and water.',
   },
   {
-    id: 26,
+    id: 23,
     word: 'microwave',
     definition:
       'an electromagnetic wave with a wavelength in the range of 1 mm to 30 cm.',
   },
   {
-    id: 27,
+    id: 24,
     word: 'newspaper',
     definition:
       'a printed publication containing news, articles, and advertisements.',
   },
   {
-    id: 28,
+    id: 25,
     word: 'octopus',
     definition: 'a sea creature with eight flexible arms and a soft body.',
   },
   {
-    id: 29,
+    id: 26,
     word: 'parachute',
     definition:
       'a device used to slow the descent of a person or object through the air.',
   },
   {
-    id: 30,
+    id: 37,
     word: 'sandwich',
     definition:
       'two or more slices of bread with a filling such as meat, cheese, or vegetables.',
   },
   {
-    id: 31,
+    id: 28,
     word: 'telescope',
     definition:
       'an optical instrument used to make distant objects appear closer and larger.',
   },
   {
-    id: 32,
+    id: 29,
     word: 'umbrella',
     definition: 'a device, used for protection against rain or sun.',
   },
   {
-    id: 33,
+    id: 30,
     word: 'violin',
     definition: 'a stringed musical instrument played with a bow.',
   },
