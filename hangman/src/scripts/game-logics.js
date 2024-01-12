@@ -58,7 +58,7 @@ export const runGame = () => {
 
   const finishGame = (rightWord) => {
     if (isWin) {
-      modalTitleEl.textContent = 'You alive!';
+      modalTitleEl.textContent = 'You are alive!';
       modalImgEl.src = './assets/win.png';
       modalImgEl.alt = 'Happy Emoji';
     } else {
@@ -100,9 +100,14 @@ export const runGame = () => {
     for (let i = 0; i < word.length; i++) {
       if (word[i] === letter) {
         hiddenLettersEl[i].textContent = letter;
-        hiddenLettersEl[i].classList.add('visible');
-        disableBtn(letter, button);
+        hiddenLettersEl[i].style.color = 'transparent';
 
+        setTimeout(() => {
+          hiddenLettersEl[i].classList.add('visible');
+          hiddenLettersEl[i].style.color = '';
+        }, 20);
+
+        disableBtn(letter, button);
         rightLetters += letter;
       }
     }
@@ -162,7 +167,11 @@ export const runGame = () => {
 
       touchedLetter = event.key;
       isKeyboard = true;
-    } else if (event.key.length === 1 && !/[a-zA-Z]/.test(event.key)) {
+    } else if (
+      event.type === 'keyup' &&
+      event.key.length === 1 &&
+      !/[a-zA-Z]/.test(event.key)
+    ) {
       warningLangEl.classList.add('visible');
       return;
     } else {
