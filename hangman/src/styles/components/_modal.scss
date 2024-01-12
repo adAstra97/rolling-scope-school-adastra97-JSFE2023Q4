@@ -10,6 +10,11 @@
   user-select: none;
   padding: 20px;
 
+  &.visible {
+    opacity: 1;
+    z-index: 1;
+  }
+
   &__inner {
     background-color: $game-background;
     max-width: 450px;
@@ -40,6 +45,7 @@
     span {
       font-weight: 600;
       text-transform: uppercase;
+      color: $attention;
     }
   }
 

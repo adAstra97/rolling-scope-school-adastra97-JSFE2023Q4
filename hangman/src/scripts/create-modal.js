@@ -11,7 +11,7 @@ export const createModal = () => {
   modalAnswer.className = 'modal__answer';
 
   modalImage.src = './assets/lose.png';
-  modalImage.alt = 'Dead smile';
+  modalImage.alt = 'Dead emoji';
 
   modalTitle.textContent = 'You lose!';
   modalAnswer.innerHTML = 'The secret word was: &nbsp;<span>horse</span>';

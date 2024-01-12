@@ -5,16 +5,17 @@
   width: 900px;
   border-radius: 15px;
   background-color: $game-background;
-  padding: 50px;
+  padding: 40px;
 
   @media (max-width: 782px) {
     flex-direction: column;
-    padding: 20px 50px;
+    padding: 20px 40px;
     gap: 40px;
   }
 
   @media (max-width: 520px) {
-    padding: 20px;
+    padding: 20px 20px 20px 25px;
+    gap: 30px;
   }
 
   &__image {
@@ -26,6 +27,7 @@
 
     img {
       max-width: 100%;
+      filter: invert(100%);
     }
   }
 
@@ -41,11 +43,15 @@
     align-items: center;
     color: $letter;
     gap: 25px;
+
+    @media (max-width: 420px) {
+      gap: 20px;
+    }
   }
 
   &__word {
     display: flex;
-    gap: 10px;
+    gap: 5px;
     list-style: none;
     margin-bottom: 20px;
 
@@ -54,9 +60,16 @@
       width: 35px;
       height: 35px;
       font-size: 2.8rem;
-      font-weight: 500;
+      font-weight: 700;
       text-transform: uppercase;
-      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      @media (max-width: 420px) {
+        width: 30px;
+        height: 30px;
+      }
 
       &.visible {
         border-bottom: 2px solid transparent;
@@ -76,6 +89,19 @@
     }
   }
 
+  &__hint {
+    min-height: 72px;
+
+    @media (max-width: 782px) {
+      max-width: 400px;
+      min-height: 44px;
+    }
+
+    @media (max-width: 370px) {
+      min-height: 59px;
+    }
+  }
+
   &__attempts span {
     color: $attention;
   }
@@ -87,14 +113,39 @@
     gap: 7px;
     margin-top: 10px;
 
+    @media (max-width: 782px) {
+      max-width: 400px;
+    }
+
     button {
       width: 40px;
       height: 40px;
       border-radius: 50%;
+      position: relative;
 
       @media (max-width: 782px) {
         width: 36px;
         height: 36px;
+      }
+
+      &[disabled] {
+        transform: translateX(-6px) translateY(-6px);
+        box-shadow: none;
+        background-color: $button-hover;
+        pointer-events: none;
+
+        &::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background-image: url("./assets/cross.png");
+          background-repeat: no-repeat;
+          background-position: center;
+          filter: brightness(150%) opacity(80%);
+        }
       }
     }
   }
