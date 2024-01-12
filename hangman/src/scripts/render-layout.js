@@ -10,7 +10,9 @@ export const renderLayout = () => {
 
   //word & keyboard
   const gameColumnRight = document.createElement('div');
+  const wordWrapper = document.createElement('div');
   const word = document.createElement('ul');
+  const lang = document.createElement('span');
   const hint = document.createElement('p');
   const attempts = document.createElement('span');
   const keyboard = document.createElement('div');
@@ -19,7 +21,9 @@ export const renderLayout = () => {
   gameColumnLeft.className = 'game__column-left';
   gameColumnRight.className = 'game__column-right';
   imageContainer.className = 'game__image';
+  wordWrapper.className = 'game__word-wrapper';
   word.className = 'game__word';
+  lang.className = 'game__lang';
   hint.className = 'game__hint';
   attempts.className = 'game__attempts';
   keyboard.className = 'game__keyboard';
@@ -31,6 +35,7 @@ export const renderLayout = () => {
   nextHangman.alt = 'Next Hangman State';
 
   title.textContent = 'Hangman Game';
+  lang.textContent = 'Only english letters!';
   hint.innerHTML = 'Hint: &nbsp;<span></span>';
   attempts.innerHTML = 'Incorrect guesses: &nbsp;<span>0 / 6</span>';
 
@@ -42,7 +47,9 @@ export const renderLayout = () => {
   imageContainer.append(imageGallows);
   imageContainer.append(nextHangman);
 
-  gameColumnRight.append(word);
+  gameColumnRight.append(wordWrapper);
+  wordWrapper.append(word);
+  wordWrapper.append(lang);
   gameColumnRight.append(hint);
   gameColumnRight.append(attempts);
   gameColumnRight.append(keyboard);

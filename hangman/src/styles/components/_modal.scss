@@ -11,7 +11,7 @@
   padding: 20px;
 
   &.visible {
-    animation: fade-in 0.4s forwards 0.8s;
+    animation: fade-in 0.4s forwards 0.4s;
   }
 
   &__inner {
@@ -35,6 +35,7 @@
       max-width: 140px;
       filter: brightness(0) invert(1);
       transform: rotateZ(10deg);
+      animation: rotate 2s infinite alternate;
     }
   }
 
@@ -42,8 +43,8 @@
     font-size: 2rem;
 
     span {
-      font-weight: 600;
       text-transform: uppercase;
+      font-weight: 600;
       color: $attention;
     }
   }

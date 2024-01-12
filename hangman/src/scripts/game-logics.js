@@ -11,6 +11,7 @@ export const runGame = () => {
   let isModalOpen = false;
 
   const wordEl = document.querySelector('.game__word');
+  const warningLangEl = document.querySelector('.game__lang');
   const hintEl = document.querySelector('.game__hint span');
   const attempts = document.querySelector('.game__attempts span');
   const hangmanImage = document.querySelector('.game__image img');
@@ -148,9 +149,14 @@ export const runGame = () => {
       event.key.length === 1 &&
       /[a-zA-Z]/.test(event.key)
     ) {
+      if (warningLangEl.classList.contains('visible')) {
+        warningLangEl.classList.remove('visible');
+      }
+
       touchedLetter = event.key;
       isKeyboard = true;
     } else {
+      warningLangEl.classList.add('visible');
       return;
     }
 
