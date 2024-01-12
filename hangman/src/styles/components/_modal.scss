@@ -9,11 +9,9 @@
   background-color: #130e18b3;
   user-select: none;
   padding: 20px;
-  transition: opacity 0.4s ease-out, z-index 0.4s ease-out;
 
   &.visible {
-    opacity: 1;
-    z-index: 1;
+    animation: fade-in 0.4s forwards 0.8s;
   }
 
   &__inner {

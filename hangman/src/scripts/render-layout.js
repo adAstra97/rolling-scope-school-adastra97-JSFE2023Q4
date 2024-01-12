@@ -5,6 +5,7 @@ export const renderLayout = () => {
   const gameColumnLeft = document.createElement('div');
   const imageContainer = document.createElement('div');
   const imageGallows = document.createElement('img');
+  const nextHangman = document.createElement('img');
   const title = document.createElement('h1');
 
   //word & keyboard
@@ -22,9 +23,12 @@ export const renderLayout = () => {
   hint.className = 'game__hint';
   attempts.className = 'game__attempts';
   keyboard.className = 'game__keyboard';
+  nextHangman.className = 'next-state';
 
   imageGallows.src = './assets/state-0.png';
   imageGallows.alt = 'Hangman Game';
+  nextHangman.src = '';
+  nextHangman.alt = 'Next Hangman State';
 
   title.textContent = 'Hangman Game';
   hint.innerHTML = 'Hint: &nbsp;<span></span>';
@@ -36,6 +40,7 @@ export const renderLayout = () => {
   gameColumnLeft.append(imageContainer);
   gameColumnLeft.append(title);
   imageContainer.append(imageGallows);
+  imageContainer.append(nextHangman);
 
   gameColumnRight.append(word);
   gameColumnRight.append(hint);

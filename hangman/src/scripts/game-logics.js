@@ -14,6 +14,7 @@ export const runGame = () => {
   const hintEl = document.querySelector('.game__hint span');
   const attempts = document.querySelector('.game__attempts span');
   const hangmanImage = document.querySelector('.game__image img');
+  const nextHangmanState = document.querySelector('.next-state');
   const keyboardContainer = document.querySelector('.game__keyboard');
   const buttonsArray = keyboardContainer.querySelectorAll('button');
 
@@ -25,7 +26,7 @@ export const runGame = () => {
 
   const checkLettersDebounce = debounce((letter) => {
     checkLetters(letter);
-  }, 120);
+  }, 100);
 
   const restartGame = () => {
     event.target.blur();
@@ -100,7 +101,7 @@ export const runGame = () => {
     if (rightLetters.length === word.length) {
       isWin = true;
 
-      setTimeout(() => finishGame(word), 200);
+      finishGame(word);
     }
   };
 
@@ -115,11 +116,21 @@ export const runGame = () => {
 
     countClicks++;
     attempts.textContent = `${countClicks} / ${MAX_VALUE}`;
-    hangmanImage.src = `./assets/state-${countClicks}.png`;
+    nextHangmanState.src = `./assets/state-${countClicks}.png`;
+    nextHangmanState.onload = () => {
+      setTimeout(() => {
+        hangmanImage.src = `./assets/state-${countClicks}.png`;
+        nextHangmanState.style.opacity = '0';
+      }, 400);
+    };
+
+    nextHangmanState.classList.add('next-state');
+    nextHangmanState.style.opacity = '1';
+
 
     if (countClicks === MAX_VALUE) {
       isWin = false;
-      setTimeout(() => finishGame(word), 200);
+      finishGame(word);
     }
   };
 
