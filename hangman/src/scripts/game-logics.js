@@ -30,7 +30,7 @@ export const runGame = () => {
     checkLetters(letter);
   }, 100);
 
-  const restartGame = () => {
+  const restartGame = (event) => {
     event.target.blur();
     wordEl.innerHTML = '';
     countClicks = 0;

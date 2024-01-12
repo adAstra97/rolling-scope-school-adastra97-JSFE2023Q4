@@ -26,6 +26,11 @@ body {
   justify-content: center;
   background-color: $body-background;
   min-height: 100dvh;
+  overflow: hidden;
+
+  @media (max-width: 900px) {
+    background-color: $game-background;
+  }
 }
 
 h1 {
@@ -94,4 +99,8 @@ button {
   right: -110px;
   z-index: 1;
   filter: brightness(0.65);
+
+  @media (max-width: 782px) {
+    bottom: -5%;
+  }
 }
