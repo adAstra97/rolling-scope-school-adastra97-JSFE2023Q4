@@ -41,6 +41,7 @@ export const runGame = () => {
     usedLetters = new Set();
     clearTimeout(timerId);
     hangmanImage.src = './assets/state-0.png';
+    nextHangmanState.src = '';
     attempts.textContent = `${countClicks} / ${MAX_VALUE}`;
 
     buttonsArray.forEach((item) => (item.disabled = false));
@@ -132,6 +133,7 @@ export const runGame = () => {
 
     countClicks++;
     attempts.textContent = `${countClicks} / ${MAX_VALUE}`;
+
     nextHangmanState.src = `./assets/state-${countClicks}.png`;
     nextHangmanState.onload = () => {
       timerId = setTimeout(() => {
@@ -140,7 +142,6 @@ export const runGame = () => {
       }, 300);
     };
 
-    nextHangmanState.classList.add('next-state');
     nextHangmanState.style.opacity = '1';
 
     if (countClicks === MAX_VALUE) {
