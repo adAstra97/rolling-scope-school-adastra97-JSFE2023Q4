@@ -168,7 +168,8 @@ export const runGame = () => {
         warningLangEl.classList.remove('visible');
       }
 
-      touchedLetter = event.key;
+      touchedLetter = event.key.toLowerCase();
+      console.log(touchedLetter);
       isKeyboard = true;
     } else if (
       event.type === 'keyup' &&
