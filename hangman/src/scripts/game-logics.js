@@ -28,7 +28,7 @@ export const runGame = () => {
 
   const checkLettersDebounce = debounce((letter) => {
     checkLetters(letter);
-  }, 100);
+  }, 20);
 
   const restartGame = (event) => {
     event.target.blur();
