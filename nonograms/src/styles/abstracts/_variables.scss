@@ -1,0 +1,33 @@
+:root {
+  --background-color: #fdfdfd;
+  --text-color: #444444;
+  --divider: #555555;
+  --cell: #cccccc;
+  --clicked-cell: #454545;
+  --cross: #898989;
+}
+
+body {
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+body.dark-theme {
+  --background-color: #222222;
+  --text-color: #ffffff;
+  --divider: #aaaaaa;
+  --cell: #cccccc;
+  --clicked-cell: #f8f8f8;
+  --cross: #c9c9c9;
+}
+
+// a {
+//   color: var(--accent-color);
+// }
+
+// @media (prefers-color-scheme: dark) {
+//   :root {
+//     --background-color: #222222;
+//     --text-color: #ffffff;
+//   }
+// }
