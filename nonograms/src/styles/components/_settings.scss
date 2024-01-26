@@ -1,0 +1,27 @@
+.settings {
+  font-size: 1.6rem;
+  padding: 20px;
+  background-color: var(--settings);
+  border-radius: 10px;
+  height: fit-content;
+  align-self: center;
+
+  &__inner {
+
+  }
+}
+
+.picture {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  &__select {
+    cursor: pointer;
+  }
+
+  &__option {
+    padding: 2px;
+  }
+
+}

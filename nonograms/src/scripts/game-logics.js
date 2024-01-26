@@ -1,8 +1,9 @@
 import { templates } from './templates';
 import { generatePuzzle } from './generate-puzzle';
-import { clickCells } from './click-cells';
+import { addSettings } from './add-settings';
 
 export const startGame = () => {
-  generatePuzzle(templates[6]);
-  clickCells();
+  const resultArr = [];
+  generatePuzzle(resultArr, templates[0]);
+  addSettings(resultArr);
 };

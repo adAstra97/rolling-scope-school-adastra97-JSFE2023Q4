@@ -1,10 +1,22 @@
+import { clickCells } from './click-cells';
 import { nonogramTbody } from './render-layout';
 
-export const generatePuzzle = (picture) => {
+export const generatePuzzle = (currentStateArr, picture) => {
   const { size, name, image, hintsY, hintsX } = picture;
-  const currentStateArr = Array.from({ length: size }, () =>
-    Array.from({ length: size }, () => 0),
-  );
+
+  if (currentStateArr.length > 0) {
+    currentStateArr.length = 0;
+  }
+
+  for (let i = 0; i < size; i++) {
+    let subarr = [];
+
+    for (let j = 0; j < size; j++) {
+      subarr.push(0);
+    }
+
+    currentStateArr.push(subarr);
+  }
 
   for (let i = 0; i <= size; i++) {
     const row = document.createElement('tr');
@@ -14,6 +26,7 @@ export const generatePuzzle = (picture) => {
 
       if (i === 0 && j === 0) {
         cell.className = 'empty';
+        cell.textContent = 'N';
       } else if (i === 0 && j > 0) {
         cell.className = 'hint top';
 
@@ -59,8 +72,5 @@ export const generatePuzzle = (picture) => {
     nonogramTbody.appendChild(row);
   }
 
-  localStorage.setItem('nonogram', JSON.stringify(image));
-  localStorage.setItem('hintsY', JSON.stringify(hintsY));
-  localStorage.setItem('hintsX', JSON.stringify(hintsX));
-  localStorage.setItem('currentState', JSON.stringify(currentStateArr));
+  clickCells(currentStateArr, image);
 };
