@@ -3,7 +3,7 @@ import { generatePuzzle } from './generate-puzzle';
 import { addSettings } from './add-settings';
 
 export const startGame = () => {
-  const resultArr = [];
-  generatePuzzle(resultArr, templates[0]);
-  addSettings(resultArr);
+  const currentArr = [];
+  generatePuzzle(currentArr, templates[0]);
+  addSettings(currentArr);
 };
