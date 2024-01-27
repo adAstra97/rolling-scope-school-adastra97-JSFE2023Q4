@@ -1,5 +1,17 @@
 import { createDOMElement } from './helpers/create-element';
 
+const audioBlack = createDOMElement('audio', '', {
+  src: './audio/black.wav',
+});
+const audioCross = createDOMElement('audio', '', {
+  src: './audio/cross.wav',
+});
+const audioEmpty = createDOMElement('audio', '', {
+  src: './audio/empty.wav',
+});
+const audioWin = createDOMElement('audio', '', {
+  src: './audio/win.wav',
+});
 const app = createDOMElement('main', 'app');
 const container = createDOMElement('div', 'settings');
 const settings = createDOMElement('div', 'settings__inner');
@@ -29,6 +41,10 @@ const modalButton = createDOMElement('button', 'modal__btn btn-black', {
 });
 
 export const addElements = () => {
+  document.body.append(audioBlack);
+  document.body.append(audioCross);
+  document.body.append(audioEmpty);
+  document.body.append(audioWin);
   document.body.append(app);
   app.append(container);
   app.append(puzzle);
@@ -50,6 +66,10 @@ export const addElements = () => {
 };
 
 export {
+  audioBlack,
+  audioCross,
+  audioEmpty,
+  audioWin,
   nonogram,
   nonogramTbody,
   modalWindow,

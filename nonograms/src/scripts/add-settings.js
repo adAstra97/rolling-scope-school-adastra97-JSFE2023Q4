@@ -1,5 +1,10 @@
 import { generatePuzzle } from './generate-puzzle';
-import { modalTitle, nonogramTbody, pictureSelect, resetButton, timerTime } from './render-layout';
+import {
+  nonogramTbody,
+  pictureSelect,
+  resetButton,
+  timerTime,
+} from './render-layout';
 import { timerInterval } from './set-timer';
 import { templates } from './templates';
 

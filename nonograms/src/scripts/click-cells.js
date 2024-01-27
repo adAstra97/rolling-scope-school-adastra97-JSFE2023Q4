@@ -1,4 +1,4 @@
-import { nonogramTbody, modalWindow } from './render-layout';
+import { nonogramTbody, modalWindow, audioWin } from './render-layout';
 import { updateArray } from './helpers/update-array';
 import { startTimer, stopTimer } from './set-timer';
 
@@ -23,6 +23,7 @@ export const clickCells = (currentStateArr, resultStateArr, isFirstClick) => {
       if (checkingArrWithoutMinus.toString() === resultStateArr.toString()) {
         stopTimer();
         modalWindow.classList.add('visible');
+        audioWin.play();
       }
     }
   };
