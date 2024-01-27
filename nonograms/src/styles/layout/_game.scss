@@ -1,5 +1,6 @@
 .nonogram {
   border-spacing: 0;
+  pointer-events: auto;
   // border-top-left-radius: 10px;
   // border-top: 3px solid var(--divider);
   // border-left: 3px solid var(--divider);
@@ -24,6 +25,10 @@
     text-align: center;
     background-color: var(--divider);
     color: var(--background-color);
+  }
+
+  &.disable {
+    pointer-events: none;
   }
 }
 

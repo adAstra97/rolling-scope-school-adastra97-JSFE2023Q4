@@ -1,7 +1,8 @@
 import { clickCells } from './click-cells';
-import { nonogramTbody } from './render-layout';
+import { nonogram, nonogramTbody } from './render-layout';
+import { templates } from './templates';
 
-export const generatePuzzle = (currentStateArr, picture) => {
+export const generatePuzzle = (currentStateArr, picture = templates[0]) => {
   const { size, name, image, hintsY, hintsX } = picture;
 
   if (currentStateArr.length > 0) {
@@ -70,6 +71,7 @@ export const generatePuzzle = (currentStateArr, picture) => {
     }
 
     nonogramTbody.appendChild(row);
+    nonogram.classList.remove('disable');
   }
 
   clickCells(currentStateArr, image);

@@ -1,8 +1,10 @@
 import { generatePuzzle } from './generate-puzzle';
-import { nonogramTbody, pictureSelect } from './render-layout';
+import { nonogramTbody, pictureSelect, resetButton } from './render-layout';
 import { templates } from './templates';
 
 export const addSettings = (arr) => {
+  let chosenOption;
+
   const addOptions = () => {
     for (let i = 0; i < templates.length; i++) {
       const { size, name } = templates[i];
@@ -17,14 +19,20 @@ export const addSettings = (arr) => {
 
   const chooseOption = () => {
     const title = event.target.value;
-    const chosenOption = templates.find((item) => item.name === title);
+    chosenOption = templates.find((item) => item.name === title);
 
     nonogramTbody.innerHTML = '';
 
     generatePuzzle(arr, chosenOption);
   };
 
+  const resetGame = () => {
+    nonogramTbody.innerHTML = '';
+    generatePuzzle(arr, chosenOption);
+  };
+
   addOptions();
 
   pictureSelect.addEventListener('change', chooseOption);
+  resetButton.addEventListener('click', resetGame);
 };

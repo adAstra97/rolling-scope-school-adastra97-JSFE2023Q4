@@ -1,12 +1,14 @@
 import '../styles/main.scss';
 
 import { addElements } from './render-layout';
-import { startGame } from './game-logics';
+import { runGame } from './game-process';
+import { finishGame } from './finish-game';
 // import { app } from './render-layout';
 
 window.addEventListener('load', () => {
   addElements();
-  startGame();
+  runGame();
+  finishGame();
 });
 
 

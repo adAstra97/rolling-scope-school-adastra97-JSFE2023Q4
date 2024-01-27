@@ -8,7 +8,20 @@
   align-self: center;
 
   &__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+}
 
+.timer {
+  &__span {
+    font-weight: 700;
+    color: var(--text-color);
+  }
+
+  &__time {
+    
   }
 }
 
