@@ -1,9 +1,15 @@
 import { nonogramTbody, modalWindow } from './render-layout';
 import { updateArray } from './helpers/update-array';
+import { startTimer, stopTimer } from './set-timer';
 
-export const clickCells = (currentStateArr, resultStateArr) => {
+export const clickCells = (currentStateArr, resultStateArr, isFirstClick) => {
   const chooseCell = (event) => {
     if (event.target.closest('.cell')) {
+      if (isFirstClick) {
+        startTimer();
+        isFirstClick = false;
+      }
+
       const cell = event.target;
       const row = +cell.dataset.row;
       const col = +cell.dataset.col;
@@ -15,6 +21,7 @@ export const clickCells = (currentStateArr, resultStateArr) => {
       );
 
       if (checkingArrWithoutMinus.toString() === resultStateArr.toString()) {
+        stopTimer();
         modalWindow.classList.add('visible');
       }
     }

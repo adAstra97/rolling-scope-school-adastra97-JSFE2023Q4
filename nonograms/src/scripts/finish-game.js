@@ -1,4 +1,4 @@
-import { nonogram, modalButton, modalWindow } from './render-layout';
+import { nonogram, modalButton, modalWindow, timerTime } from './render-layout';
 
 export const finishGame = () => {
   const handleFinishImage = () => {

@@ -1,5 +1,6 @@
 import { generatePuzzle } from './generate-puzzle';
-import { nonogramTbody, pictureSelect, resetButton } from './render-layout';
+import { modalTitle, nonogramTbody, pictureSelect, resetButton, timerTime } from './render-layout';
+import { timerInterval } from './set-timer';
 import { templates } from './templates';
 
 export const addSettings = (arr) => {
@@ -22,13 +23,16 @@ export const addSettings = (arr) => {
     chosenOption = templates.find((item) => item.name === title);
 
     nonogramTbody.innerHTML = '';
-
     generatePuzzle(arr, chosenOption);
+    clearInterval(timerInterval);
+    timerTime.textContent = '00:00';
   };
 
   const resetGame = () => {
     nonogramTbody.innerHTML = '';
     generatePuzzle(arr, chosenOption);
+    clearInterval(timerInterval);
+    timerTime.textContent = '00:00';
   };
 
   addOptions();

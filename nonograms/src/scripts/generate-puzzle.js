@@ -4,6 +4,7 @@ import { templates } from './templates';
 
 export const generatePuzzle = (currentStateArr, picture = templates[0]) => {
   const { size, name, image, hintsY, hintsX } = picture;
+  let isFirstClick = true;
 
   if (currentStateArr.length > 0) {
     currentStateArr.length = 0;
@@ -74,5 +75,5 @@ export const generatePuzzle = (currentStateArr, picture = templates[0]) => {
     nonogram.classList.remove('disable');
   }
 
-  clickCells(currentStateArr, image);
+  clickCells(currentStateArr, image, isFirstClick);
 };

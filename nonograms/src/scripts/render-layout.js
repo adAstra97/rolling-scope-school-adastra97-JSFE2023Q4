@@ -23,9 +23,7 @@ const nonogram = createDOMElement('table', 'nonogram');
 const nonogramTbody = document.createElement('tbody');
 const modalWindow = createDOMElement('div', 'modal');
 const modalInner = createDOMElement('div', 'modal__inner');
-const modalTitle = createDOMElement('h3', 'modal__title', {
-  textContent: 'Great! You have solved the nonogram!',
-});
+const modalTitle = createDOMElement('h3', 'modal__title');
 const modalButton = createDOMElement('button', 'modal__btn btn-black', {
   textContent: 'Okey',
 });
@@ -57,6 +55,7 @@ export {
   modalWindow,
   timerTime,
   pictureSelect,
+  modalTitle,
   modalButton,
   resetButton,
 };
