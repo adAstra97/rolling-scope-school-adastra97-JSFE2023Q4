@@ -16,9 +16,9 @@ html, body {
 }
 
 body {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  // display: flex;
+  // align-items: center;
+  // justify-content: center;
 }
 
 h1 {
@@ -27,12 +27,4 @@ h1 {
 
 a {
   text-decoration: none;
-}
-
-.app {
-  display: flex;
-  justify-content: space-between;
-  width: 100%;
-  padding: 0 20px;
-  max-width: 1000px;
 }

@@ -43,5 +43,10 @@
   &__option {
     padding: 2px;
   }
+}
 
+.saving {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
 }

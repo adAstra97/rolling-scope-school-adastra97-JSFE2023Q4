@@ -1,12 +1,15 @@
 :root {
+  --contrast: #454545;
   --background-color: #fdfdfd;
   --text-color: #444444;
+  --modal-border: #444444;
   --divider: #555555;
   --cell: #cccccc;
   --clicked-cell: #454545;
   --cross: #898989;
   --settings: #d4d4d4;
   --text-btn: #ffffff;
+  --disabled: #bbbbbb;
 }
 
 body {
@@ -15,14 +18,17 @@ body {
 }
 
 body.dark-theme {
+  --contrast: #f8f8f8;
   --background-color: #222222;
   --text-color: #ffffff;
-  --divider: #aaaaaa;
-  --cell: #cccccc;
+  --modal-border: #ffffff;
+  --divider: #f8f8f8;
+  --cell: #aeaeae;
   --clicked-cell: #f8f8f8;
   --cross: #c9c9c9;
   --settings: #d4d4d4;
   --text-btn: #000000;
+  --disabled: #bbbbbb;
 }
 
 // a {

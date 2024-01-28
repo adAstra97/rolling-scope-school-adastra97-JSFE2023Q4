@@ -1,0 +1,56 @@
+.app {
+  &__header {
+    background-color: var(--contrast);
+    padding: 10px 20px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 50px;
+  }
+
+  &__logo {
+    font-size: 4.2rem;
+    font-weight: 500;
+    color: var(--text-btn);
+  }
+
+  &__main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 0 20px;
+    min-height: 470px;
+    max-width: 920px;
+    margin: 0 auto;
+  }
+
+  &__menu {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+
+  &__theme,
+  &__leaderboard {
+    border: none;
+    outline: none;
+    background-color: transparent;
+    color: var(--text-btn);
+    font-size: 2.4rem;
+    font-weight: 500;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: border-bottom 0.2s linear;
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        border-bottom: 2px solid var(--text-btn);
+      }
+    }
+  }
+
+  &__burger {
+    display: none;
+  }
+}

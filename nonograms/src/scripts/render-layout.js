@@ -12,7 +12,20 @@ const audioEmpty = createDOMElement('audio', '', {
 const audioWin = createDOMElement('audio', '', {
   src: './audio/win.wav',
 });
-const app = createDOMElement('main', 'app');
+const app = createDOMElement('div', 'app');
+const header = createDOMElement('header', 'app__header');
+const logo = createDOMElement('span', 'app__logo', {
+  textContent: 'Nonogram',
+});
+const menu = createDOMElement('nav', 'app__menu');
+const theme = createDOMElement('button', 'app__theme', {
+  textContent: 'Change theme',
+});
+const leaderboard = createDOMElement('button', 'app__leaderboard', {
+  textContent: 'Leaderboard',
+});
+const burgerMenu = createDOMElement('button', 'app__burger');
+const main = createDOMElement('div', 'app__main');
 const container = createDOMElement('div', 'settings');
 const settings = createDOMElement('div', 'settings__inner');
 const timer = createDOMElement('div', 'timer');
@@ -27,7 +40,16 @@ const pictureLabel = createDOMElement('label', 'picture__label', {
   textContent: 'Choose a picture:',
 });
 const pictureSelect = createDOMElement('select', 'picture__select');
-const resetButton = createDOMElement('button', 'reset btn-black', {
+const savingContainer = createDOMElement('div', 'saving');
+const savingButton = createDOMElement('button', 'btn btn_save', {
+  textContent: 'Save game',
+  disabled: true,
+});
+const continueButton = createDOMElement('button', 'btn btn_save', {
+  textContent: 'Continue last game',
+  disabled: true,
+});
+const resetButton = createDOMElement('button', 'btn btn_black', {
   textContent: 'Reset game',
 });
 const puzzle = createDOMElement('div', 'puzzle');
@@ -36,7 +58,7 @@ const nonogramTbody = document.createElement('tbody');
 const modalWindow = createDOMElement('div', 'modal');
 const modalInner = createDOMElement('div', 'modal__inner');
 const modalTitle = createDOMElement('h3', 'modal__title');
-const modalButton = createDOMElement('button', 'modal__btn btn-black', {
+const modalButton = createDOMElement('button', 'btn btn_black', {
   textContent: 'Okey',
 });
 
@@ -46,9 +68,17 @@ export const addElements = () => {
   document.body.append(audioEmpty);
   document.body.append(audioWin);
   document.body.append(app);
-  app.append(container);
-  app.append(puzzle);
+  main.append(container);
+  main.append(puzzle);
+  app.append(header);
+  app.append(main);
   app.append(modalWindow);
+
+  header.append(logo);
+  header.append(menu);
+  menu.append(theme);
+  menu.append(leaderboard);
+  menu.append(burgerMenu);
 
   container.append(settings);
   settings.append(timer);
@@ -57,6 +87,9 @@ export const addElements = () => {
   settings.append(picture);
   picture.append(pictureLabel);
   picture.append(pictureSelect);
+  settings.append(savingContainer);
+  savingContainer.append(savingButton);
+  savingContainer.append(continueButton);
   settings.append(resetButton);
   puzzle.append(nonogram);
   nonogram.append(nonogramTbody);
@@ -70,6 +103,7 @@ export {
   audioCross,
   audioEmpty,
   audioWin,
+  theme,
   nonogram,
   nonogramTbody,
   modalWindow,
@@ -78,4 +112,6 @@ export {
   modalTitle,
   modalButton,
   resetButton,
+  savingButton,
+  continueButton,
 };

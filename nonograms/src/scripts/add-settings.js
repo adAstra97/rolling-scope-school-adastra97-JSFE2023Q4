@@ -3,14 +3,14 @@ import {
   nonogramTbody,
   pictureSelect,
   resetButton,
+  savingButton,
   timerTime,
 } from './render-layout';
+import { saveGame } from './save-game';
 import { timerInterval } from './set-timer';
 import { templates } from './templates';
 
 export const addSettings = (arr) => {
-  let chosenOption;
-
   const addOptions = () => {
     for (let i = 0; i < templates.length; i++) {
       const { size, name } = templates[i];
@@ -23,21 +23,30 @@ export const addSettings = (arr) => {
     }
   };
 
-  const chooseOption = () => {
-    const title = event.target.value;
-    chosenOption = templates.find((item) => item.name === title);
-
-    nonogramTbody.innerHTML = '';
-    generatePuzzle(arr, chosenOption);
+  const chooseOption = async () => {
     clearInterval(timerInterval);
     timerTime.textContent = '00:00';
+    const title = event.target.value;
+    const chosenOption = templates.find((item) => item.name === title);
+
+    savingButton.disabled = true;
+    nonogramTbody.innerHTML = '';
+    generatePuzzle(arr, chosenOption);
+    saveGame(arr);
   };
 
-  const resetGame = () => {
-    nonogramTbody.innerHTML = '';
-    generatePuzzle(arr, chosenOption);
+  const resetGame = async () => {
     clearInterval(timerInterval);
     timerTime.textContent = '00:00';
+
+    const chosenOption = templates.find(
+      (item) => item.name === pictureSelect.value,
+    );
+
+    savingButton.disabled = true;
+    nonogramTbody.innerHTML = '';
+    saveGame(arr);
+    generatePuzzle(arr, chosenOption);
   };
 
   addOptions();
