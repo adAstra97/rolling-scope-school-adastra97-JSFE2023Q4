@@ -61,6 +61,30 @@ const modalTitle = createDOMElement('h3', 'modal__title');
 const modalButton = createDOMElement('button', 'btn btn_black', {
   textContent: 'Okey',
 });
+const leaderboardContainer = createDOMElement('div', 'leaderboard');
+const leaderboardInner = createDOMElement('div', 'leaderboard__inner');
+const leaderboardTitle = createDOMElement('h2', 'leaderboard__title', {
+  textContent: 'Leaderboard',
+});
+const leaderboardEmpty = createDOMElement('div', 'leaderboard__empty', {
+  textContent: 'Leaderboard is empty..',
+});
+const leadersTable = createDOMElement('table', 'leaderboard__table');
+const thead = document.createElement('thead');
+const headerRow = document.createElement('tr');
+const headers = ['№', 'Puzzle', 'Difficulty', 'Time'];
+
+headers.forEach((item) => {
+  const th = document.createElement('th');
+  th.textContent = item;
+  headerRow.append(th);
+});
+
+const tbody = document.createElement('tbody');
+
+const leaderboardButton = createDOMElement('button', 'btn btn_black', {
+  textContent: 'Close',
+});
 
 export const addElements = () => {
   document.body.append(audioBlack);
@@ -73,6 +97,7 @@ export const addElements = () => {
   app.append(header);
   app.append(main);
   app.append(modalWindow);
+  app.append(leaderboardContainer);
 
   header.append(logo);
   header.append(menu);
@@ -96,6 +121,14 @@ export const addElements = () => {
   modalWindow.append(modalInner);
   modalInner.append(modalTitle);
   modalInner.append(modalButton);
+  leaderboardContainer.append(leaderboardInner);
+  leaderboardInner.append(leaderboardTitle);
+  leaderboardInner.append(leaderboardEmpty);
+  thead.append(headerRow);
+  leadersTable.append(thead);
+  leaderboardInner.append(leadersTable);
+  leadersTable.append(tbody);
+  leaderboardInner.append(leaderboardButton);
 };
 
 export {
@@ -114,4 +147,10 @@ export {
   resetButton,
   savingButton,
   continueButton,
+  leaderboard,
+  leaderboardEmpty,
+  leaderboardContainer,
+  leadersTable,
+  tbody,
+  leaderboardButton,
 };

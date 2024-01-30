@@ -7,6 +7,7 @@ import {
 } from './render-layout';
 import { updateArray } from './helpers/update-array';
 import { loadingTime, startTimer, stopTimer } from './set-timer';
+import { saveResult } from './save-result';
 
 export const clickCells = (currentStateArr, resultObj) => {
   let isFirstClick = true;
@@ -35,6 +36,7 @@ export const clickCells = (currentStateArr, resultObj) => {
       if (checkingArrWithoutMinus.toString() === resultObj.image.toString()) {
         stopTimer();
         modalWindow.classList.add('visible');
+        saveResult();
         audioWin.play();
       }
     }

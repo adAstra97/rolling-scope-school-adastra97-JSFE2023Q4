@@ -1,0 +1,29 @@
+.leaderboard {
+  &__inner {
+    max-width: 500px;
+    padding: 20px 25px;
+  }
+  &__title {
+    font-size: 2.4rem;
+    font-weight: 700;
+  }
+
+  &__empty {
+    font-size: 1.8rem;
+    display: none;
+
+    &.visible {
+      display: block;
+    }
+  }
+
+  &__table {
+    display: none;
+    font-size: 1.6rem;
+    border-spacing: 20px;
+
+    &.visible {
+      display: table;
+    }
+  }
+}

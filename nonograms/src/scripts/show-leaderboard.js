@@ -1,0 +1,54 @@
+import {
+  leaderboard,
+  leaderboardButton,
+  leaderboardContainer,
+  leaderboardEmpty,
+  leadersTable,
+  tbody,
+} from './render-layout';
+
+const createLeadersTable = (winners) => {
+  winners.forEach((winner, index) => {
+    const row = document.createElement('tr');
+    const cellNumber = document.createElement('td');
+    cellNumber.textContent = index + 1;
+    row.append(cellNumber);
+
+    const valuesArr = Object.values(winner);
+
+    valuesArr.forEach((text) => {
+      if (text !== valuesArr.at(-1)) {
+        const cell = document.createElement('td');
+        cell.textContent = text;
+        row.append(cell);
+      }
+    });
+
+    tbody.append(row);
+  });
+};
+
+export const showLeaderboard = () => {
+  leaderboard.addEventListener('click', () => {
+    if (!localStorage.getItem('leaderboard')) {
+      leaderboardEmpty.classList.add('visible');
+
+      if (leadersTable.classList.contains('visible')) {
+        leaderboard.classList.remove('visible');
+      }
+    } else {
+      leaderboardEmpty.classList.remove('visible');
+
+      tbody.innerHTML = '';
+      const winnersArr = JSON.parse(localStorage.getItem('leaderboard'));
+      createLeadersTable(winnersArr);
+      leadersTable.classList.add('visible');
+    }
+
+    leaderboardContainer.classList.toggle('visible');
+  });
+
+  leaderboardButton.addEventListener('click', () => {
+    leaderboardContainer.classList.remove('visible');
+  });
+};
