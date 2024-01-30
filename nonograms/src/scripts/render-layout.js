@@ -58,6 +58,9 @@ const resetButton = createDOMElement('button', 'btn btn_black', {
 const puzzle = createDOMElement('div', 'puzzle');
 const nonogram = createDOMElement('table', 'nonogram');
 const nonogramTbody = document.createElement('tbody');
+const solutionButton = createDOMElement('button', 'btn btn_black', {
+  textContent: 'Solution',
+});
 const modalWindow = createDOMElement('div', 'modal');
 const modalInner = createDOMElement('div', 'modal__inner');
 const modalTitle = createDOMElement('h3', 'modal__title');
@@ -121,6 +124,7 @@ export const addElements = () => {
   savingContainer.append(continueButton);
   settings.append(resetButton);
   puzzle.append(nonogram);
+  puzzle.append(solutionButton);
   nonogram.append(nonogramTbody);
   modalWindow.append(modalInner);
   modalInner.append(modalTitle);
@@ -142,6 +146,7 @@ export {
   audioWin,
   theme,
   nonogram,
+  solutionButton,
   nonogramTbody,
   modalWindow,
   timerTime,

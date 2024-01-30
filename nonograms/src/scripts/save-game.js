@@ -1,4 +1,5 @@
 import { clickCells } from './click-cells';
+import { colorizeImage } from './colorize-image';
 import { drawPuzzle } from './draw-puzzle';
 import {
   continueButton,
@@ -44,22 +45,7 @@ export const saveGame = (currentStateArr) => {
     );
 
     clickCells(savedState, resultTemplate);
-
-    for (let i = 0; i < savedState.length; i++) {
-      for (let j = 0; j < savedState.length; j++) {
-        if (savedState[i][j] === 1) {
-          const selector = `.cell[data-row="${i}"][data-col="${j}"]`;
-          const cell = nonogramTbody.querySelector(selector);
-          cell.classList.add('clicked');
-        } else if (savedState[i][j] === -1) {
-          const selector = `.cell[data-row="${i}"][data-col="${j}"]`;
-          const cell = nonogramTbody.querySelector(selector);
-          cell.textContent = 'X';
-        }
-      }
-    }
-
-    console.log(currentStateArr);
+    colorizeImage(savedState);
   };
 
   savingButton.onclick = handleSaveState;

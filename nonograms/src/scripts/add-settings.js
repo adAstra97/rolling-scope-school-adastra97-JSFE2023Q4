@@ -1,10 +1,14 @@
+import { colorizeImage } from './colorize-image';
+import { drawPuzzle } from './draw-puzzle';
 import { generatePuzzle } from './generate-puzzle';
 import {
+  nonogram,
   nonogramTbody,
   pictureSelect,
   randomButton,
   resetButton,
   savingButton,
+  solutionButton,
   timerTime,
 } from './render-layout';
 import { saveGame } from './save-game';
@@ -75,8 +79,25 @@ export const addSettings = (arr) => {
     generatePuzzle(arr, templates[randomIndex]);
   };
 
+  const showSolution = () => {
+    clearInterval(timerInterval);
+    timerTime.textContent = '00:00';
+
+    const chosenOption = templates.find(
+      (item) => item.name === pictureSelect.value,
+    );
+
+    savingButton.disabled = true;
+    nonogramTbody.innerHTML = '';
+    drawPuzzle(chosenOption.size, chosenOption.hintsY, chosenOption.hintsX);
+
+    nonogram.classList.add('disable');
+    colorizeImage(chosenOption.image);
+  };
+
   addOptions();
 
+  solutionButton.addEventListener('click', showSolution);
   pictureSelect.addEventListener('change', chooseOption);
   resetButton.addEventListener('click', resetGame);
   randomButton.addEventListener('click', showRandomGame);

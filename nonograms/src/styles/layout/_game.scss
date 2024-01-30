@@ -1,3 +1,10 @@
+.puzzle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
 .nonogram {
   border-spacing: 0;
   pointer-events: auto;
