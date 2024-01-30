@@ -40,6 +40,9 @@ const pictureLabel = createDOMElement('label', 'picture__label', {
   textContent: 'Choose a picture:',
 });
 const pictureSelect = createDOMElement('select', 'picture__select');
+const randomButton = createDOMElement('button', 'btn btn_black', {
+  textContent: 'Random game',
+});
 const savingContainer = createDOMElement('div', 'saving');
 const savingButton = createDOMElement('button', 'btn btn_save', {
   textContent: 'Save game',
@@ -112,6 +115,7 @@ export const addElements = () => {
   settings.append(picture);
   picture.append(pictureLabel);
   picture.append(pictureSelect);
+  settings.append(randomButton);
   settings.append(savingContainer);
   savingContainer.append(savingButton);
   savingContainer.append(continueButton);
@@ -144,6 +148,7 @@ export {
   pictureSelect,
   modalTitle,
   modalButton,
+  randomButton,
   resetButton,
   savingButton,
   continueButton,

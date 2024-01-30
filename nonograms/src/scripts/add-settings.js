@@ -2,6 +2,7 @@ import { generatePuzzle } from './generate-puzzle';
 import {
   nonogramTbody,
   pictureSelect,
+  randomButton,
   resetButton,
   savingButton,
   timerTime,
@@ -9,6 +10,15 @@ import {
 import { saveGame } from './save-game';
 import { timerInterval } from './set-timer';
 import { templates } from './templates';
+
+const getRandomIndex = (lastIndex) => {
+  const newIndex = Math.floor(Math.random() * templates.length);
+  if (newIndex === lastIndex) {
+    return getRandomIndex(lastIndex);
+  } else {
+    return newIndex;
+  }
+};
 
 export const addSettings = (arr) => {
   const addOptions = () => {
@@ -49,8 +59,25 @@ export const addSettings = (arr) => {
     generatePuzzle(arr, chosenOption);
   };
 
+  let lastIndex = -1;
+
+  const showRandomGame = () => {
+    clearInterval(timerInterval);
+    timerTime.textContent = '00:00';
+
+    let randomIndex = getRandomIndex(lastIndex);
+    lastIndex = randomIndex;
+
+    pictureSelect.value = templates[randomIndex].name;
+
+    savingButton.disabled = true;
+    nonogramTbody.innerHTML = '';
+    generatePuzzle(arr, templates[randomIndex]);
+  };
+
   addOptions();
 
   pictureSelect.addEventListener('change', chooseOption);
   resetButton.addEventListener('click', resetGame);
+  randomButton.addEventListener('click', showRandomGame);
 };
