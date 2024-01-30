@@ -14,6 +14,7 @@ const audioWin = createDOMElement('audio', '', {
 });
 const app = createDOMElement('div', 'app');
 const header = createDOMElement('header', 'app__header');
+const headerContainer = createDOMElement('div', 'app__header-container');
 const logo = createDOMElement('span', 'app__logo', {
   textContent: 'Nonogram',
 });
@@ -105,8 +106,9 @@ export const addElements = () => {
   app.append(modalWindow);
   app.append(leaderboardContainer);
 
-  header.append(logo);
-  header.append(menu);
+  header.append(headerContainer);
+  headerContainer.append(logo);
+  headerContainer.append(menu);
   menu.append(theme);
   menu.append(leaderboard);
   menu.append(burgerMenu);

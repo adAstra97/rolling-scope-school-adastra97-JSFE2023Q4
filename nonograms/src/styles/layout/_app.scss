@@ -1,15 +1,20 @@
 .app {
   &__header {
     background-color: var(--contrast);
-    padding: 10px 20px 20px;
+    padding: 10px 20px;
+    // margin-bottom: 50px;
+  }
+
+  &__header-container {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 50px;
+    max-width: 1400px;
+    margin: 0 auto;
   }
 
   &__logo {
-    font-size: 4.2rem;
+    font-size: 3rem;
     font-weight: 500;
     color: var(--text-btn);
   }
@@ -20,7 +25,7 @@
     align-items: center;
     width: 100%;
     padding: 0 20px;
-    min-height: 560px;
+    min-height: calc(100vh - 55px);
     max-width: 920px;
     margin: 0 auto;
   }
@@ -37,7 +42,7 @@
     outline: none;
     background-color: transparent;
     color: var(--text-btn);
-    font-size: 2.0rem;
+    font-size: 1.8rem;
     font-weight: 500;
     cursor: pointer;
     border-bottom: 2px solid transparent;
