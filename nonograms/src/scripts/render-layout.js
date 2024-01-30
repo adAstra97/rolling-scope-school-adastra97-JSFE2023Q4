@@ -16,7 +16,7 @@ const app = createDOMElement('div', 'app');
 const header = createDOMElement('header', 'app__header');
 const headerContainer = createDOMElement('div', 'app__header-container');
 const logo = createDOMElement('span', 'app__logo', {
-  textContent: 'Nonogram',
+  textContent: 'Nonograms',
 });
 const menu = createDOMElement('nav', 'app__menu');
 const theme = createDOMElement('button', 'app__theme', {
