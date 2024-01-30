@@ -2,7 +2,6 @@
   &__header {
     background-color: var(--contrast);
     padding: 10px 20px;
-    // margin-bottom: 50px;
   }
 
   &__header-container {
@@ -17,6 +16,11 @@
     font-size: 3rem;
     font-weight: 500;
     color: var(--text-btn);
+    text-transform: uppercase;
+
+    @media (max-width: 650px) {
+      font-size: 2.6rem;
+    }
   }
 
   &__main {
@@ -28,16 +32,25 @@
     min-height: calc(100vh - 55px);
     max-width: 920px;
     margin: 0 auto;
+
+    @media (max-width: 787px) {
+      justify-content: center;
+    }
   }
 
   &__menu {
     display: flex;
     align-items: center;
     gap: 40px;
+
+    @media (max-width: 650px) {
+      gap: 20px;
+    }
   }
 
   &__theme,
-  &__leaderboard {
+  &__leaderboard,
+  &__settings {
     border: none;
     outline: none;
     background-color: transparent;
@@ -53,9 +66,17 @@
         border-bottom: 2px solid var(--text-btn);
       }
     }
+
+    @media (max-width: 650px) {
+      font-size: 1.6rem;
+    }
   }
 
-  &__burger {
+  &__settings {
     display: none;
+
+    @media (max-width: 787px) {
+      display: block;
+    }
   }
 }

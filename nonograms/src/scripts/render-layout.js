@@ -20,21 +20,27 @@ const logo = createDOMElement('span', 'app__logo', {
 });
 const menu = createDOMElement('nav', 'app__menu');
 const theme = createDOMElement('button', 'app__theme', {
-  textContent: 'Change theme',
+  textContent: 'Theme',
 });
 const leaderboard = createDOMElement('button', 'app__leaderboard', {
-  textContent: 'Leaderboard',
+  textContent: 'Scores',
 });
-const burgerMenu = createDOMElement('button', 'app__burger');
+const settingsMenu = createDOMElement('button', 'app__settings', {
+  textContent: 'Settings',
+});
 const main = createDOMElement('div', 'app__main');
 const container = createDOMElement('div', 'settings');
 const settings = createDOMElement('div', 'settings__inner');
+const settingsTop = createDOMElement('div', 'settings__top');
 const timer = createDOMElement('div', 'timer');
 const timerSpan = createDOMElement('span', 'timer__span', {
   textContent: 'Timer: ',
 });
 const timerTime = createDOMElement('span', 'timer__time', {
   textContent: '00:00',
+});
+const crossBtn = createDOMElement('div', 'cross', {
+  textContent: 'x',
 });
 const picture = createDOMElement('div', 'picture');
 const pictureLabel = createDOMElement('label', 'picture__label', {
@@ -71,7 +77,7 @@ const modalButton = createDOMElement('button', 'btn btn_black', {
 const leaderboardContainer = createDOMElement('div', 'leaderboard');
 const leaderboardInner = createDOMElement('div', 'leaderboard__inner');
 const leaderboardTitle = createDOMElement('h2', 'leaderboard__title', {
-  textContent: 'Leaderboard',
+  textContent: 'Scores',
 });
 const leaderboardEmpty = createDOMElement('div', 'leaderboard__empty', {
   textContent: 'Leaderboard is empty..',
@@ -111,10 +117,12 @@ export const addElements = () => {
   headerContainer.append(menu);
   menu.append(theme);
   menu.append(leaderboard);
-  menu.append(burgerMenu);
+  menu.append(settingsMenu);
 
   container.append(settings);
-  settings.append(timer);
+  settings.append(settingsTop);
+  settingsTop.append(timer);
+  settingsTop.append(crossBtn);
   timer.append(timerSpan);
   timer.append(timerTime);
   settings.append(picture);
@@ -151,6 +159,7 @@ export {
   solutionButton,
   nonogramTbody,
   modalWindow,
+  crossBtn,
   timerTime,
   pictureSelect,
   modalTitle,
@@ -165,4 +174,7 @@ export {
   leadersTable,
   tbody,
   leaderboardButton,
+  settingsMenu,
+  settings,
+  container,
 };

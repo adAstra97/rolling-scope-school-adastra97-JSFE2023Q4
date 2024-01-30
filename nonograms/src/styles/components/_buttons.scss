@@ -6,7 +6,7 @@
   padding: 12px 30px;
 
   &_black {
-    background-color: var(--clicked-cell);
+    background-color: var(--contrast);
     color: var(--text-btn);
     border-radius: 5px;
     transition: box-shadow 0.2s linear;

@@ -6,8 +6,8 @@ import {
   timerTime,
 } from './render-layout';
 import { updateArray } from './helpers/update-array';
-import { loadingTime, startTimer, stopTimer } from './set-timer';
-import { saveResult } from './save-result';
+import { startTimer, stopTimer } from './set-timer';
+import { saveResult, timeToSeconds } from './save-result';
 
 export const clickCells = (currentStateArr, resultObj) => {
   let isFirstClick = true;
@@ -15,10 +15,12 @@ export const clickCells = (currentStateArr, resultObj) => {
   const chooseCell = (event) => {
     if (event.target.closest('.cell')) {
       if (isFirstClick && timerTime.textContent === '00:00') {
+        console.log('start');
         startTimer();
         isFirstClick = false;
       } else if (isFirstClick && timerTime.textContent !== '00:00') {
-        loadingTime();
+        console.log('loading');
+        startTimer(timeToSeconds(timerTime.textContent));
         isFirstClick = false;
       }
 
@@ -35,9 +37,9 @@ export const clickCells = (currentStateArr, resultObj) => {
 
       if (checkingArrWithoutMinus.toString() === resultObj.image.toString()) {
         stopTimer();
+        audioWin.play();
         modalWindow.classList.add('visible');
         saveResult();
-        audioWin.play();
       }
     }
   };

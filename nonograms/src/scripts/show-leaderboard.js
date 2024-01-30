@@ -46,10 +46,16 @@ export const showLeaderboard = () => {
       leadersTable.classList.add('visible');
     }
 
-    leaderboardContainer.classList.toggle('visible');
+    leaderboardContainer.classList.add('visible');
   });
 
   leaderboardButton.addEventListener('click', () => {
     leaderboardContainer.classList.remove('visible');
+  });
+
+  leaderboardContainer.addEventListener('click', () => {
+    if (!event.target.closest('.leaderboard__inner')) {
+      leaderboardContainer.classList.remove('visible');
+    }
   });
 };

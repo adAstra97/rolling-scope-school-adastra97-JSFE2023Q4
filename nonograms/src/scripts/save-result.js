@@ -1,7 +1,7 @@
 import { pictureSelect, timerTime } from './render-layout';
 import { templates } from './templates';
 
-const timeToSeconds = (timeString) => {
+export const timeToSeconds = (timeString) => {
   const timeParts = timeString.split(':');
   const minutes = parseInt(timeParts[0], 10);
   const seconds = parseInt(timeParts[1], 10);

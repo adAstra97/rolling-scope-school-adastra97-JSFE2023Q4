@@ -6,11 +6,58 @@
   border-radius: 10px;
   height: fit-content;
   align-self: center;
+  transition: z-index 0.2s linear, opacity 0.2s linear;
 
   &__inner {
     display: flex;
     flex-direction: column;
     gap: 30px;
+
+    @media (max-width: 787px) {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border: 3px solid var(--divider);
+      background-color: var(--background-color);
+      padding: 20px;
+      width: 370px;
+      border-radius: 10px;
+    }
+  }
+
+  @media (max-width: 787px) {
+    position: fixed;
+    inset: 0;
+    height: 100vh;
+    z-index: -1;
+    opacity: 0;
+    border: none;
+    border-radius: 0;
+    background-color: #000000b4;
+
+    &.visible {
+      z-index: 500;
+      opacity: 1;
+    }
+  }
+
+  &__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-color);
+
+    .cross {
+      display: none;
+      cursor: pointer;
+      padding: 5px;
+      font-size: 2.5rem;
+
+      @media (max-width: 787px) {
+        display: inline-block;
+      }
+    }
   }
 }
 
@@ -38,6 +85,7 @@
 
   &__select {
     cursor: pointer;
+    background-color: #e9ddf3;
   }
 
   &__option {
