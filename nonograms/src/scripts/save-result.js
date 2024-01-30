@@ -42,12 +42,8 @@ export const saveResult = () => {
 
   winnersArr.push(winner);
 
-  if (winnersArr.length > 1) {
-    winnersArr.sort((a, b) => a.seconds - b.seconds);
-  }
-
   if (winnersArr.length > 5) {
-    winnersArr.length = 5;
+    winnersArr.shift();
   }
 
   localStorage.setItem('leaderboard', JSON.stringify(winnersArr));

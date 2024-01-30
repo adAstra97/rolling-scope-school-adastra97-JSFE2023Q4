@@ -40,7 +40,8 @@ export const showLeaderboard = () => {
       leaderboardEmpty.classList.remove('visible');
 
       tbody.innerHTML = '';
-      const winnersArr = JSON.parse(localStorage.getItem('leaderboard'));
+      let winnersArr = JSON.parse(localStorage.getItem('leaderboard'));
+      winnersArr = winnersArr.sort((a, b) => a.seconds - b.seconds);
       createLeadersTable(winnersArr);
       leadersTable.classList.add('visible');
     }
