@@ -29,9 +29,24 @@ export const addSettings = (arr) => {
     for (let i = 0; i < templates.length; i++) {
       const { size, name } = templates[i];
       const option = document.createElement('option');
+      let level;
+
+      switch (size) {
+        case 5:
+          level = `Easy (${size}x${size})`;
+          break;
+        case 10:
+          level = `Medium (${size}x${size})`;
+          break;
+        case 15:
+          level = `Hard (${size}x${size})`;
+          break;
+      }
+
       option.className = 'picture__option';
       option.setAttribute('value', name);
-      option.textContent = `${size}x${size} ${name}`;
+
+      option.textContent = `${level} ${name}`;
 
       pictureSelect.append(option);
     }

@@ -85,7 +85,7 @@
 
   &__select {
     cursor: pointer;
-    background-color: #e9ddf3;
+    background-color: var(--select);
   }
 
   &__option {
