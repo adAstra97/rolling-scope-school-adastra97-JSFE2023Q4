@@ -1,6 +1,7 @@
 import { colorizeImage } from './colorize-image';
 import { drawPuzzle } from './draw-puzzle';
 import { generatePuzzle } from './generate-puzzle';
+import { createHints } from './helpers/create-hints';
 import {
   nonogram,
   nonogramTbody,
@@ -101,10 +102,11 @@ export const addSettings = (arr) => {
     const chosenOption = templates.find(
       (item) => item.name === pictureSelect.value,
     );
+    const [hintsX, hintsY] = createHints(chosenOption.image);
 
     savingButton.disabled = true;
     nonogramTbody.innerHTML = '';
-    drawPuzzle(chosenOption.size, chosenOption.hintsY, chosenOption.hintsX);
+    drawPuzzle(chosenOption.size, hintsY, hintsX);
 
     nonogram.classList.add('disable');
     colorizeImage(chosenOption.image);

@@ -1,6 +1,7 @@
 import { clickCells } from './click-cells';
 import { colorizeImage } from './colorize-image';
 import { drawPuzzle } from './draw-puzzle';
+import { createHints } from './helpers/create-hints';
 import {
   continueButton,
   nonogramTbody,
@@ -30,6 +31,7 @@ export const saveGame = (currentStateArr) => {
     const savedState = JSON.parse(localStorage.getItem('saved-state'));
     const resultTemplate = JSON.parse(localStorage.getItem('result-object'));
     const savedTime = JSON.parse(localStorage.getItem('saved-time'));
+    const [hintsX, hintsY] = createHints(resultTemplate.image);
 
     clearInterval(timerInterval);
     timerTime.textContent = savedTime;
@@ -38,11 +40,8 @@ export const saveGame = (currentStateArr) => {
 
     pictureSelect.value = resultTemplate.name;
     nonogramTbody.innerHTML = '';
-    drawPuzzle(
-      resultTemplate.size,
-      resultTemplate.hintsY,
-      resultTemplate.hintsX,
-    );
+
+    drawPuzzle(resultTemplate.size, hintsY, hintsX);
 
     clickCells(savedState, resultTemplate);
     colorizeImage(savedState);
@@ -50,5 +49,4 @@ export const saveGame = (currentStateArr) => {
 
   savingButton.onclick = handleSaveState;
   continueButton.onclick = handleLoadingState;
-
 };
