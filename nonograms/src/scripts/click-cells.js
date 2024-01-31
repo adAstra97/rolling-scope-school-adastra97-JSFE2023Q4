@@ -15,11 +15,9 @@ export const clickCells = (currentStateArr, resultObj) => {
   const chooseCell = (event) => {
     if (event.target.closest('.cell')) {
       if (isFirstClick && timerTime.textContent === '00:00') {
-        console.log('start');
         startTimer();
         isFirstClick = false;
       } else if (isFirstClick && timerTime.textContent !== '00:00') {
-        console.log('loading');
         startTimer(timeToSeconds(timerTime.textContent));
         isFirstClick = false;
       }

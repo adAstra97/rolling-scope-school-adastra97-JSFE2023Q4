@@ -20,6 +20,11 @@ export const updateArray = (arr, cell, row, col, event) => {
       arr[row][col] = 0;
       cell.textContent = '';
       audioEmpty.play();
+    } else if (arr[row][col] === 1) {
+      arr[row][col] = -1;
+      cell.classList.remove('clicked');
+      cell.textContent = 'X';
+      audioCross.play();
     }
   }
 };

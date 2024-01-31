@@ -57,12 +57,12 @@
 
   &.left div {
     gap: 5px;
-    padding: 5px 8px 5px 5px;
+    padding: 2px 8px 3px 5px;
   }
 }
 
 .cell {
-  font-size: 2rem;
+  font-size: 1.6rem;
   font-weight: 700;
   color: var(--cross);
   text-align: center;
@@ -81,8 +81,8 @@
   }
 
   &_small-size {
-    width: 25px;
-    height: 25px;
+    width: 20px;
+    height: 20px;
   }
 
   &.clicked {
