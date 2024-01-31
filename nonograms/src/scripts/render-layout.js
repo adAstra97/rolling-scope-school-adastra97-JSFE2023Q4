@@ -39,6 +39,9 @@ const timerSpan = createDOMElement('span', 'timer__span', {
 const timerTime = createDOMElement('span', 'timer__time', {
   textContent: '00:00',
 });
+const soundsBtn = createDOMElement('span', 'sounds', {
+  textContent: 'Sound: ON',
+});
 const crossBtn = createDOMElement('div', 'cross', {
   textContent: 'x',
 });
@@ -122,6 +125,7 @@ export const addElements = () => {
   container.append(settings);
   settings.append(settingsTop);
   settingsTop.append(timer);
+  settingsTop.append(soundsBtn);
   settingsTop.append(crossBtn);
   timer.append(timerSpan);
   timer.append(timerTime);
@@ -159,6 +163,7 @@ export {
   solutionButton,
   nonogramTbody,
   modalWindow,
+  soundsBtn,
   crossBtn,
   timerTime,
   pictureSelect,

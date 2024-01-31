@@ -45,8 +45,21 @@
   &__top {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: baseline;
     color: var(--text-color);
+
+    .sounds {
+      font-weight: 700;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: border-bottom 0.2s linear;
+
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          border-bottom: 2px solid var(--text-color);
+        }
+      }
+    }
 
     .cross {
       display: none;
@@ -55,7 +68,9 @@
       font-size: 2.5rem;
 
       @media (max-width: 787px) {
-        display: inline-block;
+        display: flex;
+        align-items: center;
+        justify-content: center;
       }
     }
   }
@@ -68,6 +83,7 @@
   }
 
   &__time {
+    font-family: monospace;
     font-weight: 500;
     font-size: 2.0rem;
   }

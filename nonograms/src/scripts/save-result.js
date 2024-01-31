@@ -36,8 +36,8 @@ export const saveResult = () => {
     seconds: timeToSeconds(time),
   };
 
-  if (localStorage.getItem('leaderboard')) {
-    winnersArr = JSON.parse(localStorage.getItem('leaderboard'));
+  if (localStorage.getItem('leaderboard-adAstra97')) {
+    winnersArr = JSON.parse(localStorage.getItem('leaderboard-adAstra97'));
   }
 
   winnersArr.push(winner);
@@ -46,5 +46,5 @@ export const saveResult = () => {
     winnersArr.shift();
   }
 
-  localStorage.setItem('leaderboard', JSON.stringify(winnersArr));
+  localStorage.setItem('leaderboard-adAstra97', JSON.stringify(winnersArr));
 };

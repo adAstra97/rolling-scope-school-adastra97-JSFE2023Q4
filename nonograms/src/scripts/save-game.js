@@ -13,7 +13,7 @@ import { timerInterval } from './set-timer';
 import { templates } from './templates';
 
 export const saveGame = (currentStateArr) => {
-  if (localStorage.getItem('saved-state')) {
+  if (localStorage.getItem('saved-state-adAstra97')) {
     continueButton.disabled = false;
   }
 
@@ -22,15 +22,15 @@ export const saveGame = (currentStateArr) => {
     const resultObject = templates.find((item) => item.name === currentOption);
 
     continueButton.disabled = false;
-    localStorage.setItem('result-object', JSON.stringify(resultObject));
-    localStorage.setItem('saved-state', JSON.stringify(currentStateArr));
-    localStorage.setItem('saved-time', JSON.stringify(timerTime.textContent));
+    localStorage.setItem('result-object-adAstra97', JSON.stringify(resultObject));
+    localStorage.setItem('saved-state-adAstra97', JSON.stringify(currentStateArr));
+    localStorage.setItem('saved-time-adAstra97', JSON.stringify(timerTime.textContent));
   };
 
   const handleLoadingState = () => {
-    const savedState = JSON.parse(localStorage.getItem('saved-state'));
-    const resultTemplate = JSON.parse(localStorage.getItem('result-object'));
-    const savedTime = JSON.parse(localStorage.getItem('saved-time'));
+    const savedState = JSON.parse(localStorage.getItem('saved-state-adAstra97'));
+    const resultTemplate = JSON.parse(localStorage.getItem('result-object-adAstra97'));
+    const savedTime = JSON.parse(localStorage.getItem('saved-time-adAstra97'));
     const [hintsX, hintsY] = createHints(resultTemplate.image);
 
     clearInterval(timerInterval);

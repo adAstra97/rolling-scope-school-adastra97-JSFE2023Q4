@@ -30,7 +30,7 @@ const createLeadersTable = (winners) => {
 
 export const showLeaderboard = () => {
   leaderboard.addEventListener('click', () => {
-    if (!localStorage.getItem('leaderboard')) {
+    if (!localStorage.getItem('leaderboard-adAstra97')) {
       leaderboardEmpty.classList.add('visible');
 
       if (leadersTable.classList.contains('visible')) {
@@ -40,7 +40,7 @@ export const showLeaderboard = () => {
       leaderboardEmpty.classList.remove('visible');
 
       tbody.innerHTML = '';
-      let winnersArr = JSON.parse(localStorage.getItem('leaderboard'));
+      let winnersArr = JSON.parse(localStorage.getItem('leaderboard-adAstra97'));
       winnersArr = winnersArr.sort((a, b) => a.seconds - b.seconds);
       createLeadersTable(winnersArr);
       leadersTable.classList.add('visible');
