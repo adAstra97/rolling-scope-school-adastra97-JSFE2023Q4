@@ -24,7 +24,7 @@ Here is a collection of badges I earned from completing Microsoft Learn's TypeSc
 - Understanding enum, union, intersection, and tuple types helps me more accurately define data types in my code.
 
 ### 3. Implement Interfaces in TypeScript
-- I learnt how to implement interfaces in TypeScript, created my first interface and got to know how to use interfaces to define object types (including arrays). Creating interfaces helped me define the structure of objects, which is useful for frontend development.
+- I learnt how to implement interfaces in TypeScript, created my first interface and got to know how to use interfaces to define object types (including arrays). Creating interfaces helps me define the structure of objects, which is useful for frontend development.
 - I got the information how to extend interfaces using "extends" keyword, that allows me to create more complex data types.
 
 ### 4. Develop Typed Functions in TypeScript
@@ -41,7 +41,7 @@ Here is a collection of badges I earned from completing Microsoft Learn's TypeSc
 
 ### 7. Work with External Libraries in TypeScript
 - I read what is a module in TypeScript and how to organize code with modules (organizing code using modules makes it easier to maintain and extend) and found out how to compile modules.
-- I installed and implemented a type library called dotenv (using third party libraries allows me to add functionality without having to write everything from scratch);
+- I installed and implemented a type library called dotenv (using third party libraries allows me to add functionality without having to write everything from scratch).
 
 ### 8. Organize Code with Namespaces in TypeScript
 - I got to know with namespaces in TypeScript, their syntax and why we can use it (namespaces help me structure my code and avoid naming conflicts).
