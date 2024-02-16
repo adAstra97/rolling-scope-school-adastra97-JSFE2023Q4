@@ -21,7 +21,7 @@ Here is a collection of badges I earned from completing Microsoft Learn's TypeSc
 
 ### 2. Declare Variable Types in TypeScript
 - I studied the benefits of declaring variable types in TypeScript and learned how to declare variables using different types.
-- Understanding enum, union, intersection, and tuple types helps me more accurately define data types in your code.
+- Understanding enum, union, intersection, and tuple types helps me more accurately define data types in my code.
 
 ### 3. Implement Interfaces in TypeScript
 - I learnt how to implement interfaces in TypeScript, created my first interface and got to know how to use interfaces to define object types (including arrays). Creating interfaces helped me define the structure of objects, which is useful for frontend development.
