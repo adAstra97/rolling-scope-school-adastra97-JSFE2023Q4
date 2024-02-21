@@ -38,9 +38,14 @@ export interface IArticle extends IUrl {
     urlToImage: string | null;
 }
 
+export interface IOptions {
+    apiKey?: string;
+    sources?: string;
+}
+
 export interface ILoading {
     method: Method;
     endpoint: string;
     callback: (data: IResponse) => void;
-    options: { apiKey?: string };
+    options: IOptions;
 }

@@ -1,26 +1,35 @@
 import { ISource } from '../../../types/interfaces';
+import { isHTMLEl, isHTMLTemplateEl } from '../../helpers/functions';
 import './sources.css';
 
 class Sources {
     draw(data: ISource[]) {
-        const fragment = document.createDocumentFragment();
-        const sourceItemTemp = document.querySelector('#sourceItemTemp') as HTMLTemplateElement;
+        const fragment: DocumentFragment = document.createDocumentFragment();
+        const sourceItemTemp: Element | null = document.querySelector('#sourceItemTemp');
+
+        if (!isHTMLTemplateEl(sourceItemTemp)) {
+            throw new Error('Expected HTMLTemplateElement');
+        }
 
         data.forEach((item) => {
-            const sourceClone = sourceItemTemp.content.cloneNode(true) as HTMLElement;
+            const sourceClone: Node | null = sourceItemTemp.content.cloneNode(true);
 
-            const sourceItemName = sourceClone.querySelector('.source__item-name');
-            const sourceItem = sourceClone.querySelector('.source__item');
+            if (!(sourceClone instanceof DocumentFragment)) {
+                throw new Error('Expected HTMLElement');
+            }
 
-            if (sourceItemName && sourceItem) {
+            const sourceItemName: Element | null = sourceClone.querySelector('.source__item-name');
+            const sourceItem: Element | null = sourceClone.querySelector('.source__item');
+
+            if (isHTMLEl(sourceItemName) && isHTMLEl(sourceItem)) {
                 sourceItemName.textContent = item.name;
                 sourceItem.setAttribute('data-source-id', item.id !== null ? item.id : '');
                 fragment.append(sourceClone);
             }
         });
 
-        const sources = document.querySelector('.sources');
-        if (sources) {
+        const sources: Element | null = document.querySelector('.sources');
+        if (isHTMLEl(sources)) {
             sources.append(fragment);
         }
     }

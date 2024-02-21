@@ -1,4 +1,5 @@
 import AppController from '../controller/controller';
+import { isHTMLEl } from '../helpers/functions';
 import { AppView } from '../view/appView';
 
 class App {
@@ -11,9 +12,9 @@ class App {
     }
 
     start() {
-        const sources = document.querySelector('.sources');
+        const sources: Element | null = document.querySelector('.sources');
 
-        if (sources) {
+        if (isHTMLEl(sources)) {
             sources.addEventListener('click', (e) => this.controller.getNews(e, (data) => this.view.drawNews(data)));
         }
 

@@ -1,16 +1,16 @@
-import { ILoading, IResponse } from '../../types/interfaces';
+import { ILoading, IOptions, IResponse } from '../../types/interfaces';
 
 class Loader {
     private baseLink: string;
-    private options: { apiKey?: string };
+    private options: IOptions;
 
-    constructor(baseLink: string, options: { apiKey?: string } = {}) {
+    constructor(baseLink: string, options: IOptions = {}) {
         this.baseLink = baseLink;
         this.options = options;
     }
 
     getResp(
-        { endpoint, options = {} }: { endpoint: string; options?: { apiKey?: string; sources?: string } },
+        { endpoint, options = {} }: { endpoint: string; options?: IOptions },
         callback: (data: IResponse) => void = () => {
             console.error('No callback for GET response');
         }
@@ -28,8 +28,8 @@ class Loader {
         return res;
     }
 
-    makeUrl(options: { apiKey?: string }, endpoint: string): string {
-        const urlOptions = { ...this.options, ...options };
+    makeUrl(options: IOptions, endpoint: string): string {
+        const urlOptions: IOptions = { ...this.options, ...options };
         let url = `${this.baseLink}${endpoint}?`;
 
         if (typeof urlOptions === 'string') {

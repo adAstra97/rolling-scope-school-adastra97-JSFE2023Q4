@@ -1,5 +1,6 @@
 import { Endpoints } from '../../types/enums';
 import { IResponse } from '../../types/interfaces';
+import { isHTMLEl } from '../helpers/functions';
 import AppLoader from './appLoader';
 
 class AppController extends AppLoader {
@@ -13,12 +14,20 @@ class AppController extends AppLoader {
     }
 
     getNews(e: Event, callback: (data: IResponse) => void): undefined {
-        let target = e.target as HTMLElement;
-        const newsContainer = e.currentTarget as HTMLElement;
+        let target: EventTarget | null = e.target;
+        const newsContainer: EventTarget | null = e.currentTarget;
+
+        if (!isHTMLEl(newsContainer)) {
+            throw new Error('Expected HTMLElement');
+        }
 
         while (target !== newsContainer) {
+            if (!isHTMLEl(target)) {
+                throw new Error('Expected HTMLElement');
+            }
+
             if (target.classList.contains('source__item')) {
-                const sourceId = target.getAttribute('data-source-id');
+                const sourceId: string | null = target.getAttribute('data-source-id');
                 if (newsContainer.getAttribute('data-source') !== sourceId) {
                     newsContainer.setAttribute('data-source', sourceId !== null ? sourceId : '');
                     super.getResp(
@@ -33,7 +42,7 @@ class AppController extends AppLoader {
                 }
                 return;
             }
-            target = target.parentNode as HTMLElement;
+            target = target.parentNode;
         }
     }
 }

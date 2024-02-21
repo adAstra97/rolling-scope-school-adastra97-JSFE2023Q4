@@ -1,63 +1,72 @@
 import { IArticle } from '../../../types/interfaces';
+import { isHTMLEl, isHTMLTemplateEl } from '../../helpers/functions';
 import './news.css';
 
 class News {
     draw(data: IArticle[]) {
-        const news = data.length >= 10 ? data.filter((_item, idx) => idx < 10) : data;
+        const news: IArticle[] = data.length >= 10 ? data.filter((_item, idx) => idx < 10) : data;
 
-        const fragment = document.createDocumentFragment();
-        const newsItemTemp = document.querySelector('#newsItemTemp') as HTMLTemplateElement;
+        const fragment: DocumentFragment = document.createDocumentFragment();
+        const newsItemTemp: HTMLTemplateElement | null = document.querySelector('#newsItemTemp');
+
+        if (!isHTMLTemplateEl(newsItemTemp)) {
+            throw new Error('Expected HTMLTemplateElement');
+        }
 
         news.forEach((item, idx) => {
-            const newsClone = newsItemTemp.content.cloneNode(true) as HTMLElement;
+            const newsClone: Node | null = newsItemTemp.content.cloneNode(true);
+
+            if (!(newsClone instanceof DocumentFragment)) {
+                throw new Error('Expected HTMLElement');
+            }
 
             if (idx % 2) {
-                const newsItem = newsClone.querySelector('.news__item') as HTMLElement;
-                if (newsItem) {
+                const newsItem: Element | null = newsClone.querySelector('.news__item');
+                if (isHTMLEl(newsItem)) {
                     newsItem.classList.add('alt');
                 }
             }
 
-            const metaPhoto = newsClone.querySelector('.news__meta-photo') as HTMLElement;
-            if (metaPhoto) {
+            const metaPhoto: Element | null = newsClone.querySelector('.news__meta-photo');
+            if (isHTMLEl(metaPhoto)) {
                 metaPhoto.style.backgroundImage = `url(${item.urlToImage || 'img/news_placeholder.jpg'})`;
             }
 
-            const metaAuthor = newsClone.querySelector('.news__meta-author') as HTMLElement;
-            if (metaAuthor) {
+            const metaAuthor: Element | null = newsClone.querySelector('.news__meta-author');
+            if (isHTMLEl(metaAuthor)) {
                 metaAuthor.textContent = item.author || item.source.name;
             }
 
-            const metaDate = newsClone.querySelector('.news__meta-date') as HTMLElement;
-            if (metaDate) {
+            const metaDate: Element | null = newsClone.querySelector('.news__meta-date');
+            if (isHTMLEl(metaDate)) {
                 metaDate.textContent = item.publishedAt.slice(0, 10).split('-').reverse().join('-');
             }
 
-            const descriptionTitle = newsClone.querySelector('.news__description-title') as HTMLElement;
-            if (descriptionTitle) {
+            const descriptionTitle: Element | null = newsClone.querySelector('.news__description-title');
+            if (isHTMLEl(descriptionTitle)) {
                 descriptionTitle.textContent = item.title;
             }
 
-            const descriptionSource = newsClone.querySelector('.news__description-source') as HTMLElement;
-            if (descriptionSource) {
+            const descriptionSource: Element | null = newsClone.querySelector('.news__description-source');
+            if (isHTMLEl(descriptionSource)) {
                 descriptionSource.textContent = item.source.name;
             }
 
-            const descriptionContent = newsClone.querySelector('.news__description-content') as HTMLElement;
-            if (descriptionContent) {
+            const descriptionContent: Element | null = newsClone.querySelector('.news__description-content');
+            if (isHTMLEl(descriptionContent)) {
                 descriptionContent.textContent = item.description;
             }
 
-            const readMoreLink = newsClone.querySelector('.news__read-more a') as HTMLElement;
-            if (readMoreLink) {
+            const readMoreLink: Element | null = newsClone.querySelector('.news__read-more a');
+            if (isHTMLEl(readMoreLink)) {
                 readMoreLink.setAttribute('href', item.url);
             }
 
             fragment.append(newsClone);
         });
 
-        const newsContainer = document.querySelector('.news') as HTMLElement;
-        if (newsContainer) {
+        const newsContainer: Element | null = document.querySelector('.news');
+        if (isHTMLEl(newsContainer)) {
             newsContainer.innerHTML = '';
             newsContainer.appendChild(fragment);
         }
