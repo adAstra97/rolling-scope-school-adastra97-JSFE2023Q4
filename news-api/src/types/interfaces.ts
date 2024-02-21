@@ -1,3 +1,5 @@
+import { Method } from './types';
+
 export interface IResponse {
     status: string;
     sources?: ISource[];
@@ -34,4 +36,11 @@ export interface IArticle extends IUrl {
     source: ICurrentSource;
     title: string;
     urlToImage: string | null;
+}
+
+export interface ILoading {
+    method: Method;
+    endpoint: string;
+    callback: (data: IResponse) => void;
+    options: { apiKey?: string };
 }

@@ -1,4 +1,4 @@
-import { IResponse } from '../../types/interfaces';
+import { ILoading, IResponse } from '../../types/interfaces';
 
 class Loader {
     private baseLink: string;
@@ -15,7 +15,7 @@ class Loader {
             console.error('No callback for GET response');
         }
     ): void {
-        this.load('GET', endpoint, callback, options);
+        this.load({ method: 'GET', endpoint, callback, options });
     }
 
     errorHandler(res: Response): Response {
@@ -41,12 +41,7 @@ class Loader {
         return url.slice(0, -1);
     }
 
-    load(
-        method: string,
-        endpoint: string,
-        callback: (data: IResponse) => void,
-        options: { apiKey?: string } = {}
-    ): void {
+    load({ method, endpoint, callback, options = {} }: ILoading): void {
         fetch(this.makeUrl(options, endpoint), { method })
             .then(this.errorHandler)
             .then((res) => res.json())
