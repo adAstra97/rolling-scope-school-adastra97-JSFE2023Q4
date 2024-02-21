@@ -1,8 +1,8 @@
-import { IArticle, IResponse, ISource } from '../../types/interfaces';
+import { IAppView, IArticle, IResponse, ISource } from '../../types/interfaces';
 import News from './news/news';
 import Sources from './sources/sources';
 
-export class AppView {
+export class AppView implements IAppView {
     private news: News;
     private sources: Sources;
 

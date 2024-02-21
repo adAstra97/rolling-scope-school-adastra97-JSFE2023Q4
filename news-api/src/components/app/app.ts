@@ -1,8 +1,9 @@
+import { IApp } from '../../types/interfaces';
 import AppController from '../controller/controller';
 import { isHTMLEl } from '../helpers/functions';
 import { AppView } from '../view/appView';
 
-class App {
+class App implements IApp {
     private controller: AppController;
     private view: AppView;
 

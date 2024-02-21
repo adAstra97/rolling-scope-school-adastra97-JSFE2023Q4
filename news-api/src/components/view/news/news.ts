@@ -1,8 +1,8 @@
-import { IArticle } from '../../../types/interfaces';
+import { IArticle, INews } from '../../../types/interfaces';
 import { isHTMLEl, isHTMLTemplateEl } from '../../helpers/functions';
 import './news.css';
 
-class News {
+class News implements INews {
     draw(data: IArticle[]): void {
         const news = data.length >= 10 ? data.filter((_item, idx) => idx < 10) : data;
 

@@ -43,9 +43,45 @@ export interface IOptions {
     sources?: string;
 }
 
-export interface ILoading<T> {
+export interface ILoad<T> {
     method: Method;
     endpoint: string;
     callback: (data: T) => void;
     options: IOptions;
+}
+
+// for classes
+
+export interface IApp {
+    start(): void;
+}
+
+export interface INews {
+    draw(data: IArticle[]): void;
+}
+
+export interface ISources {
+    draw(data: ISource[]): void;
+}
+
+export interface IAppView {
+    drawNews(data: IResponse): void;
+    drawSources(data: IResponse): void;
+}
+
+export interface IParams {
+    endpoint: string;
+    options?: IOptions;
+}
+
+export interface ILoading {
+    getResp(params: IParams, callback?: (data: IResponse) => void): void;
+    errorHandler(res: Response): Response;
+    makeUrl(params: IParams): string;
+    load<T>(params: ILoad<T>): void;
+}
+
+export interface IAppController {
+    getSources(callback: (data: IResponse) => void): void;
+    getNews(e: Event, callback: (data: IResponse) => void): undefined;
 }

@@ -1,6 +1,6 @@
-import { ILoading, IOptions, IResponse } from '../../types/interfaces';
+import { ILoad, ILoading, IOptions, IParams, IResponse } from '../../types/interfaces';
 
-class Loader {
+class Loader implements ILoading {
     private baseLink: string;
     private options: IOptions;
 
@@ -10,7 +10,7 @@ class Loader {
     }
 
     getResp(
-        { endpoint, options = {} }: { endpoint: string; options?: IOptions },
+        { endpoint, options = {} }: IParams,
         callback: (data: IResponse) => void = () => {
             console.error('No callback for GET response');
         }
@@ -28,7 +28,7 @@ class Loader {
         return res;
     }
 
-    makeUrl(options: IOptions, endpoint: string): string {
+    makeUrl({ endpoint, options }: IParams): string {
         const urlOptions: Omit<IOptions, 'sources'> = { ...this.options, ...options };
         let url = `${this.baseLink}${endpoint}?`;
 
@@ -41,8 +41,8 @@ class Loader {
         return url.slice(0, -1);
     }
 
-    load<T>({ method, endpoint, callback, options = {} }: ILoading<T>): void {
-        fetch(this.makeUrl(options, endpoint), { method })
+    load<T>({ method, endpoint, callback, options = {} }: ILoad<T>): void {
+        fetch(this.makeUrl({ endpoint, options }), { method })
             .then(this.errorHandler)
             .then((res) => res.json())
             .then((data: T) => callback(data))

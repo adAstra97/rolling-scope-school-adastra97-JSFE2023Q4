@@ -1,8 +1,8 @@
-import { ISource } from '../../../types/interfaces';
+import { ISource, ISources } from '../../../types/interfaces';
 import { isHTMLEl, isHTMLTemplateEl } from '../../helpers/functions';
 import './sources.css';
 
-class Sources {
+class Sources implements ISources {
     draw(data: ISource[]): void {
         const fragment = document.createDocumentFragment();
         const sourceItemTemp = document.querySelector('#sourceItemTemp');

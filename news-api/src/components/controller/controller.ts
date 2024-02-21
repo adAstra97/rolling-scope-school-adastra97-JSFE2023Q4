@@ -1,9 +1,9 @@
 import { Endpoints } from '../../types/enums';
-import { IResponse } from '../../types/interfaces';
+import { IAppController, IResponse } from '../../types/interfaces';
 import { isHTMLEl } from '../helpers/functions';
 import AppLoader from './appLoader';
 
-class AppController extends AppLoader {
+class AppController extends AppLoader implements IAppController {
     getSources(callback: (data: IResponse) => void): void {
         super.getResp(
             {
