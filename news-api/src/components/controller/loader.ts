@@ -10,7 +10,7 @@ class Loader {
     }
 
     getResp(
-        { endpoint, options = {} }: { endpoint: string; options: { apiKey?: string } },
+        { endpoint, options = {} }: { endpoint: string; options?: { apiKey?: string; sources?: string } },
         callback: (data: IResponse) => void = () => {
             console.error('No callback for GET response');
         }
