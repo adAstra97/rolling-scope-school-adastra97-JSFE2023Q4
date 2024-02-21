@@ -43,9 +43,9 @@ export interface IOptions {
     sources?: string;
 }
 
-export interface ILoading {
+export interface ILoading<T> {
     method: Method;
     endpoint: string;
-    callback: (data: IResponse) => void;
+    callback: (data: T) => void;
     options: IOptions;
 }

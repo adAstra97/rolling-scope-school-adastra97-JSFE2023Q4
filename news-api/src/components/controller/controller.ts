@@ -14,8 +14,8 @@ class AppController extends AppLoader {
     }
 
     getNews(e: Event, callback: (data: IResponse) => void): undefined {
-        let target: EventTarget | null = e.target;
-        const newsContainer: EventTarget | null = e.currentTarget;
+        let target = e.target;
+        const newsContainer = e.currentTarget;
 
         if (!isHTMLEl(newsContainer)) {
             throw new Error('Expected HTMLElement');
@@ -27,7 +27,7 @@ class AppController extends AppLoader {
             }
 
             if (target.classList.contains('source__item')) {
-                const sourceId: string | null = target.getAttribute('data-source-id');
+                const sourceId = target.getAttribute('data-source-id');
                 if (newsContainer.getAttribute('data-source') !== sourceId) {
                     newsContainer.setAttribute('data-source', sourceId !== null ? sourceId : '');
                     super.getResp(

@@ -29,7 +29,7 @@ class Loader {
     }
 
     makeUrl(options: IOptions, endpoint: string): string {
-        const urlOptions: IOptions = { ...this.options, ...options };
+        const urlOptions: Omit<IOptions, 'sources'> = { ...this.options, ...options };
         let url = `${this.baseLink}${endpoint}?`;
 
         if (typeof urlOptions === 'string') {
@@ -41,11 +41,11 @@ class Loader {
         return url.slice(0, -1);
     }
 
-    load({ method, endpoint, callback, options = {} }: ILoading): void {
+    load<T>({ method, endpoint, callback, options = {} }: ILoading<T>): void {
         fetch(this.makeUrl(options, endpoint), { method })
             .then(this.errorHandler)
             .then((res) => res.json())
-            .then((data) => callback(data))
+            .then((data: T) => callback(data))
             .catch((err) => console.error(err));
     }
 }

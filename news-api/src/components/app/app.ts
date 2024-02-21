@@ -11,8 +11,8 @@ class App {
         this.view = new AppView();
     }
 
-    start() {
-        const sources: Element | null = document.querySelector('.sources');
+    start(): void {
+        const sources = document.querySelector('.sources');
 
         if (isHTMLEl(sources)) {
             sources.addEventListener('click', (e) => this.controller.getNews(e, (data) => this.view.drawNews(data)));
