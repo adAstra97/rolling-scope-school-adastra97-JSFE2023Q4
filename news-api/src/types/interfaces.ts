@@ -1,8 +1,8 @@
 export interface IResponse {
     status: string;
-    sources?: IDefaultArticle[] | ILoadingArticle[];
+    sources?: ISource[];
     totalResults?: number;
-    articles?: ILoadingArticle[];
+    articles?: IArticle[];
 }
 
 export interface IUrl {
@@ -17,21 +17,21 @@ export interface IId {
     id: string | null;
 }
 
-export interface IDefaultArticle extends IUrl, IName, IId {
+export interface ISource extends IUrl, IName, IId {
     category: string;
     country: string;
     description: string;
     language: string;
 }
 
-export interface ISource extends IName, IId {}
+export interface ICurrentSource extends IName, IId {}
 
-export interface ILoadingArticle extends IUrl {
+export interface IArticle extends IUrl {
     author: string | null;
     content: string;
     desciption: string | null;
     publishedAt: string;
-    source: ISource;
+    source: ICurrentSource;
     title: string;
     urlToImage: string | null;
 }
