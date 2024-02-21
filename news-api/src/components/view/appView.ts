@@ -11,12 +11,12 @@ export class AppView implements IAppView {
         this.sources = new Sources();
     }
 
-    drawNews(data: IResponse): void {
+    public drawNews(data: IResponse): void {
         const values: IArticle[] = data?.articles ? data?.articles : [];
         this.news.draw(values);
     }
 
-    drawSources(data: IResponse): void {
+    public drawSources(data: IResponse): void {
         const values: ISource[] = data?.sources ? data?.sources : [];
         this.sources.draw(values);
     }

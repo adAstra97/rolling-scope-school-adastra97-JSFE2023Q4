@@ -12,7 +12,7 @@ class App implements IApp {
         this.view = new AppView();
     }
 
-    start(): void {
+    public start(): void {
         const sources = document.querySelector('.sources');
 
         if (isHTMLEl(sources)) {

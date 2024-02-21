@@ -3,7 +3,7 @@ import { isHTMLEl, isHTMLTemplateEl } from '../../helpers/functions';
 import './sources.css';
 
 class Sources implements ISources {
-    draw(data: ISource[]): void {
+    public draw(data: ISource[]): void {
         const fragment = document.createDocumentFragment();
         const sourceItemTemp = document.querySelector('#sourceItemTemp');
 

@@ -9,7 +9,7 @@ class Loader implements ILoading {
         this.options = options;
     }
 
-    getResp(
+    public getResp(
         { endpoint, options = {} }: IParams,
         callback: (data: IResponse) => void = () => {
             console.error('No callback for GET response');
@@ -18,7 +18,7 @@ class Loader implements ILoading {
         this.load({ method: 'GET', endpoint, callback, options });
     }
 
-    errorHandler(res: Response): Response {
+    public errorHandler(res: Response): Response {
         if (!res.ok) {
             if (res.status === 401 || res.status === 404)
                 console.log(`Sorry, but there is ${res.status} error: ${res.statusText}`);
@@ -28,7 +28,7 @@ class Loader implements ILoading {
         return res;
     }
 
-    makeUrl({ endpoint, options }: IParams): string {
+    public makeUrl({ endpoint, options }: IParams): string {
         const urlOptions: Omit<IOptions, 'sources'> = { ...this.options, ...options };
         let url = `${this.baseLink}${endpoint}?`;
 
@@ -41,7 +41,7 @@ class Loader implements ILoading {
         return url.slice(0, -1);
     }
 
-    load<T>({ method, endpoint, callback, options = {} }: ILoad<T>): void {
+    public load<T>({ method, endpoint, callback, options = {} }: ILoad<T>): void {
         fetch(this.makeUrl({ endpoint, options }), { method })
             .then(this.errorHandler)
             .then((res) => res.json())

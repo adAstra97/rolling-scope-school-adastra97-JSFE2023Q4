@@ -4,7 +4,7 @@ import { isHTMLEl } from '../helpers/functions';
 import AppLoader from './appLoader';
 
 class AppController extends AppLoader implements IAppController {
-    getSources(callback: (data: IResponse) => void): void {
+    public getSources(callback: (data: IResponse) => void): void {
         super.getResp(
             {
                 endpoint: Endpoints.Sources,
@@ -13,7 +13,7 @@ class AppController extends AppLoader implements IAppController {
         );
     }
 
-    getNews(e: Event, callback: (data: IResponse) => void): undefined {
+    public getNews(e: Event, callback: (data: IResponse) => void): undefined {
         let target = e.target;
         const newsContainer = e.currentTarget;
 
