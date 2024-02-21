@@ -29,7 +29,7 @@ export interface ICurrentSource extends IName, IId {}
 export interface IArticle extends IUrl {
     author: string | null;
     content: string;
-    desciption: string | null;
+    description: string | null;
     publishedAt: string;
     source: ICurrentSource;
     title: string;
