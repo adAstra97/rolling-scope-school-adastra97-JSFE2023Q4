@@ -5,13 +5,25 @@ import './news.css';
 class News implements INews {
     public draw(data: Readonly<IArticle[]>): void {
         const news = data.length >= 10 ? data.filter((_item, idx) => idx < 10) : data;
-
         const fragment = document.createDocumentFragment();
         const newsItemTemp = document.querySelector('#newsItemTemp');
 
         if (!isHTMLTemplateEl(newsItemTemp)) {
             throw new Error('Expected HTMLTemplateElement');
         }
+
+        const selectors = {
+            '.news__meta-photo': (el: HTMLElement, item: IArticle) =>
+                (el.style.backgroundImage = `url(${item.urlToImage || 'img/news_placeholder.jpg'})`),
+            '.news__meta-author': (el: HTMLElement, item: IArticle) =>
+                (el.textContent = item.author || item.source.name),
+            '.news__meta-date': (el: HTMLElement, item: IArticle) =>
+                (el.textContent = item.publishedAt.slice(0, 10).split('-').reverse().join('-')),
+            '.news__description-title': (el: HTMLElement, item: IArticle) => (el.textContent = item.title),
+            '.news__description-source': (el: HTMLElement, item: IArticle) => (el.textContent = item.source.name),
+            '.news__description-content': (el: HTMLElement, item: IArticle) => (el.textContent = item.description),
+            '.news__read-more a': (el: HTMLElement, item: IArticle) => el.setAttribute('href', item.url),
+        };
 
         news.forEach((item, idx) => {
             const newsClone = newsItemTemp.content.cloneNode(true);
@@ -27,40 +39,12 @@ class News implements INews {
                 }
             }
 
-            const metaPhoto = newsClone.querySelector('.news__meta-photo');
-            if (isHTMLEl(metaPhoto)) {
-                metaPhoto.style.backgroundImage = `url(${item.urlToImage || 'img/news_placeholder.jpg'})`;
-            }
-
-            const metaAuthor = newsClone.querySelector('.news__meta-author');
-            if (isHTMLEl(metaAuthor)) {
-                metaAuthor.textContent = item.author || item.source.name;
-            }
-
-            const metaDate = newsClone.querySelector('.news__meta-date');
-            if (isHTMLEl(metaDate)) {
-                metaDate.textContent = item.publishedAt.slice(0, 10).split('-').reverse().join('-');
-            }
-
-            const descriptionTitle = newsClone.querySelector('.news__description-title');
-            if (isHTMLEl(descriptionTitle)) {
-                descriptionTitle.textContent = item.title;
-            }
-
-            const descriptionSource = newsClone.querySelector('.news__description-source');
-            if (isHTMLEl(descriptionSource)) {
-                descriptionSource.textContent = item.source.name;
-            }
-
-            const descriptionContent = newsClone.querySelector('.news__description-content');
-            if (isHTMLEl(descriptionContent)) {
-                descriptionContent.textContent = item.description;
-            }
-
-            const readMoreLink = newsClone.querySelector('.news__read-more a');
-            if (isHTMLEl(readMoreLink)) {
-                readMoreLink.setAttribute('href', item.url);
-            }
+            Object.entries(selectors).forEach(([selector, updateDOM]) => {
+                const el = newsClone.querySelector(selector);
+                if (isHTMLEl(el)) {
+                    updateDOM(el, item);
+                }
+            });
 
             fragment.append(newsClone);
         });
