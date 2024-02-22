@@ -1,4 +1,4 @@
-import { Method } from './types';
+import { CallbackData, Method } from './types';
 
 export interface IResponse {
     status: string;
@@ -46,7 +46,7 @@ export interface IOptions {
 export interface ILoad<T> {
     method: Method;
     endpoint: string;
-    callback: (data: T) => void;
+    callback: CallbackData<T>;
     options: IOptions;
 }
 
@@ -75,13 +75,13 @@ export interface IParams {
 }
 
 export interface ILoading {
-    getResp(params: IParams, callback?: (data: IResponse) => void): void;
+    getResp(params: IParams, callback?: CallbackData<IResponse>): void;
     errorHandler(res: Response): Response;
     makeUrl(params: IParams): string;
     load<T>(params: ILoad<T>): void;
 }
 
 export interface IAppController {
-    getSources(callback: (data: IResponse) => void): void;
-    getNews(e: Event, callback: (data: IResponse) => void): undefined;
+    getSources(callback: CallbackData<IResponse>): void;
+    getNews(e: Event, callback: CallbackData<IResponse>): undefined;
 }

@@ -1,4 +1,5 @@
 import { ILoad, ILoading, IOptions, IParams, IResponse } from '../../types/interfaces';
+import { CallbackData } from '../../types/types';
 
 class Loader implements ILoading {
     private baseLink: string;
@@ -11,7 +12,7 @@ class Loader implements ILoading {
 
     public getResp(
         { endpoint, options = {} }: IParams,
-        callback: (data: IResponse) => void = () => {
+        callback: CallbackData<IResponse> = () => {
             console.error('No callback for GET response');
         }
     ): void {

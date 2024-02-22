@@ -1,10 +1,11 @@
 import { Endpoints } from '../../types/enums';
 import { IAppController, IResponse } from '../../types/interfaces';
+import { CallbackData } from '../../types/types';
 import { isHTMLEl } from '../helpers/functions';
 import AppLoader from './appLoader';
 
 class AppController extends AppLoader implements IAppController {
-    public getSources(callback: (data: IResponse) => void): void {
+    public getSources(callback: CallbackData<IResponse>): void {
         super.getResp(
             {
                 endpoint: Endpoints.Sources,
@@ -13,7 +14,7 @@ class AppController extends AppLoader implements IAppController {
         );
     }
 
-    public getNews(e: Event, callback: (data: IResponse) => void): undefined {
+    public getNews(e: Event, callback: CallbackData<IResponse>): undefined {
         let target = e.target;
         const newsContainer = e.currentTarget;
 
