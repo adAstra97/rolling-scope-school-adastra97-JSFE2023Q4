@@ -14,7 +14,7 @@ class News implements INews {
 
         const selectors = {
             '.news__meta-photo': (el: HTMLElement, item: IArticle) =>
-                (el.style.backgroundImage = `url(${item.urlToImage || 'img/news_placeholder.jpg'})`),
+                (el.style.backgroundImage = `url(${item.urlToImage})`),
             '.news__meta-author': (el: HTMLElement, item: IArticle) =>
                 (el.textContent = item.author || item.source.name),
             '.news__meta-date': (el: HTMLElement, item: IArticle) =>
