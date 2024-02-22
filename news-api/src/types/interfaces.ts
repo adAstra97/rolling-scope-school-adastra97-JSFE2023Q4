@@ -47,7 +47,7 @@ export interface ILoad<T> {
     method: Method;
     endpoint: string;
     callback: CallbackData<T>;
-    options: IOptions;
+    options?: IOptions;
 }
 
 // for classes

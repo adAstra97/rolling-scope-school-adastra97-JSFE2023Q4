@@ -3,7 +3,7 @@ import { isHTMLEl, isHTMLTemplateEl } from '../../helpers/functions';
 import './news.css';
 
 class News implements INews {
-    public draw(data: IArticle[]): void {
+    public draw(data: Readonly<IArticle[]>): void {
         const news = data.length >= 10 ? data.filter((_item, idx) => idx < 10) : data;
 
         const fragment = document.createDocumentFragment();
