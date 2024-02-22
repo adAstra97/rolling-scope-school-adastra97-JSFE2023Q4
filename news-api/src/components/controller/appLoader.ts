@@ -2,7 +2,7 @@ import Loader from './loader';
 
 class AppLoader extends Loader {
     constructor() {
-        if (process.env.API_URL && process.env.API_KEY) {
+        if (process.env.API_URL) {
             super(process.env.API_URL, {
                 apiKey: process.env.API_KEY,
             });

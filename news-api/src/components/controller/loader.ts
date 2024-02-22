@@ -11,7 +11,7 @@ class Loader implements ILoading {
     }
 
     public getResp(
-        { endpoint, options }: IParams,
+        { endpoint, options = {} }: IParams,
         callback: CallbackData<IResponse> = () => {
             console.error('No callback for GET response');
         }
@@ -30,10 +30,10 @@ class Loader implements ILoading {
     }
 
     public makeUrl({ endpoint, options }: IParams): string {
-        const urlOptions: Pick<IOptions, 'apiKey'> = { ...this.options, ...options };
+        const urlOptions: IOptions = { ...this.options, ...options };
         let url = `${this.baseLink}${endpoint}?`;
 
-        if (typeof urlOptions === 'string') {
+        if (typeof urlOptions.apiKey === 'string') {
             Object.keys(urlOptions).forEach((key) => {
                 url += `${key}=${urlOptions[key]}&`;
             });
@@ -42,7 +42,7 @@ class Loader implements ILoading {
         return url.slice(0, -1);
     }
 
-    public load<T>({ method, endpoint, callback, options }: ILoad<T>): void {
+    public load<T>({ method, endpoint, callback, options = {} }: ILoad<T>): void {
         fetch(this.makeUrl({ endpoint, options }), { method })
             .then(this.errorHandler)
             .then((res) => res.json())

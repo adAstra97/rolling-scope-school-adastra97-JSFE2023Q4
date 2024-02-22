@@ -1,0 +1,35 @@
+.alphabetical-index {
+    grid-area: top;
+    text-align: center;
+    margin: 0 10px;
+}
+
+.alphabetical-index__btn {
+    background-color: transparent;
+    font:
+        300 1em 'Fira Sans',
+        sans-serif;
+    line-height: 1;
+    margin: 5px;
+    width: 30px;
+    padding: 5px 0;
+    border: none;
+    color: #908799;
+    transition: 0.25s;
+    cursor: pointer;
+}
+
+.alphabetical-index__btn:hover,
+.alphabetical-index__btn:focus {
+    border-color: #f8efff;
+    color: #f8efff;
+    box-shadow: 0 0.5em 0.5em -0.4em #f8efff;
+    transform: translateY(-0.25em);
+}
+
+@media (max-width: 380px) {
+    .alphabetical-index__btn {
+        margin: 3px;
+        width: 25px;
+    }
+}

@@ -41,6 +41,7 @@ export interface IArticle extends IUrl {
 export interface IOptions {
     apiKey?: string;
     sources?: string;
+    [key: string]: string | undefined;
 }
 
 export interface ILoad<T> {
@@ -66,7 +67,7 @@ export interface ISources {
 
 export interface IAppView {
     drawNews(data: IResponse): void;
-    drawSources(data: IResponse): void;
+    drawSources(data: IResponse, sourcesA: ISource[] | null): void;
 }
 
 export interface IParams {
@@ -83,5 +84,5 @@ export interface ILoading {
 
 export interface IAppController {
     getSources(callback: CallbackData<IResponse>): void;
-    getNews(e: Event, callback: CallbackData<IResponse>): undefined;
+    getNews(e: Event | null, callback: CallbackData<IResponse>): undefined;
 }

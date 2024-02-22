@@ -19,7 +19,15 @@ class App implements IApp {
             sources.addEventListener('click', (e) => this.controller.getNews(e, (data) => this.view.drawNews(data)));
         }
 
-        this.controller.getSources((data) => this.view.drawSources(data));
+        this.controller.getSources((data) => {
+            const sourcesA = data.sources?.filter((item) => item.name[0].toLowerCase() === 'a');
+            if (sourcesA) {
+                this.view.drawSources(data, sourcesA);
+                this.view.drawAlphIndex(data);
+            }
+        });
+
+        this.controller.getNews(null, (data) => this.view.drawNews(data));
     }
 }
 

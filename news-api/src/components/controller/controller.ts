@@ -14,7 +14,20 @@ class AppController extends AppLoader implements IAppController {
         );
     }
 
-    public getNews(e: Event, callback: CallbackData<IResponse>): undefined {
+    public getNews(e: Event | null, callback: CallbackData<IResponse>): undefined {
+        if (e === null) {
+            super.getResp(
+                {
+                    options: {
+                        sources: 'abc-news',
+                    },
+                    endpoint: Endpoints.Everything,
+                },
+                callback
+            );
+            return;
+        }
+
         let target = e.target;
         const newsContainer = e.currentTarget;
 
