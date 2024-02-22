@@ -1,7 +1,17 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
 body {
     color: #fff;
     background: #17181c;
     font-family: sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    /* overflow: hidden; */
 }
 
 header {
@@ -13,23 +23,48 @@ header h1 {
     font-weight: 800;
 }
 
+main {
+    flex: 1;
+}
+
 footer {
     height: 100px;
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 20px;
+    user-select: none;
 }
-footer .copyright {
+footer .copyright,
+footer .author,
+footer .year {
     font-size: 14px;
-    color: #333;
+    color: #6f548c;
     text-align: center;
 }
-footer .copyright a {
-    color: #444;
+footer .copyright a,
+footer .author a {
+    color: #9d79b5;
+    text-decoration: none;
+    transition: color 0.2s linear;
 }
-footer .copyright a:hover {
-    color: #555;
+footer .copyright a:hover,
+footer .author a:hover {
+    color: #b58ecf;
 }
 footer .copyright:before {
     content: '©';
+    margin-right: 5px;
+}
+
+footer .course {
+    width: 80px;
+    background-color: #6f548c;
+    padding: 5px 8px;
+    border-radius: 15px;
+    transition: background-color 0.2s linear;
+}
+
+footer .course:hover {
+    background-color: #b58ecf;
 }
