@@ -27,6 +27,7 @@ main {
     display: grid;
     row-gap: 30px;
     grid-template-areas: 'top top' 'left right';
+    grid-template-rows: min-content;
     margin-bottom: 60px;
 }
 
