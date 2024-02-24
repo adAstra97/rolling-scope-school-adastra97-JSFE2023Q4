@@ -1,6 +1,11 @@
 {
-    "plugins": ["prettier", "import"],
+    "root": true,
+    "parser": "@typescript-eslint/parser",
+    "plugins": ["import", "@typescript-eslint", "prettier"],
     "extends": [
+        "eslint:recommended",
+        "plugin:@typescript-eslint/recommended",
+        "plugin:@typescript-eslint/stylistic",
         "plugin:prettier/recommended",
         "prettier"
     ],
@@ -14,8 +19,15 @@
         "node": true
     },
     "rules": {
+        "@typescript-eslint/no-explicit-any": 2,
         "no-debugger": "off",
         "no-console": 0,
-        "class-methods-use-this": "off"
+        "class-methods-use-this": "off",
+        "prettier/prettier": [
+            "error",
+            {
+                "endOfLine": "auto"
+            }
+        ]
     }
 }

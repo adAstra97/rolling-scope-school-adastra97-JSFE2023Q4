@@ -1,7 +1,16 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
 body {
     color: #fff;
     background: #17181c;
     font-family: sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 header {
@@ -13,23 +22,85 @@ header h1 {
     font-weight: 800;
 }
 
+main {
+    flex: 1;
+    display: grid;
+    row-gap: 30px;
+    grid-template-areas: 'top top' 'left right';
+    grid-template-rows: min-content;
+    margin-bottom: 60px;
+}
+
 footer {
     height: 100px;
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 20px;
+    user-select: none;
 }
-footer .copyright {
+footer .copyright,
+footer .author,
+footer .year {
     font-size: 14px;
-    color: #333;
+    color: #908799;
     text-align: center;
 }
-footer .copyright a {
-    color: #444;
+footer .copyright a,
+footer .author a {
+    color: #ccb8da;
+    text-decoration: none;
+    transition: color 0.2s linear;
 }
-footer .copyright a:hover {
-    color: #555;
+footer .copyright a:hover,
+footer .author a:hover {
+    color: #f8efff;
 }
 footer .copyright:before {
     content: '©';
+    margin-right: 5px;
+}
+
+footer .course {
+    width: 80px;
+    background-color: #908799;
+    padding: 5px 8px;
+    border-radius: 15px;
+    transition: background-color 0.2s linear;
+}
+
+footer .course:hover {
+    background-color: #f8efff;
+}
+
+@media (max-width: 890px) {
+    main {
+        grid-template-areas: 'top' 'left' 'right';
+    }
+
+    header {
+        margin-bottom: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        text-align: center;
+    }
+
+    footer {
+        flex-wrap: wrap;
+        margin: 0 10px;
+        row-gap: 10px;
+    }
+}
+
+@media (max-width: 380px) {
+    header {
+        margin-bottom: 5px;
+    }
+
+    header h1 {
+        font-size: 30px;
+    }
 }
