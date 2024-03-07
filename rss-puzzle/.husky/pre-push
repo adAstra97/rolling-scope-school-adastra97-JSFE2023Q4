@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+cd rss-puzzle
+npm run lint
+npx validate-branch-name -r '^(feat|chore|docs|fix|refactor|style|test)\/RSS-PZ-\d{2,3}_[a-zA-Z]+'

@@ -1,0 +1,3 @@
+#!/usr/bin/env sh
+cd rss-puzzle
+npx --no -- commitlint --edit ${1}
