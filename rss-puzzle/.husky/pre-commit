@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+cd rss-puzzle
+npm run ci:format
+npx stylelint "**/*.scss"
