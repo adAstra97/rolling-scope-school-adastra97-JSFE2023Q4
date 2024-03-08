@@ -11,6 +11,9 @@ module.exports = {
     'plugin:prettier/recommended',
     'airbnb-base',
     'airbnb-typescript/base',
+    'plugin:sonarjs/recommended',
+    'plugin:unicorn/recommended',
+    'prettier',
   ],
   overrides: [
     {
@@ -29,17 +32,19 @@ module.exports = {
     sourceType: 'module',
     project: './tsconfig.json',
   },
-  plugins: ['@typescript-eslint', 'prettier'],
+  plugins: ['@typescript-eslint', 'sonarjs', 'unicorn', 'prettier'],
   rules: {
+    '@typescript-eslint/no-unused-vars': 'error',
+    '@typescript-eslint/consistent-type-imports': 'error',
+    'unicorn/better-regex': 'warn',
+    'unicorn/prevent-abbreviations': 'off',
+    'no-param-reassign': [2, { props: false }],
     'prettier/prettier': [
       'error',
       {
         endOfLine: 'lf',
       },
     ],
-    '@typescript-eslint/no-unused-vars': 'error',
-    '@typescript-eslint/consistent-type-imports': 'error',
-    'no-param-reassign': [2, { props: false }],
   },
   noInlineConfig: true,
 };
