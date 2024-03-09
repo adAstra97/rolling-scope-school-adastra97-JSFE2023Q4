@@ -25,7 +25,7 @@ const createInteractiveElement = <T extends HTMLElement>(
 export const div = createElement;
 export const main = createElement;
 export const form = createElement;
-export const p = createTextElement;
+export const text = createTextElement;
 export const title = createTextElement;
 export const button = createInteractiveElement;
 
@@ -41,6 +41,8 @@ export const input = (className: string, type: string, name: string, value: stri
   component.setAttribute('type', type);
   component.setAttribute('name', name);
   component.setAttribute('value', value);
+  component.setAttribute('required', 'true');
+
   if (placeholder) component.setAttribute('placeholder', placeholder);
 
   component.addListener('input', (event) => {
