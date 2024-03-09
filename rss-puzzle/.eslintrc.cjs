@@ -36,13 +36,15 @@ module.exports = {
   rules: {
     '@typescript-eslint/no-unused-vars': 'error',
     '@typescript-eslint/consistent-type-imports': 'error',
+    'import/prefer-default-export': 'off',
     'unicorn/better-regex': 'warn',
     'unicorn/prevent-abbreviations': 'off',
+    'unicorn/no-array-for-each': 'off',
     'no-param-reassign': [2, { props: false }],
     'prettier/prettier': [
-      'error',
+      'warn',
       {
-        endOfLine: 'lf',
+        endOfLine: 'auto',
       },
     ],
   },
