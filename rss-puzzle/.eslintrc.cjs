@@ -40,6 +40,7 @@ module.exports = {
     'unicorn/better-regex': 'warn',
     'unicorn/prevent-abbreviations': 'off',
     'unicorn/no-array-for-each': 'off',
+    'unicorn/no-null': 'off',
     'no-param-reassign': [2, { props: false }],
     'prettier/prettier': [
       'warn',

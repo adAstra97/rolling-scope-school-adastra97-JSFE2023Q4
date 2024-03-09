@@ -1,4 +1,5 @@
 import { div } from '../../components/tags';
-import styles from './layout.module.scss';
+import './layout.scss';
 
-export const Layout = () => div('div', styles.container);
+export const Layout = () => div('div', 'container');
+
