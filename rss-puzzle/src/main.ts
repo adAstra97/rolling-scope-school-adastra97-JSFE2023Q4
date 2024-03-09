@@ -1,1 +1,3 @@
-import './styles/style.scss';
+import initApp from './app/app';
+
+document.addEventListener('DOMContentLoaded', initApp);
