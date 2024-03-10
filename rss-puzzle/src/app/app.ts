@@ -1,6 +1,6 @@
 import { Route } from 'src/shared/types/enums';
 import { router } from 'src/app/router';
-import { isLoggedIn } from 'src/shared/helpers/check-login';
+import { isKeyInLocalStorage } from 'src/shared/helpers/check-login';
 import { Layout } from 'src/shared/ui/layout';
 import { LogoutButton } from 'src/shared/ui/logout-button';
 import { handleLogout } from 'src/features/handle-logout';
@@ -16,7 +16,7 @@ const initApp = () => {
 
   logoutBtn.addListener('click', handleLogout);
 
-  if (isLoggedIn()) {
+  if (isKeyInLocalStorage('user')) {
     router(Route.Start);
   } else {
     router(Route.Login);

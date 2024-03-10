@@ -1,0 +1,11 @@
+.start-page {
+  &__greeting {
+    font-size: 3.4rem;
+    margin-bottom: 5vh;
+    color: var(--light-peach);
+    text-shadow: 0 0 10px var(--peach);
+    animation:
+      slide-down 1.5s ease-out,
+      fade-in 3s;
+  }
+}
