@@ -1,1 +1,1 @@
-export const isLoggedIn = () => !!localStorage.getItem('user');
+export const isKeyInLocalStorage = (key: string) => !!localStorage.getItem(key);

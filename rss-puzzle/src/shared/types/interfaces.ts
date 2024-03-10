@@ -29,3 +29,9 @@ export interface ComponentProps {
   className?: string;
   text?: string;
 }
+
+export interface User {
+  [key: string]: string | undefined;
+  name?: string;
+  surname?: string;
+}
