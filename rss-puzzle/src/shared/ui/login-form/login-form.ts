@@ -21,7 +21,7 @@ export const LoginForm = () => {
   const wrapperName = div('div', 'login-form__wrapper', nameInput, nameErrorMessage);
   const wrapperSurname = div('div', 'login-form__wrapper', surnameInput, surnameErrorMessage);
 
-  const submitButton = button('button', 'login-form__button', 'Login', 'submit');
+  const submitButton = button('button', 'button', 'Login', 'submit');
   submitButton.setAttribute('disabled', 'true');
   const loginForm = form('form', 'login-form', wrapperName, wrapperSurname, submitButton);
 
