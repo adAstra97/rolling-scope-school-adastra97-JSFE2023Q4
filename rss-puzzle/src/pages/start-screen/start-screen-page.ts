@@ -1,7 +1,8 @@
-import { main, title } from 'src/shared/components/tags';
+import { Description } from 'src/shared/ui/description-game';
+import { main } from 'src/shared/components/tags';
 import './start-screen-page.scss';
 
 export const StartScreenPage = () => {
-  const h1 = title('h1', 'start-page__title', 'English Puzzle');
-  return main('main', 'start-page', h1);
+  const description = Description();
+  return main('main', 'start-page', description);
 };

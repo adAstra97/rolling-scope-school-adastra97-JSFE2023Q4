@@ -1,0 +1,23 @@
+.start-page {
+  &__description {
+    text-align: center;
+    max-width: 560px;
+  }
+
+  &__title {
+    font-size: 5.6rem;
+    font-weight: 400;
+    font-family: Montserrat, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--peach);
+    text-shadow: 0 0 12px rgba(208 101 101 / 90%);
+    margin: 0 0 40px;
+  }
+
+  &__text {
+    margin: 0;
+    font-size: 2rem;
+    color: var(--white);
+  }
+}
