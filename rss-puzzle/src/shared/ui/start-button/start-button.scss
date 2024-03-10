@@ -1,0 +1,19 @@
+.start-page {
+  &__btn.button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-transform: uppercase;
+    margin: 0;
+    color: var(--white);
+    gap: 15px;
+    font-size: 2.8rem;
+    animation: fade-in 2s;
+    width: 200px;
+
+    img {
+      max-width: 100%;
+      width: 28px;
+    }
+  }
+}

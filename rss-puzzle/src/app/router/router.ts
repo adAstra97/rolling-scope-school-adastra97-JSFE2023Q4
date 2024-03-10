@@ -1,11 +1,13 @@
+import { GamePage } from 'src/pages/game';
 import { LoginPage } from 'src/pages/login';
-import { StartScreenPage } from 'src/pages/start-screen';
+import { StartScreenPage } from 'src/pages/start';
 import { isInstanceOf } from 'src/shared/helpers/check-types';
 
 export const router = (path: string) => {
   const paths: Record<string, HTMLElement> = {
     login: LoginPage().getNode(),
     start: StartScreenPage().getNode(),
+    game: GamePage().getNode(),
   };
 
   const container = document.querySelector('.container');
