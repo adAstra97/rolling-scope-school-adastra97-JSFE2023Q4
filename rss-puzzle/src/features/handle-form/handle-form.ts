@@ -1,4 +1,6 @@
+import { router } from 'src/app/router';
 import { isInstanceOf } from 'src/shared/helpers/check-types';
+import { Route } from 'src/shared/types/enums';
 
 const dataInLocalStorage = (data: Record<string, string>) => {
   localStorage.setItem('user', JSON.stringify(data));
@@ -17,6 +19,7 @@ const serializeForm = (formNode: HTMLFormElement) => {
   });
 
   dataInLocalStorage(formData);
+  router(Route.Start);
 };
 
 export const handleForm = (event: Event | HTMLFormElement) => {

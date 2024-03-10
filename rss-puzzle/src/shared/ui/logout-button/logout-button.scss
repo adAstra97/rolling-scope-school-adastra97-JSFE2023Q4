@@ -1,0 +1,38 @@
+.logout-btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  flex-direction: row-reverse;
+  font-size: 2rem;
+  font-weight: 600;
+  background-color: transparent;
+  outline: 0;
+  border: 0;
+  border: 2px solid transparent;
+  cursor: pointer;
+  color: var(--peach);
+  transition: 0.3s;
+  border-radius: 10px;
+  padding: 5px 8px;
+
+  &:hover {
+    box-shadow: 0 0 20px 0 var(--peach);
+  }
+
+  &:focus,
+  &:active {
+    border: 2px solid var(--peach);
+  }
+
+  &.hidden {
+    display: none;
+  }
+
+  &__img {
+    max-width: 100%;
+    width: 20px;
+    margin-right: 10px;
+  }
+}

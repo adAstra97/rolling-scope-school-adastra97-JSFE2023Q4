@@ -1,1 +1,1 @@
-export { submitForm } from './handle-form';
+export { handleForm } from './handle-form';
