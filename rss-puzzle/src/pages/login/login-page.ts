@@ -1,11 +1,11 @@
 import { main, title } from 'src/shared/components/tags';
 import { LoginForm } from 'src/shared/ui/login-form';
 import { validateForm } from 'src/shared/helpers/validate-form';
+import { handleForm } from 'src/features/handle-form';
 
 import './login-page.scss';
-import { handleForm } from 'src/features/handle-form/handle-form';
 
-const LoginPage = () => {
+export const LoginPage = () => {
   const { nameInput, surnameInput, loginForm } = LoginForm();
   const h2 = title('h2', 'login-page__title', 'Welcome');
 
@@ -16,5 +16,3 @@ const LoginPage = () => {
 
   return main('main', 'login-page', h2, loginForm);
 };
-
-export default LoginPage;

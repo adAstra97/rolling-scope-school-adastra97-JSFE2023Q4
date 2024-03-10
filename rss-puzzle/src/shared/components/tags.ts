@@ -12,13 +12,10 @@ const createInteractiveElement = <T extends HTMLElement>(
   className: string,
   text: string,
   type: 'button' | 'submit' | 'reset',
-  events: Record<string, () => void> = {},
+  ...children: Component<T>[]
 ) => {
-  const component = createComponent<T>({ tag, className, text });
+  const component = createComponent<T>({ tag, className, text }, ...children);
   component.setAttribute('type', type);
-  Object.entries(events).forEach(([event, handler]) => {
-    component.addListener(event, handler);
-  });
   return component;
 };
 
