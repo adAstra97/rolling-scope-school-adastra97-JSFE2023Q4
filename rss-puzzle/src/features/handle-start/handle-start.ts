@@ -1,6 +1,6 @@
-import { router } from 'src/app/router';
+import { navigate } from 'src/app/navigate';
 import { Route } from 'src/shared/types/enums';
 
 export const handleStartGame = () => {
-  router(Route.Game);
+  navigate(Route.Game);
 };

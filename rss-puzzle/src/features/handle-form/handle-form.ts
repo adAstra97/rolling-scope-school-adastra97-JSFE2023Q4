@@ -1,9 +1,9 @@
-import { router } from 'src/app/router';
+import { navigate } from 'src/app/navigate';
 import { isInstanceOf } from 'src/shared/helpers/check-types';
 import { Route } from 'src/shared/types/enums';
 import type { User } from 'src/shared/types/interfaces';
 
-const dataInLocalStorage = (data: User) => {
+const setUserInLocalStorage = (data: User) => {
   localStorage.setItem('user', JSON.stringify(data));
 };
 
@@ -19,8 +19,8 @@ const serializeForm = (formNode: HTMLFormElement) => {
     }
   });
 
-  dataInLocalStorage(formData);
-  router(Route.Start);
+  setUserInLocalStorage(formData);
+  navigate(Route.Start);
 };
 
 export const handleForm = (event: Event | HTMLFormElement) => {

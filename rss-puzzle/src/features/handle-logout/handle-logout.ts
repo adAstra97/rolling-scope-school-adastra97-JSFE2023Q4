@@ -1,6 +1,6 @@
-import { router } from 'src/app/router';
+import { navigate } from 'src/app/navigate';
 
 export const handleLogout = () => {
   localStorage.removeItem('user');
-  router('login');
+  navigate('login');
 };

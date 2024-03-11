@@ -1,5 +1,5 @@
 import { Route } from 'src/shared/types/enums';
-import { router } from 'src/app/router';
+import { navigate } from 'src/app/navigate';
 import { isKeyInLocalStorage } from 'src/shared/helpers/check-login';
 import { Layout } from 'src/shared/ui/layout';
 import { LogoutButton } from 'src/shared/ui/logout-button';
@@ -17,9 +17,9 @@ const initApp = () => {
   logoutBtn.addListener('click', handleLogout);
 
   if (isKeyInLocalStorage('user')) {
-    router(Route.Game); // поменять на Start
+    navigate(Route.Game); // поменять на Start
   } else {
-    router(Route.Login);
+    navigate(Route.Login);
   }
 };
 
