@@ -1,3 +1,35 @@
 .game-page {
-  margin: 0;
+  margin: 0 auto;
+  width: 90vw;
+  color: var(--white);
+  background: rgba(255 255 255 / 10%);
+  box-shadow: 0 8px 32px 0 rgba(135 31 95 / 37%);
+  backdrop-filter: blur(8px);
+  border-radius: 10px;
+  border: 1px solid rgba(255 255 255 / 18%);
+  padding: 25px;
+  animation: fade-in 1.5s;
+  min-height: 185px;
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+
+  &__source,
+  &__result {
+    display: flex;
+    gap: 3px;
+    min-height: 47px;
+  }
+
+  &__source {
+    flex-wrap: wrap;
+  }
+
+  &__result {
+    background: rgba(4 4 4 / 10%);
+    border-radius: 4px;
+    border: 1px solid rgba(255 255 255 / 18.8%);
+    box-shadow: inset 0 0 10px 0 rgba(0 0 0 / 35%);
+  }
 }
