@@ -43,8 +43,10 @@ body {
     inset 4px 4px 8px rgba(248 175 255 / 50%),
     inset -4px -4px 8px rgba(216 19 167 / 35%);
 
-  &:hover {
-    background-position: right top;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background-position: right top;
+    }
   }
 
   &:is(:focus, :focus-visible, :active) {

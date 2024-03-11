@@ -7,11 +7,12 @@
   backdrop-filter: blur(8px);
   border-radius: 10px;
   border: 1px solid rgba(255 255 255 / 18%);
-  padding: 25px;
+  padding: 21px;
   animation: fade-in 1.5s;
   min-height: 185px;
   max-width: 800px;
   display: flex;
+  justify-content: center;
   flex-direction: column;
   gap: 40px;
 
@@ -19,11 +20,7 @@
   &__result {
     display: flex;
     gap: 3px;
-    min-height: 47px;
-  }
-
-  &__source {
-    flex-wrap: wrap;
+    min-height: 50px;
   }
 
   &__result {

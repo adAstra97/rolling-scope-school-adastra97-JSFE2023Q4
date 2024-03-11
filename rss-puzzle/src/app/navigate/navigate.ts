@@ -3,7 +3,7 @@ import { LoginPage } from 'src/pages/login';
 import { StartScreenPage } from 'src/pages/start';
 import { isInstanceOf } from 'src/shared/helpers/check-types';
 
-export const router = (path: string) => {
+export const navigate = (path: string) => {
   const paths: Record<string, HTMLElement> = {
     login: LoginPage().getNode(),
     start: StartScreenPage().getNode(),
