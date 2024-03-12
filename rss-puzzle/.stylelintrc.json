@@ -2,6 +2,7 @@
   "extends": "stylelint-config-standard-scss",
   "rules": {
     "function-url-quotes": null,
-    "import-notation": null
+    "import-notation": null,
+    "media-feature-range-notation": null
   }
 }
