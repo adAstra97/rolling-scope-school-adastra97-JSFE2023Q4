@@ -11,7 +11,7 @@ export const GamePage = () => {
 
   // render 1 level 0 round 0 sentence
 
-  getJSONData(1, 0, 0).then((data) => {
+  getJSONData(6, 20, 7).then((data) => {
     const words = data.split(' ');
     const mixedArray = mixWords(words);
 
