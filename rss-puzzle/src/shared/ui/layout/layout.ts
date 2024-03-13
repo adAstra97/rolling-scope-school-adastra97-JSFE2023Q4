@@ -1,4 +1,4 @@
-import { div } from '../../components/tags';
+import { wrapTag } from '../../components/tags';
 import './layout.scss';
 
-export const Layout = () => div('div', 'container');
+export const Layout = () => wrapTag('div', 'container');

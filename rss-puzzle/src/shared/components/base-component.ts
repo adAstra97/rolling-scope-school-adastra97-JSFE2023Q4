@@ -57,6 +57,10 @@ const createComponent = <T extends HTMLElement>(
       this.destroyChildren();
       this.node.remove();
     },
+    clear() {
+      this.children.length = 0;
+      this.node.innerHTML = '';
+    },
   };
 
   if (childrenComponents) {

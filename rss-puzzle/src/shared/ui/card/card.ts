@@ -1,4 +1,4 @@
-import { text } from 'src/shared/components/tags';
+import { textTag } from 'src/shared/components/tags';
 import './card.scss';
 
-export const Card = (word: string) => text('span', 'card', word);
+export const Card = (word: string) => textTag('span', 'card', word);

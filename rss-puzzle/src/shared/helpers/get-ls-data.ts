@@ -1,8 +1,7 @@
-import type { User } from '../types/interfaces';
 import { isKeyInLocalStorage } from './check-login';
 
 export const getLocalStorageData = (key: string) => {
-  let data: User = {};
+  let data: Record<string, string> = {};
 
   if (isKeyInLocalStorage(key)) {
     const value = localStorage.getItem(key);

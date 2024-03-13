@@ -1,22 +1,40 @@
-import { div } from 'src/shared/components/tags';
-import { getJSONData } from 'src/shared/helpers/get-json-data';
-import { mixWords } from 'src/shared/helpers/mix-words';
+import type { Sentence } from 'src/shared/types/types';
+import type { CurrentSentenceJSON } from 'src/shared/types/interfaces';
+import { wrapTag } from 'src/shared/components/tags';
+import { ContinueButton } from 'src/shared/ui/continue-button';
+import { moveToResultBlock } from 'src/features/move-to-result-block';
+import { moveCardToSourceBlock } from 'src/features/move-to-source-block';
 import { renderWords } from 'src/shared/helpers/render-words';
+import { handleContinue } from 'src/features/handle-continue';
+import { chooseSentence } from 'src/shared/helpers/choose-sentence';
 
 import './game-page.scss';
 
+export const roundSentences: string[] = [];
+export const resultSentence: Sentence = [];
+export const currentSentence: CurrentSentenceJSON = {
+  level: 1,
+  round: 0,
+  sentence: 9,
+};
+
 export const GamePage = () => {
-  const resultBlock = div('div', 'game-page__result');
-  const sourceBlock = div('div', 'game-page__source');
+  const resultBlock = wrapTag('div', 'game-page__result');
+  const sentenceBlock = wrapTag('div', 'game-page__sentence');
+  const sourceBlock = wrapTag('div', 'game-page__source');
+  const buttonsBlock = wrapTag('div', 'game-page__buttons');
+  const continueBtn = ContinueButton();
+
+  resultBlock.append(sentenceBlock);
+  buttonsBlock.append(continueBtn);
 
   // render 1 level 0 round 0 sentence
 
-  getJSONData(6, 20, 7).then((data) => {
-    const words = data.split(' ');
-    const mixedArray = mixWords(words);
+  chooseSentence(currentSentence).then((data) => renderWords(sourceBlock, data));
 
-    renderWords(resultBlock, sourceBlock, mixedArray);
-  });
+  sourceBlock.getNode().onclick = (event: Event) => moveToResultBlock(event, sentenceBlock, continueBtn);
+  sentenceBlock.getNode().onclick = (event: Event) => moveCardToSourceBlock(event, sourceBlock, continueBtn);
+  continueBtn.addListener('click', () => handleContinue(sourceBlock, resultBlock, continueBtn));
 
-  return div('div', 'game-page', resultBlock, sourceBlock);
+  return wrapTag('div', 'game-page', resultBlock, sourceBlock, buttonsBlock);
 };

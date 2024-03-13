@@ -1,4 +1,4 @@
-import { text } from 'src/shared/components/tags';
+import { textTag } from 'src/shared/components/tags';
 import './cell.scss';
 
-export const Cell = () => text('span', 'cell hidden', '');
+export const Cell = () => textTag('span', 'cell', '');

@@ -1,21 +1,27 @@
+import { calculateSizes } from 'src/shared/helpers/calculate-sizes';
 import type { Component } from 'src/shared/types/interfaces';
 import { Card } from 'src/shared/ui/card';
-import { Cell } from '../ui/cell';
-import { moveToResultBlock } from './move-to-result-block';
-import { moveCardToSourceBlock } from './move-to-source-block';
+import { Cell } from 'src/shared/ui/cell';
 
-export const renderWords = (resultBlock: Component, sourceBlock: Component, words: string[]) => {
+export const renderWords = (sourceBlock: Component, words: string[]) => {
+  const totalLength = words.reduce((total, word) => total + word.length, 0);
+  const childrenQuantity = words.length;
+
+  sourceBlock.clear();
+
   words.forEach((card) => {
     const sourceCard = Card(card);
-    const resultCard = Card(card);
     const cell = Cell();
-    resultCard.getNode().classList.add('hidden');
 
-    resultBlock.append(resultCard);
-    sourceBlock.append(sourceCard);
+    cell.append(sourceCard);
     sourceBlock.append(cell);
 
-    sourceCard.addListener('click', () => moveToResultBlock(cell, sourceCard, resultBlock));
-    resultCard.addListener('click', () => moveCardToSourceBlock(resultCard, sourceBlock));
+    setTimeout(() => {
+      calculateSizes(sourceBlock, card, sourceCard, totalLength, childrenQuantity);
+    }, 0);
+
+    window.addEventListener('resize', () => {
+      calculateSizes(sourceBlock, card, sourceCard, totalLength, childrenQuantity);
+    });
   });
 };

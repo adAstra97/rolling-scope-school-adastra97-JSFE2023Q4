@@ -1,5 +1,5 @@
-import { text } from 'src/shared/components/tags';
+import { textTag } from 'src/shared/components/tags';
 import './greeting.scss';
 
 export const Greeting = (name?: string, surname?: string) =>
-  text('span', 'start-page__greeting', `Hey, ${name} ${surname}`);
+  textTag('span', 'start-page__greeting', `Hey, ${name} ${surname}`);

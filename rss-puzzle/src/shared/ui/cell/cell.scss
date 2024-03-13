@@ -1,11 +1,9 @@
 .cell {
-  width: 50px;
+  margin: 0;
   border: 1px solid rgba(255 255 255 / 18%);
   border-radius: 8px;
   background: rgba(255 255 255 / 10%);
   box-shadow: 0 8px 32px 0 rgba(135 31 95 / 37%);
-
-  &.hidden {
-    display: none;
-  }
+  min-width: 34px;
+  animation: fade-in 1.5s;
 }
