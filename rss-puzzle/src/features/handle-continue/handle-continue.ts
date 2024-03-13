@@ -4,6 +4,7 @@ import { wrapTag } from 'src/shared/components/tags';
 import { chooseSentence } from 'src/shared/helpers/choose-sentence';
 import { renderWords } from 'src/shared/helpers/render-words';
 import { changeSentence } from 'src/shared/helpers/change-sentence';
+import { removeColorHints } from 'src/shared/helpers/remove-color-hints';
 import { moveToResultBlock } from '../move-to-result-block';
 import { moveCardToSourceBlock } from '../move-to-source-block';
 import { handleCheck } from '../handle-check';
@@ -15,17 +16,14 @@ export const handleContinue = (
   checkBtn: Component,
 ) => {
   // remove shadow colors
-  const checkedSentence = [...resultBlock.getNode().children];
-  const lastSentence = [...checkedSentence.at(-1)!.children];
-  lastSentence.forEach((word) => {
-    word.className = 'card';
-  });
+  removeColorHints(resultBlock);
 
   // push prev sentence to round array & clear resultSentence
   roundSentences.push(resultSentence.join(' '));
   resultSentence.length = 0;
-  continueBtn.setAttribute('disabled', 'true');
   checkBtn.setAttribute('disabled', 'true');
+  checkBtn.toggleClass('hidden');
+  continueBtn.toggleClass('hidden');
 
   // next round sentence
   const nextSentence = changeSentence(currentSentence, resultBlock);

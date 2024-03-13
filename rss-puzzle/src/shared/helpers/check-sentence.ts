@@ -13,8 +13,13 @@ export const checkSentence = (sentence: Sentence, continueBtn: Component, checkB
   const guesedSentenceStr = guesedSentence.join(' ');
   const checkingSentenceStr = sentence.join(' ');
 
-  toggleDisabledBtn(continueBtn, guesedSentenceStr, checkingSentenceStr);
   toggleDisabledBtn(checkBtn, guesedSentence.length, sentence.length);
 
-  return guesedSentenceStr === checkingSentenceStr;
+  if (guesedSentenceStr === checkingSentenceStr) {
+    continueBtn.getNode().classList.remove('hidden');
+    checkBtn.getNode().classList.add('hidden');
+  } else {
+    checkBtn.getNode().classList.remove('hidden');
+    continueBtn.getNode().classList.add('hidden');
+  }
 };

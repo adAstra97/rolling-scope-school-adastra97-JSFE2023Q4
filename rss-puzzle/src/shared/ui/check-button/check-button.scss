@@ -1,4 +1,9 @@
 .check-btn.button {
   font-size: 2.4rem;
+  width: 200px;
   margin-top: 0;
+
+  &.hidden {
+    display: none;
+  }
 }
