@@ -8,7 +8,9 @@ import { moveCardToSourceBlock } from 'src/features/move-to-source-block';
 import { renderWords } from 'src/shared/helpers/render-words';
 import { handleContinue } from 'src/features/handle-continue';
 import { handleCheck } from 'src/features/handle-check';
+import { handleAutoComplete } from 'src/features/handle-auto-complete';
 import { chooseSentence } from 'src/shared/helpers/choose-sentence';
+import { AutoCompleteButton } from 'src/shared/ui/auto-button';
 
 import './game-page.scss';
 
@@ -23,10 +25,11 @@ export const currentSentence: CurrentSentenceJSON = {
 export const GamePage = () => {
   const checkBtn = CheckButton();
   const continueBtn = ContinueButton();
+  const autoCompleteButton = AutoCompleteButton();
   const sentenceBlock = wrapTag('div', 'game-page__sentence');
   const resultBlock = wrapTag('div', 'game-page__result', sentenceBlock);
   const sourceBlock = wrapTag('div', 'game-page__source');
-  const buttonsBlock = wrapTag('div', 'game-page__buttons', checkBtn, continueBtn);
+  const buttonsBlock = wrapTag('div', 'game-page__buttons', autoCompleteButton, checkBtn, continueBtn);
 
   // render 1 level 0 round 0 sentence
 
@@ -34,8 +37,11 @@ export const GamePage = () => {
 
   sourceBlock.getNode().onclick = (event: Event) => moveToResultBlock(event, sentenceBlock, continueBtn, checkBtn);
   sentenceBlock.getNode().onclick = (event: Event) => moveCardToSourceBlock(event, sourceBlock, continueBtn, checkBtn);
-  continueBtn.addListener('click', () => handleContinue(sourceBlock, resultBlock, continueBtn, checkBtn));
+  continueBtn.addListener('click', () =>
+    handleContinue(sourceBlock, resultBlock, continueBtn, checkBtn, autoCompleteButton),
+  );
   checkBtn.getNode().onclick = () => handleCheck(sentenceBlock);
+  autoCompleteButton.getNode().onclick = () => handleAutoComplete(sentenceBlock, sourceBlock, checkBtn, continueBtn);
 
   return wrapTag('div', 'game-page', resultBlock, sourceBlock, buttonsBlock);
 };

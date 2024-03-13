@@ -8,12 +8,14 @@ import { removeColorHints } from 'src/shared/helpers/remove-color-hints';
 import { moveToResultBlock } from '../move-to-result-block';
 import { moveCardToSourceBlock } from '../move-to-source-block';
 import { handleCheck } from '../handle-check';
+import { handleAutoComplete } from '../handle-auto-complete';
 
 export const handleContinue = (
   sourceBlock: Component,
   resultBlock: Component,
   continueBtn: Component,
   checkBtn: Component,
+  autoCompleteButton: Component,
 ) => {
   // remove shadow colors
   removeColorHints(resultBlock);
@@ -36,4 +38,5 @@ export const handleContinue = (
   sourceBlock.getNode().onclick = (event: Event) => moveToResultBlock(event, sentenceBlock, continueBtn, checkBtn);
   sentenceBlock.getNode().onclick = (event: Event) => moveCardToSourceBlock(event, sourceBlock, continueBtn, checkBtn);
   checkBtn.getNode().onclick = () => handleCheck(sentenceBlock);
+  autoCompleteButton.getNode().onclick = () => handleAutoComplete(sentenceBlock, sourceBlock, checkBtn, continueBtn);
 };
