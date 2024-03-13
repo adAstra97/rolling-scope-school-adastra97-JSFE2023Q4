@@ -15,9 +15,15 @@ export const moveCardToSourceBlock = (
 
     // remove element from array data
     const { parentElement } = event.target;
-    const childrenArray = [...parentElement!.children];
-    const idx = childrenArray.indexOf(event.target);
-    resultSentence.splice(idx, 1);
+    if (parentElement) {
+      const childrenArray = [...parentElement.children];
+      const idx = childrenArray.indexOf(event.target);
+      resultSentence.splice(idx, 1);
+
+      childrenArray.forEach((child) => {
+        child.className = 'card';
+      });
+    }
 
     if (emptyBlock) {
       emptyBlock.getNode().append(event.target);

@@ -1,10 +1,9 @@
-import { interactiveTag } from 'src/shared/components/tags';
+import { image, interactiveTag } from 'src/shared/components/tags';
+import playIcon from '../../assets/icons/play.svg';
 
 import './continue-button.scss';
 
 export const ContinueButton = () => {
-  const button = interactiveTag('button', 'button continue-btn', 'Continue', 'button');
-  button.setAttribute('disabled', 'true');
-
-  return button;
+  const playImage = image('', playIcon, 'Next level');
+  return interactiveTag('button', 'button continue-btn hidden', 'Continue', 'button', playImage);
 };
