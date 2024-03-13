@@ -1,26 +1,20 @@
 import type { Component } from '../types/interfaces';
 import type { Sentence } from '../types/types';
+import { toggleDisabledBtn } from './toggle-disabled-btn';
 
-export const checkSentence = (sentence: Sentence, continueBtn: Component) => {
+export const checkSentence = (sentence: Sentence, continueBtn: Component, checkBtn: Component) => {
   const sentenceFromStorage = localStorage.getItem('sentence');
-  let guesedSentence = '';
-  const resultStr = sentence.join(' ');
+  let guesedSentence: string[] = [];
 
   if (sentenceFromStorage) {
-    guesedSentence = JSON.parse(sentenceFromStorage).join(' ');
+    guesedSentence = JSON.parse(sentenceFromStorage);
   }
 
-  const toggleContinueButton = () => {
-    if (continueBtn) {
-      if (guesedSentence === resultStr) {
-        continueBtn.removeAttribute('disabled');
-      } else {
-        continueBtn.setAttribute('disabled', 'true');
-      }
-    }
-  };
+  const guesedSentenceStr = guesedSentence.join(' ');
+  const checkingSentenceStr = sentence.join(' ');
 
-  toggleContinueButton();
+  toggleDisabledBtn(continueBtn, guesedSentenceStr, checkingSentenceStr);
+  toggleDisabledBtn(checkBtn, guesedSentence.length, sentence.length);
 
-  return guesedSentence === resultStr;
+  return guesedSentenceStr === checkingSentenceStr;
 };

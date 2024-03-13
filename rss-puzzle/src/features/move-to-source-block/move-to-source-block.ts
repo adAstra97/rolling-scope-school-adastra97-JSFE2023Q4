@@ -3,9 +3,15 @@ import { checkSentence } from 'src/shared/helpers/check-sentence';
 import type { Component } from '../../shared/types/interfaces';
 import { isInstanceOf } from '../../shared/helpers/check-types';
 
-export const moveCardToSourceBlock = (event: Event, sourceBlock: Component, continueBtn: Component) => {
+export const moveCardToSourceBlock = (
+  event: Event,
+  sourceBlock: Component,
+  continueBtn: Component,
+  checkBtn: Component,
+) => {
   if (isInstanceOf(event.target, HTMLElement) && event.target.classList.contains('card')) {
     const emptyBlock = [...sourceBlock.children].find((child) => !child.getNode().hasChildNodes());
+    event.target.className = 'card';
 
     // remove element from array data
     const { parentElement } = event.target;
@@ -17,6 +23,6 @@ export const moveCardToSourceBlock = (event: Event, sourceBlock: Component, cont
       emptyBlock.getNode().append(event.target);
     }
 
-    checkSentence(resultSentence, continueBtn);
+    checkSentence(resultSentence, continueBtn, checkBtn);
   }
 };
