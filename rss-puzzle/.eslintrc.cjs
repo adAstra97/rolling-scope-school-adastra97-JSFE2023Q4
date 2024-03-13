@@ -41,6 +41,7 @@ module.exports = {
     'unicorn/prevent-abbreviations': 'off',
     'unicorn/no-array-for-each': 'off',
     'unicorn/no-null': 'off',
+    'unicorn/prefer-add-event-listener': 'off',
     'no-param-reassign': [2, { props: false }],
     'prettier/prettier': [
       'warn',

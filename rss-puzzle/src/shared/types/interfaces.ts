@@ -22,6 +22,7 @@ export interface Component<T extends HTMLElement = HTMLElement> {
   ) => void;
   destroyChildren: () => void;
   destroy: () => void;
+  clear: () => void;
 }
 
 export interface ComponentProps {
@@ -34,4 +35,10 @@ export interface User {
   [key: string]: string | undefined;
   name?: string;
   surname?: string;
+}
+
+export interface CurrentSentenceJSON {
+  level: number;
+  round: number;
+  sentence: number;
 }

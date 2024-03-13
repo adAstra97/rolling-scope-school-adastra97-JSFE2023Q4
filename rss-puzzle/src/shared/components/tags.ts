@@ -19,12 +19,10 @@ const createInteractiveElement = <T extends HTMLElement>(
   return component;
 };
 
-export const div = createElement;
-export const main = createElement;
-export const form = createElement;
-export const text = createTextElement;
-export const title = createTextElement;
-export const button = createInteractiveElement;
+export const wrapTag = createElement;
+export const textTag = createTextElement;
+export const titleTag = createTextElement;
+export const interactiveTag = createInteractiveElement;
 
 export const image = (className: string, src: string, alt = '') => {
   const component = createComponent<HTMLImageElement>({ tag: 'img', className });

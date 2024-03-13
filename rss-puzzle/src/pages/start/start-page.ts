@@ -1,6 +1,6 @@
 import type { User } from 'src/shared/types/interfaces';
 import { Description } from 'src/shared/ui/description-game';
-import { main } from 'src/shared/components/tags';
+import { wrapTag } from 'src/shared/components/tags';
 import { Greeting } from 'src/shared/ui/greeting';
 import { getLocalStorageData } from 'src/shared/helpers/get-ls-data';
 import { StartButton } from 'src/shared/ui/start-button';
@@ -15,5 +15,5 @@ export const StartScreenPage = () => {
   const startBtn = StartButton();
   startBtn.addListener('click', handleStartGame);
 
-  return main('main', 'start-page', greeting, description, startBtn);
+  return wrapTag('main', 'start-page', greeting, description, startBtn);
 };
