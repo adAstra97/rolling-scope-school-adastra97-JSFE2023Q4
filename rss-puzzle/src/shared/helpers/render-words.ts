@@ -2,26 +2,32 @@ import { calculateSizes } from 'src/shared/helpers/calculate-sizes';
 import type { Component } from 'src/shared/types/interfaces';
 import { Card } from 'src/shared/ui/card';
 import { Cell } from 'src/shared/ui/cell';
+import type { Sentence } from '../types/types';
 
-export const renderWords = (sourceBlock: Component, words: string[]) => {
-  const totalLength = words.reduce((total, word) => total + word.length, 0);
+export const renderWords = (block: Component, words: Sentence) => {
+  const totalLength = words.map((word) => (word ? word.length : 0)).reduce((a, b) => a + b, 0);
   const childrenQuantity = words.length;
-
-  sourceBlock.clear();
+  block.clear();
 
   words.forEach((card) => {
-    const sourceCard = Card(card);
-    const cell = Cell();
+    if (!card) throw new Error('Expected string');
 
-    cell.append(sourceCard);
-    sourceBlock.append(cell);
+    const sourceCard = Card(card);
+
+    if (block.getNode().className === 'game-page__source') {
+      const cell = Cell();
+      cell.append(sourceCard);
+      block.append(cell);
+    } else {
+      block.append(sourceCard);
+    }
 
     setTimeout(() => {
-      calculateSizes(sourceBlock, card, sourceCard, totalLength, childrenQuantity);
+      calculateSizes(block, card, sourceCard, totalLength, childrenQuantity);
     }, 0);
 
     window.addEventListener('resize', () => {
-      calculateSizes(sourceBlock, card, sourceCard, totalLength, childrenQuantity);
+      calculateSizes(block, card, sourceCard, totalLength, childrenQuantity);
     });
   });
 };

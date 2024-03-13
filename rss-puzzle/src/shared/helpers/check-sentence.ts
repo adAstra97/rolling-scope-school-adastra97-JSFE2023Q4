@@ -4,7 +4,7 @@ import { toggleDisabledBtn } from './toggle-disabled-btn';
 
 export const checkSentence = (sentence: Sentence, continueBtn: Component, checkBtn: Component) => {
   const sentenceFromStorage = localStorage.getItem('sentence');
-  let guesedSentence: string[] = [];
+  let guesedSentence: Sentence = [];
 
   if (sentenceFromStorage) {
     guesedSentence = JSON.parse(sentenceFromStorage);

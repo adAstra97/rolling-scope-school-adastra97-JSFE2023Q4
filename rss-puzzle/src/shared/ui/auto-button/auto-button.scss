@@ -1,0 +1,17 @@
+.button.auto-btn {
+  font-size: 2rem;
+  margin-top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+
+  @media (max-width: 1100px) {
+    font-size: 1.6rem;
+  }
+
+  img {
+    max-width: 100%;
+    width: 25px;
+  }
+}
