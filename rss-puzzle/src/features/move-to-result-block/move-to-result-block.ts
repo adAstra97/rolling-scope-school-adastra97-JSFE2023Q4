@@ -4,15 +4,15 @@ import type { Component } from '../../shared/types/interfaces';
 import { isInstanceOf } from '../../shared/helpers/check-types';
 
 export const moveToResultBlock = (
-  event: Event,
+  eventTarget: EventTarget | null,
   resultBlock: Component,
   continueBtn: Component,
   checkBtn: Component,
 ) => {
-  if (isInstanceOf(event.target, HTMLElement) && event.target.classList.contains('card')) {
-    resultBlock.getNode().append(event.target);
+  if (isInstanceOf(eventTarget, HTMLElement) && eventTarget.classList.contains('card')) {
+    resultBlock.getNode().append(eventTarget);
 
-    resultSentence.push(event.target.textContent);
+    resultSentence.push(eventTarget.textContent);
 
     checkSentence(resultSentence, continueBtn, checkBtn);
   }

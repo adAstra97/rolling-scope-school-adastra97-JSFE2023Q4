@@ -42,7 +42,7 @@ module.exports = {
     'unicorn/no-array-for-each': 'off',
     'unicorn/no-null': 'off',
     'unicorn/prefer-add-event-listener': 'off',
-    'no-param-reassign': [2, { props: false }],
+    'no-param-reassign': 0,
     'prettier/prettier': [
       'warn',
       {
