@@ -9,11 +9,12 @@ export const moveToResultBlock = (
   continueBtn: Component,
   checkBtn: Component,
 ) => {
-  if (isInstanceOf(eventTarget, HTMLElement) && eventTarget.classList.contains('card')) {
-    resultBlock.getNode().append(eventTarget);
-
-    resultSentence.push(eventTarget.textContent);
-
-    checkSentence(resultSentence, continueBtn, checkBtn);
+  if (isInstanceOf(eventTarget, HTMLElement)) {
+    const card = eventTarget.closest('.card');
+    if (card) {
+      resultBlock.getNode().append(card);
+      resultSentence.push(eventTarget.textContent);
+      checkSentence(resultSentence, continueBtn, checkBtn);
+    }
   }
 };

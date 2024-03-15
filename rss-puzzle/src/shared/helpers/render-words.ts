@@ -2,9 +2,11 @@ import { calculateSizes } from 'src/shared/helpers/calculate-sizes';
 import type { Component } from 'src/shared/types/interfaces';
 import { Card } from 'src/shared/ui/card';
 import { Cell } from 'src/shared/ui/cell';
-import type { Sentence } from '../types/types';
+import { getSentenceFromLocalStorage } from './get-sentence-from-ls';
+import { wrapTag } from '../components/tags';
 
-export const renderWords = (block: Component, words: Sentence) => {
+export const renderWords = (block: Component, words: string[]) => {
+  const guesedSentence = getSentenceFromLocalStorage();
   const totalLength = words.map((word) => (word ? word.length : 0)).reduce((a, b) => a + b, 0);
   const childrenQuantity = words.length;
   block.clear();
@@ -12,7 +14,17 @@ export const renderWords = (block: Component, words: Sentence) => {
   words.forEach((card) => {
     if (!card) throw new Error('Expected string');
 
-    const sourceCard = Card(card);
+    const concavePart = wrapTag('div', 'card__concave');
+    const recessPart = wrapTag('div', 'card__recess');
+    const sourceCard = Card(card, concavePart, recessPart);
+
+    if (guesedSentence[0] === card) {
+      recessPart.getNode().classList.add('no-recess');
+    }
+
+    if (guesedSentence.at(-1) === card) {
+      concavePart.getNode().classList.add('no-concave');
+    }
 
     if (block.getNode().className === 'game-page__source') {
       const cell = Cell();

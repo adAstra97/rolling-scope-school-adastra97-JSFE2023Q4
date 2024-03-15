@@ -10,8 +10,12 @@ const updateSentence = (sentenceBlock: Component, continueBtn: Component, checkB
   const cards = [...sentenceBlock.getNode().children];
   resultSentence.length = 0;
   cards.forEach((card) => {
-    resultSentence.push(card.textContent);
+    const elemWithText = [...card.children].find((item) => item.className === 'card__text');
+    if (elemWithText && elemWithText.textContent !== null) {
+      resultSentence.push(elemWithText.textContent);
+    }
   });
+
   checkSentence(resultSentence, continueBtn, checkBtn);
 };
 
@@ -93,7 +97,7 @@ export const handleDragDrop = (
 
   const onDragStart = (event: DragEvent | TouchEvent) => {
     if (event && isInstanceOf(event.target, HTMLElement) && event.target.closest('.card')) {
-      draggedElement = event.target;
+      draggedElement = event.target.closest('.card');
       removeColorHints(resultBlock);
 
       if (draggedElement && isInstanceOf(draggedElement, HTMLElement)) {

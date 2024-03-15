@@ -3,6 +3,7 @@
   "rules": {
     "function-url-quotes": null,
     "import-notation": null,
-    "media-feature-range-notation": null
+    "media-feature-range-notation": null,
+    "selector-class-pattern": null
   }
 }

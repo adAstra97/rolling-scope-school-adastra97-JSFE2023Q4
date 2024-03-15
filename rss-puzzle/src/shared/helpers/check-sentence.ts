@@ -1,14 +1,9 @@
 import type { Component } from '../types/interfaces';
-import type { Sentence } from '../types/types';
+import { getSentenceFromLocalStorage } from './get-sentence-from-ls';
 import { toggleDisabledBtn } from './toggle-disabled-btn';
 
-export const checkSentence = (sentence: Sentence, continueBtn: Component, checkBtn: Component) => {
-  const sentenceFromStorage = localStorage.getItem('sentence');
-  let guesedSentence: Sentence = [];
-
-  if (sentenceFromStorage) {
-    guesedSentence = JSON.parse(sentenceFromStorage);
-  }
+export const checkSentence = (sentence: string[], continueBtn: Component, checkBtn: Component) => {
+  const guesedSentence = getSentenceFromLocalStorage();
 
   const guesedSentenceStr = guesedSentence.join(' ');
   const checkingSentenceStr = sentence.join(' ');

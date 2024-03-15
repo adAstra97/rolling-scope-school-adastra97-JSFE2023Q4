@@ -9,26 +9,28 @@ export const moveCardToSourceBlock = (
   continueBtn: Component,
   checkBtn: Component,
 ) => {
-  if (isInstanceOf(eventTarget, HTMLElement) && eventTarget.classList.contains('card')) {
-    const emptyBlock = [...sourceBlock.children].find((child) => !child.getNode().hasChildNodes());
-    eventTarget.className = 'card';
+  if (isInstanceOf(eventTarget, HTMLElement)) {
+    const cardElement = eventTarget.closest('.card');
+    if (cardElement) {
+      const emptyBlock = [...sourceBlock.children].find((child) => !child.getNode().hasChildNodes());
+      cardElement.className = 'card';
 
-    // remove element from array data
-    const { parentElement } = eventTarget;
-    if (parentElement) {
-      const childrenArray = [...parentElement.children];
-      const idx = childrenArray.indexOf(eventTarget);
-      resultSentence.splice(idx, 1);
+      const { parentElement } = cardElement;
+      if (parentElement) {
+        const childrenArray = [...parentElement.children];
+        const idx = childrenArray.indexOf(eventTarget);
+        resultSentence.splice(idx, 1);
 
-      childrenArray.forEach((child) => {
-        child.className = 'card';
-      });
+        childrenArray.forEach((child) => {
+          child.className = 'card';
+        });
+      }
+
+      if (emptyBlock) {
+        emptyBlock.getNode().append(cardElement);
+      }
+
+      checkSentence(resultSentence, continueBtn, checkBtn);
     }
-
-    if (emptyBlock) {
-      emptyBlock.getNode().append(eventTarget);
-    }
-
-    checkSentence(resultSentence, continueBtn, checkBtn);
   }
 };
