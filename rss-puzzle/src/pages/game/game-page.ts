@@ -1,4 +1,3 @@
-import type { Sentence } from 'src/shared/types/types';
 import type { CurrentRoundJSON } from 'src/shared/types/interfaces';
 import { wrapTag } from 'src/shared/components/tags';
 import { ContinueButton } from 'src/shared/ui/continue-button';
@@ -14,10 +13,11 @@ import { AutoCompleteButton } from 'src/shared/ui/auto-button';
 import { handleDragDrop } from 'src/features/handle-drag-drop';
 
 import './game-page.scss';
+import { setZIndex } from '../../shared/helpers/set-z-index';
 
 export const roundSentences: string[] = [];
 // export const roundSentences: RoundSentence[] = [];
-export const resultSentence: Sentence = [];
+export const resultSentence: string[] = [];
 export const currentRound: CurrentRoundJSON = {
   level: 1,
   round: 0,
@@ -47,6 +47,7 @@ export const GamePage = () => {
   autoCompleteButton.getNode().onclick = () => handleAutoComplete(sentenceBlock, sourceBlock, checkBtn, continueBtn);
 
   handleDragDrop(resultBlock, sentenceBlock, sourceBlock, continueBtn, checkBtn);
-
+  setZIndex(sentenceBlock);
+  setZIndex(sourceBlock);
   return wrapTag('div', 'game-page', resultBlock, sourceBlock, buttonsBlock);
 };

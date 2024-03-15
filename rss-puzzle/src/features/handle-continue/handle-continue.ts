@@ -3,6 +3,7 @@ import { currentRound, resultSentence, roundSentences } from 'src/pages/game/gam
 import { wrapTag } from 'src/shared/components/tags';
 import { changeSentence } from 'src/shared/helpers/change-sentence';
 import { removeColorHints } from 'src/shared/helpers/remove-color-hints';
+import { setZIndex } from 'src/shared/helpers/set-z-index';
 import { moveToResultBlock } from '../move-to-result-block';
 import { moveCardToSourceBlock } from '../move-to-source-block';
 import { handleCheck } from '../handle-check';
@@ -31,6 +32,7 @@ export const handleContinue = (
   changeSentence(currentRound, resultBlock, sourceBlock);
   const sentenceBlock = wrapTag('div', 'game-page__sentence');
   resultBlock.append(sentenceBlock);
+  setZIndex(sentenceBlock);
 
   // change blocks for events
   sourceBlock.getNode().onclick = (event: Event) =>

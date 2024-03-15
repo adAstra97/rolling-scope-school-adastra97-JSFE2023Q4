@@ -1,8 +1,8 @@
 import type { Component } from 'src/shared/types/interfaces';
-import type { Sentence } from 'src/shared/types/types';
 import { renderWords } from 'src/shared/helpers/render-words';
 import { resultSentence } from 'src/pages/game/game-page';
 import { checkSentence } from 'src/shared/helpers/check-sentence';
+import { getSentenceFromLocalStorage } from 'src/shared/helpers/get-sentence-from-ls';
 
 export const handleAutoComplete = (
   sentenceBlock: Component,
@@ -10,12 +10,7 @@ export const handleAutoComplete = (
   checkBtn: Component,
   continueBtn: Component,
 ) => {
-  const sentenceFromStorage = localStorage.getItem('sentence');
-  let guesedSentence: Sentence = [];
-
-  if (sentenceFromStorage) {
-    guesedSentence = JSON.parse(sentenceFromStorage);
-  }
+  const guesedSentence = getSentenceFromLocalStorage();
 
   checkSentence(guesedSentence, continueBtn, checkBtn);
   renderWords(sentenceBlock, guesedSentence);

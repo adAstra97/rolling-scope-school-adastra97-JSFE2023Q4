@@ -1,13 +1,9 @@
 import { resultSentence } from 'src/pages/game/game-page';
+import { getSentenceFromLocalStorage } from 'src/shared/helpers/get-sentence-from-ls';
 import type { Component } from 'src/shared/types/interfaces';
 
 export const handleCheck = (sentenceBlock: Component) => {
-  const sentenceFromStorage = localStorage.getItem('sentence');
-  let guesedSentence: string[] = [];
-
-  if (sentenceFromStorage) {
-    guesedSentence = JSON.parse(sentenceFromStorage);
-  }
+  const guesedSentence = getSentenceFromLocalStorage();
 
   const checkingWords = [...sentenceBlock.getNode().children];
 
