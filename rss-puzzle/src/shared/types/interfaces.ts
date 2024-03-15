@@ -37,8 +37,32 @@ export interface User {
   surname?: string;
 }
 
-export interface CurrentSentenceJSON {
+export interface GamePageContent {
+  sentenceBlock: Component<HTMLElement>;
+  resultBlock: Component<HTMLElement>;
+  sourceBlock: Component<HTMLElement>;
+  checkBtn: Component<HTMLElement>;
+  continueBtn: Component<HTMLElement>;
+  autoCompleteButton: Component<HTMLElement>;
+}
+
+export interface CurrentRoundJSON {
   level: number;
   round: number;
   sentence: number;
+}
+
+export interface SentenceData {
+  audioExample: string;
+  id: number;
+  textExample: string;
+  textExampleTranslate: string;
+  word: string;
+  wordTranslate: string;
+}
+
+export interface RoundSentence {
+  id?: string;
+  audioExample?: string;
+  textExample?: string;
 }

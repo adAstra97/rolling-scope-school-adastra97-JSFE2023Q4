@@ -1,14 +1,24 @@
-import { getJSONData } from 'src/shared/helpers/get-json-data';
 import { mixWords } from 'src/shared/helpers/mix-words';
-import type { CurrentSentenceJSON } from 'src/shared/types/interfaces';
+import { renderWords } from './render-words';
+import type { Component, SentenceData } from '../types/interfaces';
 
-export const chooseSentence = ({ level, round, sentence }: CurrentSentenceJSON) =>
-  getJSONData(level, round, sentence)
-    .then((data) => {
-      const words = data.split(' ');
-      localStorage.setItem('sentence', JSON.stringify(words)); // save for access
-      return mixWords(words);
-    })
-    .catch((error) => {
-      throw new Error(error);
-    });
+export const chooseSentence = (index: number, sourceBlock: Component, sentences?: SentenceData[]) => {
+  let currentSentence;
+
+  if (sentences) {
+    currentSentence = sentences[index];
+  } else {
+    const dataRound = localStorage.getItem('sentences');
+    let parsedDataRound;
+
+    if (dataRound) {
+      parsedDataRound = JSON.parse(dataRound);
+    }
+    currentSentence = parsedDataRound[index];
+  }
+
+  const words = currentSentence.textExample.split(' ');
+  localStorage.setItem('sentence', JSON.stringify(words)); // save for access
+
+  renderWords(sourceBlock, mixWords(words));
+};
