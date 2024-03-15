@@ -9,8 +9,10 @@ import { moveCardToSourceBlock } from '../move-to-source-block';
 import { handleCheck } from '../handle-check';
 import { handleAutoComplete } from '../handle-auto-complete';
 import { handleDragDrop } from '../handle-drag-drop';
+import { handleTranslation } from '../handle-translation';
 
-export const handleContinue = (
+export const handleContinue = async (
+  translateHint: Component,
   sourceBlock: Component,
   resultBlock: Component,
   continueBtn: Component,
@@ -29,10 +31,13 @@ export const handleContinue = (
   continueBtn.toggleClass('hidden');
 
   // next round sentence
-  changeSentence(currentRound, resultBlock, sourceBlock);
+  await changeSentence(currentRound, resultBlock, sourceBlock);
   const sentenceBlock = wrapTag('div', 'game-page__sentence');
   resultBlock.append(sentenceBlock);
   setZIndex(sentenceBlock);
+
+  // hints
+  handleTranslation(translateHint);
 
   // change blocks for events
   sourceBlock.getNode().onclick = (event: Event) =>

@@ -1,13 +1,15 @@
 import { resultSentence } from 'src/pages/game/game-page';
-import { getSentenceFromLocalStorage } from 'src/shared/helpers/get-sentence-from-ls';
+import { getLocalStorageData } from 'src/shared/helpers/get-ls-data';
 import type { Component } from 'src/shared/types/interfaces';
 
 export const handleCheck = (sentenceBlock: Component) => {
-  const guesedSentence = getSentenceFromLocalStorage();
+  const guesedSentence = getLocalStorageData('sentence');
+  if (typeof guesedSentence.textExample !== 'string') throw new Error('Incorrect value');
+  const guesedSentenceArray = guesedSentence.textExample.split(' ');
 
   const checkingWords = [...sentenceBlock.getNode().children];
 
-  guesedSentence.forEach((word: string, index: number) => {
+  guesedSentenceArray.forEach((word: string, index: number) => {
     if (word === resultSentence[index]) {
       checkingWords[index].classList.add('correct');
     } else {

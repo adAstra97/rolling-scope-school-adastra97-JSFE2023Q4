@@ -3,7 +3,11 @@ import type { Component, CurrentRoundJSON } from '../types/interfaces';
 import { chooseSentence } from './choose-sentence';
 import { getJSONData } from './get-json-data';
 
-export const changeSentence = (currentRound: CurrentRoundJSON, resultBlock: Component, sourceBlock: Component) => {
+export const changeSentence = async (
+  currentRound: CurrentRoundJSON,
+  resultBlock: Component,
+  sourceBlock: Component,
+) => {
   const nextSentence = currentRound.sentence + 1;
 
   if (nextSentence < 10) {
@@ -19,7 +23,7 @@ export const changeSentence = (currentRound: CurrentRoundJSON, resultBlock: Comp
     currentRound.round += 1;
     currentRound.sentence = 0;
 
-    getJSONData(currentRound).then((data) => chooseSentence(currentRound.sentence, sourceBlock, data));
+    await getJSONData(currentRound).then((data) => chooseSentence(currentRound.sentence, sourceBlock, data));
     roundSentences.length = 0;
     resultBlock.clear();
   }

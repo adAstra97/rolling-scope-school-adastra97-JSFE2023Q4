@@ -11,9 +11,11 @@ import { handleAutoComplete } from 'src/features/handle-auto-complete';
 import { chooseSentence } from 'src/shared/helpers/choose-sentence';
 import { AutoCompleteButton } from 'src/shared/ui/auto-button';
 import { handleDragDrop } from 'src/features/handle-drag-drop';
+import { handleTranslation } from 'src/features/handle-translation';
+import { HintTranslate } from 'src/shared/ui/hint-translate';
+import { setZIndex } from 'src/shared/helpers/set-z-index';
 
 import './game-page.scss';
-import { setZIndex } from '../../shared/helpers/set-z-index';
 
 export const roundSentences: string[] = [];
 // export const roundSentences: RoundSentence[] = [];
@@ -28,6 +30,8 @@ export const GamePage = () => {
   const checkBtn = CheckButton();
   const continueBtn = ContinueButton();
   const autoCompleteButton = AutoCompleteButton();
+  const translateHint = HintTranslate();
+  const topBlock = wrapTag('div', 'game-page__top', translateHint);
   const sentenceBlock = wrapTag('div', 'game-page__sentence');
   const resultBlock = wrapTag('div', 'game-page__result', sentenceBlock);
   const sourceBlock = wrapTag('div', 'game-page__source');
@@ -41,7 +45,7 @@ export const GamePage = () => {
   sentenceBlock.getNode().onclick = (event: Event) =>
     moveCardToSourceBlock(event.target, sourceBlock, continueBtn, checkBtn);
   continueBtn.addListener('click', () =>
-    handleContinue(sourceBlock, resultBlock, continueBtn, checkBtn, autoCompleteButton),
+    handleContinue(translateHint, sourceBlock, resultBlock, continueBtn, checkBtn, autoCompleteButton),
   );
   checkBtn.getNode().onclick = () => handleCheck(sentenceBlock);
   autoCompleteButton.getNode().onclick = () => handleAutoComplete(sentenceBlock, sourceBlock, checkBtn, continueBtn);
@@ -49,5 +53,8 @@ export const GamePage = () => {
   handleDragDrop(resultBlock, sentenceBlock, sourceBlock, continueBtn, checkBtn);
   setZIndex(sentenceBlock);
   setZIndex(sourceBlock);
-  return wrapTag('div', 'game-page', resultBlock, sourceBlock, buttonsBlock);
+
+  handleTranslation(translateHint);
+
+  return wrapTag('div', 'game-page', topBlock, resultBlock, sourceBlock, buttonsBlock);
 };

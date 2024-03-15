@@ -18,7 +18,7 @@ export const chooseSentence = (index: number, sourceBlock: Component, sentences?
   }
 
   const words = currentSentence.textExample.split(' ');
-  localStorage.setItem('sentence', JSON.stringify(words)); // save for access
+  localStorage.setItem('sentence', JSON.stringify(currentSentence)); // save for access
 
   renderWords(sourceBlock, mixWords(words));
 };
