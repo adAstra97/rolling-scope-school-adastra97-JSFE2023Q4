@@ -3,8 +3,10 @@
   margin-top: 0;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 15px;
   width: 202px;
+  will-change: all;
   animation: heartbeat 2.5s ease-in-out infinite;
 
   @media (max-width: 1100px) {

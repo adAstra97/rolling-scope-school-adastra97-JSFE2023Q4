@@ -1,3 +1,4 @@
+import { isInstanceOf } from '../helpers/check-types';
 import type { Component } from '../types/interfaces';
 import createComponent from './base-component';
 
@@ -41,8 +42,10 @@ export const input = (className: string, type: string, name: string, value: stri
   if (placeholder) component.setAttribute('placeholder', placeholder);
 
   component.addListener('input', (event) => {
-    const target = event.target as HTMLInputElement;
-    component.setAttribute('value', target.value);
+    if (isInstanceOf(event.target, HTMLInputElement)) {
+      const { target } = event;
+      component.setAttribute('value', target.value);
+    }
   });
 
   return component;

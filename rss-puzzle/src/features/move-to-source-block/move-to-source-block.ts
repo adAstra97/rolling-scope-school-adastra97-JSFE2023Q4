@@ -4,20 +4,20 @@ import type { Component } from '../../shared/types/interfaces';
 import { isInstanceOf } from '../../shared/helpers/check-types';
 
 export const moveCardToSourceBlock = (
-  event: Event,
+  eventTarget: EventTarget | null,
   sourceBlock: Component,
   continueBtn: Component,
   checkBtn: Component,
 ) => {
-  if (isInstanceOf(event.target, HTMLElement) && event.target.classList.contains('card')) {
+  if (isInstanceOf(eventTarget, HTMLElement) && eventTarget.classList.contains('card')) {
     const emptyBlock = [...sourceBlock.children].find((child) => !child.getNode().hasChildNodes());
-    event.target.className = 'card';
+    eventTarget.className = 'card';
 
     // remove element from array data
-    const { parentElement } = event.target;
+    const { parentElement } = eventTarget;
     if (parentElement) {
       const childrenArray = [...parentElement.children];
-      const idx = childrenArray.indexOf(event.target);
+      const idx = childrenArray.indexOf(eventTarget);
       resultSentence.splice(idx, 1);
 
       childrenArray.forEach((child) => {
@@ -26,7 +26,7 @@ export const moveCardToSourceBlock = (
     }
 
     if (emptyBlock) {
-      emptyBlock.getNode().append(event.target);
+      emptyBlock.getNode().append(eventTarget);
     }
 
     checkSentence(resultSentence, continueBtn, checkBtn);

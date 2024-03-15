@@ -9,6 +9,7 @@ import { moveToResultBlock } from '../move-to-result-block';
 import { moveCardToSourceBlock } from '../move-to-source-block';
 import { handleCheck } from '../handle-check';
 import { handleAutoComplete } from '../handle-auto-complete';
+import { handleDragDrop } from '../handle-drag-drop';
 
 export const handleContinue = (
   sourceBlock: Component,
@@ -35,8 +36,11 @@ export const handleContinue = (
   chooseSentence(nextSentence).then((data) => renderWords(sourceBlock, data));
 
   // change blocks for events
-  sourceBlock.getNode().onclick = (event: Event) => moveToResultBlock(event, sentenceBlock, continueBtn, checkBtn);
-  sentenceBlock.getNode().onclick = (event: Event) => moveCardToSourceBlock(event, sourceBlock, continueBtn, checkBtn);
+  sourceBlock.getNode().onclick = (event: Event) =>
+    moveToResultBlock(event.target, sentenceBlock, continueBtn, checkBtn);
+  sentenceBlock.getNode().onclick = (event: Event) =>
+    moveCardToSourceBlock(event.target, sourceBlock, continueBtn, checkBtn);
   checkBtn.getNode().onclick = () => handleCheck(sentenceBlock);
   autoCompleteButton.getNode().onclick = () => handleAutoComplete(sentenceBlock, sourceBlock, checkBtn, continueBtn);
+  handleDragDrop(resultBlock, sentenceBlock, sourceBlock, continueBtn, checkBtn);
 };

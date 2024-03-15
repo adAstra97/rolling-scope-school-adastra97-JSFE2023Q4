@@ -40,6 +40,10 @@
     box-shadow: inset 0 0 10px 0 rgba(0 0 0 / 35%);
   }
 
+  &:active {
+    cursor: grabbing;
+  }
+
   &.correct {
     box-shadow: 0 0 15px 0 var(--success);
     border: 2px solid var(--success);
@@ -48,5 +52,11 @@
   &.incorrect {
     border: 2px solid var(--danger);
     box-shadow: 0 0 15px 0 var(--danger);
+  }
+
+  &.hold {
+    border-left: 15px solid rgb(186 186 186);
+    border-top-left-radius: 15px;
+    border-bottom-left-radius: 15px;
   }
 }

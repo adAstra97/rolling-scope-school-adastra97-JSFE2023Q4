@@ -13,13 +13,14 @@ import { chooseSentence } from 'src/shared/helpers/choose-sentence';
 import { AutoCompleteButton } from 'src/shared/ui/auto-button';
 
 import './game-page.scss';
+import { handleDragDrop } from 'src/features/handle-drag-drop';
 
 export const roundSentences: string[] = [];
 export const resultSentence: Sentence = [];
 export const currentSentence: CurrentSentenceJSON = {
   level: 1,
   round: 0,
-  sentence: 0,
+  sentence: 9,
 };
 
 export const GamePage = () => {
@@ -30,18 +31,23 @@ export const GamePage = () => {
   const resultBlock = wrapTag('div', 'game-page__result', sentenceBlock);
   const sourceBlock = wrapTag('div', 'game-page__source');
   const buttonsBlock = wrapTag('div', 'game-page__buttons', autoCompleteButton, checkBtn, continueBtn);
+  const wrapper = wrapTag('div', 'game-page', resultBlock, sourceBlock, buttonsBlock);
 
   // render 1 level 0 round 0 sentence
 
   chooseSentence(currentSentence).then((data) => renderWords(sourceBlock, data));
 
-  sourceBlock.getNode().onclick = (event: Event) => moveToResultBlock(event, sentenceBlock, continueBtn, checkBtn);
-  sentenceBlock.getNode().onclick = (event: Event) => moveCardToSourceBlock(event, sourceBlock, continueBtn, checkBtn);
+  sourceBlock.getNode().onclick = (event: Event) =>
+    moveToResultBlock(event.target, sentenceBlock, continueBtn, checkBtn);
+  sentenceBlock.getNode().onclick = (event: Event) =>
+    moveCardToSourceBlock(event.target, sourceBlock, continueBtn, checkBtn);
   continueBtn.addListener('click', () =>
     handleContinue(sourceBlock, resultBlock, continueBtn, checkBtn, autoCompleteButton),
   );
   checkBtn.getNode().onclick = () => handleCheck(sentenceBlock);
   autoCompleteButton.getNode().onclick = () => handleAutoComplete(sentenceBlock, sourceBlock, checkBtn, continueBtn);
 
-  return wrapTag('div', 'game-page', resultBlock, sourceBlock, buttonsBlock);
+  handleDragDrop(resultBlock, sentenceBlock, sourceBlock, continueBtn, checkBtn);
+
+  return wrapper;
 };
