@@ -10,12 +10,14 @@ import { handleCheck } from 'src/features/handle-check';
 import { handleAutoComplete } from 'src/features/handle-auto-complete';
 import { chooseSentence } from 'src/shared/helpers/choose-sentence';
 import { AutoCompleteButton } from 'src/shared/ui/auto-button';
+import { TranslateButton } from 'src/shared/ui/translate-button';
 import { handleDragDrop } from 'src/features/handle-drag-drop';
 import { handleTranslation } from 'src/features/handle-translation';
 import { HintTranslate } from 'src/shared/ui/hint-translate';
-import { setZIndex } from 'src/shared/helpers/set-z-index';
 
 import './game-page.scss';
+import { updateTranslationHint } from 'src/shared/helpers/update-translation';
+import { observeSentence } from 'src/shared/helpers/observe-sentence';
 
 export const roundSentences: string[] = [];
 // export const roundSentences: RoundSentence[] = [];
@@ -29,32 +31,34 @@ export const currentRound: CurrentRoundJSON = {
 export const GamePage = () => {
   const checkBtn = CheckButton();
   const continueBtn = ContinueButton();
-  const autoCompleteButton = AutoCompleteButton();
+  const autoCompleteBtn = AutoCompleteButton();
   const translateHint = HintTranslate();
-  const topBlock = wrapTag('div', 'game-page__top', translateHint);
+  const translateBtn = TranslateButton();
+  const hintsBlock = wrapTag('div', 'game-page__hints', translateBtn);
+  const topBlock = wrapTag('div', 'game-page__top', hintsBlock, translateHint);
   const sentenceBlock = wrapTag('div', 'game-page__sentence');
   const resultBlock = wrapTag('div', 'game-page__result', sentenceBlock);
   const sourceBlock = wrapTag('div', 'game-page__source');
-  const buttonsBlock = wrapTag('div', 'game-page__buttons', autoCompleteButton, checkBtn, continueBtn);
+  const buttonsBlock = wrapTag('div', 'game-page__buttons', autoCompleteBtn, checkBtn, continueBtn);
 
   // render 1 level 0 round 0 sentence
   getJSONData(currentRound).then((data) => chooseSentence(currentRound.sentence, sourceBlock, data));
 
-  sourceBlock.getNode().onclick = (event: Event) =>
-    moveToResultBlock(event.target, sentenceBlock, continueBtn, checkBtn);
-  sentenceBlock.getNode().onclick = (event: Event) =>
-    moveCardToSourceBlock(event.target, sourceBlock, continueBtn, checkBtn);
+  sourceBlock.getNode().onclick = (event: Event) => moveToResultBlock(event.target, sentenceBlock);
+  sentenceBlock.getNode().onclick = (event: Event) => moveCardToSourceBlock(event.target, sourceBlock);
   continueBtn.addListener('click', () =>
-    handleContinue(translateHint, sourceBlock, resultBlock, continueBtn, checkBtn, autoCompleteButton),
+    handleContinue(translateHint, sourceBlock, resultBlock, continueBtn, checkBtn, autoCompleteBtn, translateBtn),
   );
   checkBtn.getNode().onclick = () => handleCheck(sentenceBlock);
-  autoCompleteButton.getNode().onclick = () => handleAutoComplete(sentenceBlock, sourceBlock, checkBtn, continueBtn);
+  autoCompleteBtn.getNode().onclick = () => handleAutoComplete(sentenceBlock, sourceBlock);
+  translateBtn.getNode().onclick = () => handleTranslation(translateHint, translateBtn);
 
   handleDragDrop(resultBlock, sentenceBlock, sourceBlock, continueBtn, checkBtn);
-  setZIndex(sentenceBlock);
-  setZIndex(sourceBlock);
+  observeSentence(sourceBlock, checkBtn, continueBtn, translateHint);
+  observeSentence(sentenceBlock, checkBtn, continueBtn, translateHint);
 
-  handleTranslation(translateHint);
+  // observeSentence(sourceBlock);
+  updateTranslationHint(translateHint);
 
   return wrapTag('div', 'game-page', topBlock, resultBlock, sourceBlock, buttonsBlock);
 };

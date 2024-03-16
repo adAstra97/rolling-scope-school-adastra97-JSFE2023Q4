@@ -1,20 +1,13 @@
 import type { Component } from 'src/shared/types/interfaces';
 import { renderWords } from 'src/shared/helpers/render-words';
 import { resultSentence } from 'src/pages/game/game-page';
-import { checkSentence } from 'src/shared/helpers/check-sentence';
 import { getLocalStorageData } from 'src/shared/helpers/get-ls-data';
 
-export const handleAutoComplete = (
-  sentenceBlock: Component,
-  sourceBlock: Component,
-  checkBtn: Component,
-  continueBtn: Component,
-) => {
+export const handleAutoComplete = (sentenceBlock: Component, sourceBlock: Component) => {
   const guesedSentence = getLocalStorageData('sentence');
   if (typeof guesedSentence.textExample !== 'string') throw new Error('Incorrect value');
   const guesedSentenceArray = guesedSentence.textExample.split(' ');
 
-  checkSentence(guesedSentenceArray, continueBtn, checkBtn);
   renderWords(sentenceBlock, guesedSentenceArray);
   sentenceBlock.children.forEach((card) => {
     card.toggleClass('flip');

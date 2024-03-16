@@ -1,12 +1,11 @@
 import { isInstanceOf } from 'src/shared/helpers/check-types';
 import type { Component } from 'src/shared/types/interfaces';
 import { resultSentence } from 'src/pages/game/game-page';
-import { checkSentence } from 'src/shared/helpers/check-sentence';
 import { removeColorHints } from 'src/shared/helpers/remove-color-hints';
 import { moveToResultBlock } from '../move-to-result-block';
 import { moveCardToSourceBlock } from '../move-to-source-block';
 
-const updateSentence = (sentenceBlock: Component, continueBtn: Component, checkBtn: Component) => {
+const updateSentence = (sentenceBlock: Component) => {
   const cards = [...sentenceBlock.getNode().children];
   resultSentence.length = 0;
   cards.forEach((card) => {
@@ -15,8 +14,6 @@ const updateSentence = (sentenceBlock: Component, continueBtn: Component, checkB
       resultSentence.push(elemWithText.textContent);
     }
   });
-
-  checkSentence(resultSentence, continueBtn, checkBtn);
 };
 
 const insertCardInSentence = (
@@ -116,7 +113,7 @@ export const handleDragDrop = (
       handleDrop(event, draggedElement, parentDraggedElement, sentenceBlock, sourceBlock, continueBtn, checkBtn);
     }
 
-    updateSentence(sentenceBlock, continueBtn, checkBtn);
+    updateSentence(sentenceBlock);
     draggedElement = null;
     document.body.style.overflow = 'auto';
   };
@@ -158,7 +155,7 @@ export const handleDragDrop = (
       insertCardInSentence(event, draggedElement, dropTarget, sentenceBlock);
     }
 
-    updateSentence(sentenceBlock, continueBtn, checkBtn);
+    updateSentence(sentenceBlock);
     draggedElement = null;
     document.body.style.overflow = 'auto';
   };

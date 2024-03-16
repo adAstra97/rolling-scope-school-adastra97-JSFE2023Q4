@@ -3,13 +3,13 @@ import { currentRound, resultSentence, roundSentences } from 'src/pages/game/gam
 import { wrapTag } from 'src/shared/components/tags';
 import { changeSentence } from 'src/shared/helpers/change-sentence';
 import { removeColorHints } from 'src/shared/helpers/remove-color-hints';
-import { setZIndex } from 'src/shared/helpers/set-z-index';
+import { updateTranslationHint } from 'src/shared/helpers/update-translation';
+import { observeSentence } from 'src/shared/helpers/observe-sentence';
 import { moveToResultBlock } from '../move-to-result-block';
 import { moveCardToSourceBlock } from '../move-to-source-block';
 import { handleCheck } from '../handle-check';
 import { handleAutoComplete } from '../handle-auto-complete';
 import { handleDragDrop } from '../handle-drag-drop';
-import { handleTranslation } from '../handle-translation';
 
 export const handleContinue = async (
   translateHint: Component,
@@ -18,6 +18,7 @@ export const handleContinue = async (
   continueBtn: Component,
   checkBtn: Component,
   autoCompleteButton: Component,
+  translateBtn: Component,
 ) => {
   // remove shadow colors
   removeColorHints(resultBlock);
@@ -34,17 +35,19 @@ export const handleContinue = async (
   await changeSentence(currentRound, resultBlock, sourceBlock);
   const sentenceBlock = wrapTag('div', 'game-page__sentence');
   resultBlock.append(sentenceBlock);
-  setZIndex(sentenceBlock);
+  observeSentence(sourceBlock, checkBtn, continueBtn, translateHint);
+  observeSentence(sentenceBlock, checkBtn, continueBtn, translateHint);
 
   // hints
-  handleTranslation(translateHint);
+  updateTranslationHint(translateHint);
+  if (!translateBtn.getNode().classList.contains('active')) {
+    translateHint.getNode().classList.add('hidden');
+  }
 
   // change blocks for events
-  sourceBlock.getNode().onclick = (event: Event) =>
-    moveToResultBlock(event.target, sentenceBlock, continueBtn, checkBtn);
-  sentenceBlock.getNode().onclick = (event: Event) =>
-    moveCardToSourceBlock(event.target, sourceBlock, continueBtn, checkBtn);
+  sourceBlock.getNode().onclick = (event: Event) => moveToResultBlock(event.target, sentenceBlock);
+  sentenceBlock.getNode().onclick = (event: Event) => moveCardToSourceBlock(event.target, sourceBlock);
   checkBtn.getNode().onclick = () => handleCheck(sentenceBlock);
-  autoCompleteButton.getNode().onclick = () => handleAutoComplete(sentenceBlock, sourceBlock, checkBtn, continueBtn);
+  autoCompleteButton.getNode().onclick = () => handleAutoComplete(sentenceBlock, sourceBlock);
   handleDragDrop(resultBlock, sentenceBlock, sourceBlock, continueBtn, checkBtn);
 };
