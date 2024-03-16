@@ -10,6 +10,8 @@ import { moveCardToSourceBlock } from '../move-to-source-block';
 import { handleCheck } from '../handle-check';
 import { handleAutoComplete } from '../handle-auto-complete';
 import { handleDragDrop } from '../handle-drag-drop';
+import { checkTranslationAfterContinue } from '../handle-translation/handle-translation';
+import { checkAudioBtnAfterContinue } from '../handle-toggle-pronounce/handle-toggle-pronounce';
 
 export const handleContinue = async (
   translateHint: Component,
@@ -18,7 +20,7 @@ export const handleContinue = async (
   continueBtn: Component,
   checkBtn: Component,
   autoCompleteButton: Component,
-  translateBtn: Component,
+  pronounceBtn: Component,
 ) => {
   // remove shadow colors
   removeColorHints(resultBlock);
@@ -35,14 +37,13 @@ export const handleContinue = async (
   await changeSentence(currentRound, resultBlock, sourceBlock);
   const sentenceBlock = wrapTag('div', 'game-page__sentence');
   resultBlock.append(sentenceBlock);
-  observeSentence(sourceBlock, checkBtn, continueBtn, translateHint);
-  observeSentence(sentenceBlock, checkBtn, continueBtn, translateHint);
+  observeSentence(sourceBlock, checkBtn, continueBtn, translateHint, pronounceBtn);
+  observeSentence(sentenceBlock, checkBtn, continueBtn, translateHint, pronounceBtn);
 
   // hints
   updateTranslationHint(translateHint);
-  if (!translateBtn.getNode().classList.contains('active')) {
-    translateHint.getNode().classList.add('hidden');
-  }
+  checkTranslationAfterContinue(translateHint);
+  checkAudioBtnAfterContinue(pronounceBtn);
 
   // change blocks for events
   sourceBlock.getNode().onclick = (event: Event) => moveToResultBlock(event.target, sentenceBlock);
