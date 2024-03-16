@@ -1,0 +1,23 @@
+.audio-btn {
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 31px;
+  height: 30px;
+  border-radius: 50%;
+  outline: none;
+  border: 2px solid var(--peach);
+  cursor: pointer;
+  transition: box-shadow 0.3s;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      box-shadow: 0 0 20px 0 var(--peach);
+    }
+  }
+
+  img {
+    width: 17px;
+  }
+}
