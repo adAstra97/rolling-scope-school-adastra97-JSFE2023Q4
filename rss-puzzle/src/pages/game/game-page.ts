@@ -55,7 +55,7 @@ export const GamePage = () => {
   checkBtn.getNode().onclick = () => handleCheck(sentenceBlock);
   autoCompleteBtn.getNode().onclick = () => handleAutoComplete(sentenceBlock, sourceBlock);
   translateBtn.getNode().onclick = () => handleTranslation(translateHint, translateBtn);
-  pronounceBtn.getNode().onclick = () => handlePronounce();
+  pronounceBtn.getNode().onclick = () => handlePronounce(pronounceBtn);
 
   handleDragDrop(resultBlock, sentenceBlock, sourceBlock, continueBtn, checkBtn);
   observeSentence(sourceBlock, checkBtn, continueBtn, translateHint);
