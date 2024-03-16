@@ -51,4 +51,10 @@
     justify-content: center;
     gap: 20px;
   }
+
+  &__top {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
 }

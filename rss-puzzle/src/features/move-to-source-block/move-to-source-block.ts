@@ -1,14 +1,8 @@
 import { resultSentence } from 'src/pages/game/game-page';
-import { checkSentence } from 'src/shared/helpers/check-sentence';
 import type { Component } from '../../shared/types/interfaces';
 import { isInstanceOf } from '../../shared/helpers/check-types';
 
-export const moveCardToSourceBlock = (
-  eventTarget: EventTarget | null,
-  sourceBlock: Component,
-  continueBtn: Component,
-  checkBtn: Component,
-) => {
+export const moveCardToSourceBlock = (eventTarget: EventTarget | null, sourceBlock: Component) => {
   if (isInstanceOf(eventTarget, HTMLElement)) {
     const cardElement = eventTarget.closest('.card');
     if (cardElement) {
@@ -29,8 +23,6 @@ export const moveCardToSourceBlock = (
       if (emptyBlock) {
         emptyBlock.getNode().append(cardElement);
       }
-
-      checkSentence(resultSentence, continueBtn, checkBtn);
     }
   }
 };

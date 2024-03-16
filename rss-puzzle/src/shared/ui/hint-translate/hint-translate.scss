@@ -1,8 +1,12 @@
 .game-page__translation {
   font-size: 1.6rem;
   color: var(--light-peach);
-
-  // animation: fade-in linear 5s forwards;
   font-weight: 500;
   font-family: Montserrat, sans-serif;
+
+  &.hidden {
+    opacity: 0;
+
+    // animation: fade-out linear 0.5s forwards;
+  }
 }
