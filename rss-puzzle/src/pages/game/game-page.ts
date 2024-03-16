@@ -14,10 +14,12 @@ import { TranslateButton } from 'src/shared/ui/translate-button';
 import { handleDragDrop } from 'src/features/handle-drag-drop';
 import { handleTranslation } from 'src/features/handle-translation';
 import { HintTranslate } from 'src/shared/ui/hint-translate';
-
-import './game-page.scss';
 import { updateTranslationHint } from 'src/shared/helpers/update-translation';
 import { observeSentence } from 'src/shared/helpers/observe-sentence';
+import { AudioButton } from 'src/shared/ui/audio-button';
+import { handlePronounce } from 'src/features/handle-pronounce';
+
+import './game-page.scss';
 
 export const roundSentences: string[] = [];
 // export const roundSentences: RoundSentence[] = [];
@@ -34,7 +36,8 @@ export const GamePage = () => {
   const autoCompleteBtn = AutoCompleteButton();
   const translateHint = HintTranslate();
   const translateBtn = TranslateButton();
-  const hintsBlock = wrapTag('div', 'game-page__hints', translateBtn);
+  const pronounceBtn = AudioButton();
+  const hintsBlock = wrapTag('div', 'game-page__hints', translateBtn, pronounceBtn);
   const topBlock = wrapTag('div', 'game-page__top', hintsBlock, translateHint);
   const sentenceBlock = wrapTag('div', 'game-page__sentence');
   const resultBlock = wrapTag('div', 'game-page__result', sentenceBlock);
@@ -52,6 +55,7 @@ export const GamePage = () => {
   checkBtn.getNode().onclick = () => handleCheck(sentenceBlock);
   autoCompleteBtn.getNode().onclick = () => handleAutoComplete(sentenceBlock, sourceBlock);
   translateBtn.getNode().onclick = () => handleTranslation(translateHint, translateBtn);
+  pronounceBtn.getNode().onclick = () => handlePronounce();
 
   handleDragDrop(resultBlock, sentenceBlock, sourceBlock, continueBtn, checkBtn);
   observeSentence(sourceBlock, checkBtn, continueBtn, translateHint);

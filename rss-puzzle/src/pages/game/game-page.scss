@@ -57,4 +57,9 @@
     flex-direction: column;
     gap: 15px;
   }
+
+  &__hints {
+    display: flex;
+    gap: 15px;
+  }
 }
