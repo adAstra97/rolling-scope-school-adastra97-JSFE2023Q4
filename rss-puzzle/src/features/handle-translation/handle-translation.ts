@@ -2,6 +2,12 @@ import type { Component } from 'src/shared/types/interfaces';
 
 let isTranslationVisible = false;
 
+export const checkTranslationAfterContinue = (translateHint: Component) => {
+  if (!isTranslationVisible) {
+    translateHint.getNode().classList.add('hidden');
+  }
+};
+
 export const handleTranslation = (translateBlock: Component, translateButton: Component) => {
   isTranslationVisible = !isTranslationVisible;
 

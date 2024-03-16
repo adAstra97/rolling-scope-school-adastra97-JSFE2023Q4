@@ -13,7 +13,12 @@ const setZIndex = (children: Element[]) => {
   });
 };
 
-const checkSentence = (checkBtn: Component, continueBtn: Component, translateHint: Component) => {
+const checkSentence = (
+  checkBtn: Component,
+  continueBtn: Component,
+  translateHint: Component,
+  pronounceBtn: Component,
+) => {
   const guesedSentence = getLocalStorageData('sentence');
   if (typeof guesedSentence.textExample !== 'string') throw new Error('Incorrect value');
   const guesedSentenceArray = guesedSentence.textExample.split(' ');
@@ -27,6 +32,7 @@ const checkSentence = (checkBtn: Component, continueBtn: Component, translateHin
     continueBtn.getNode().classList.remove('hidden');
     checkBtn.getNode().classList.add('hidden');
     translateHint.getNode().classList.remove('hidden');
+    pronounceBtn.getNode().removeAttribute('disabled');
   } else {
     checkBtn.getNode().classList.remove('hidden');
     continueBtn.getNode().classList.add('hidden');
@@ -38,6 +44,7 @@ export const observeSentence = (
   checkBtn: Component,
   continueBtn: Component,
   translateHint: Component,
+  pronounceBtn: Component,
 ) => {
   if (!block) {
     return;
@@ -47,7 +54,7 @@ export const observeSentence = (
       if (mutation.type === 'childList') {
         const children = [...block.getNode().children];
         setZIndex(children);
-        checkSentence(checkBtn, continueBtn, translateHint);
+        checkSentence(checkBtn, continueBtn, translateHint, pronounceBtn);
       }
     });
   });
