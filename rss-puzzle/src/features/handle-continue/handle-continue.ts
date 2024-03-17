@@ -14,6 +14,7 @@ import { handleAutoComplete } from '../handle-auto-complete';
 import { handleDragDrop } from '../handle-drag-drop';
 import { checkTranslationAfterContinue } from '../handle-translation/handle-translation';
 import { checkAudioBtnAfterContinue } from '../handle-toggle-pronounce/handle-toggle-pronounce';
+import { checkBackgroundAfterContinue } from '../hangle-background/handle-background';
 
 export const handleContinue = async (
   translateHint: Component,
@@ -49,6 +50,7 @@ export const handleContinue = async (
   updateTranslationHint(translateHint);
   checkTranslationAfterContinue(translateHint);
   checkAudioBtnAfterContinue(pronounceBtn);
+  checkBackgroundAfterContinue(sourceBlock);
 
   // change blocks for events
   sourceBlock.getNode().onclick = (event: Event) => moveToResultBlock(event.target, sentenceBlock);

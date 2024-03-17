@@ -8,6 +8,7 @@ const checkSentence = (
   continueBtn: Component,
   translateHint: Component,
   pronounceBtn: Component,
+  children: Element[],
 ) => {
   const guesedSentence = getLocalStorageData('sentence');
   if (typeof guesedSentence.textExample !== 'string') throw new Error('Incorrect value');
@@ -19,6 +20,7 @@ const checkSentence = (
   toggleDisabledBtn(checkBtn, guesedSentenceArray.length, resultSentence.length);
 
   if (guesedSentenceStr === checkingSentenceStr) {
+    children.map((item) => item.classList.remove('invisible'));
     continueBtn.getNode().classList.remove('hidden');
     checkBtn.getNode().classList.add('hidden');
     translateHint.getNode().classList.remove('hidden');
@@ -42,7 +44,8 @@ export const observeSentence = (
   const observer = new MutationObserver((mutations) => {
     mutations.forEach((mutation) => {
       if (mutation.type === 'childList') {
-        checkSentence(checkBtn, continueBtn, translateHint, pronounceBtn);
+        const children = [...block.getNode().children];
+        checkSentence(checkBtn, continueBtn, translateHint, pronounceBtn, children);
       }
     });
   });
