@@ -1,11 +1,9 @@
-import type { Component } from 'src/shared/types/interfaces';
-import { textTag, wrapTag } from 'src/shared/components/tags';
-
+import { wrapTag } from 'src/shared/components/tags';
 import './card.scss';
+import type { Component } from 'src/shared/types/interfaces';
 
-export const Card = (word: string, concavePart: Component, recessPart: Component) => {
-  const textPart = textTag('span', 'card__text', word);
-  const card = wrapTag('div', 'card', recessPart, textPart, concavePart);
+export const Card = (content: Component) => {
+  const card = wrapTag('div', 'card', content);
   card.setAttribute('draggable', 'true');
   return card;
 };

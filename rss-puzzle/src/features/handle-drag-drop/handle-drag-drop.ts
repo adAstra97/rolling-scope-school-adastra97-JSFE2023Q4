@@ -8,8 +8,9 @@ import { moveCardToSourceBlock } from '../move-to-source-block';
 const updateSentence = (sentenceBlock: Component) => {
   const cards = [...sentenceBlock.getNode().children];
   resultSentence.length = 0;
+
   cards.forEach((card) => {
-    const elemWithText = [...card.children].find((item) => item.className === 'card__text');
+    const elemWithText = card.children[0];
     if (elemWithText && elemWithText.textContent !== null) {
       resultSentence.push(elemWithText.textContent);
     }
@@ -42,20 +43,14 @@ const insertCardInSentence = (
   }
 };
 
-const handleSentenceDrop = (
-  event: MouseEvent | TouchEvent,
-  draggedElement: HTMLElement,
-  sentenceBlock: Component,
-  continueBtn: Component,
-  checkBtn: Component,
-) => {
+const handleSentenceDrop = (event: MouseEvent | TouchEvent, draggedElement: HTMLElement, sentenceBlock: Component) => {
   if (event && isInstanceOf(event.target, HTMLElement)) {
     const targetElement = event.target.closest('.card');
 
     if (targetElement) {
       insertCardInSentence(event, draggedElement, targetElement, sentenceBlock);
     } else {
-      moveToResultBlock(draggedElement, sentenceBlock, continueBtn, checkBtn);
+      moveToResultBlock(draggedElement, sentenceBlock);
     }
   }
 };
@@ -63,43 +58,26 @@ const handleSentenceDrop = (
 const handleDrop = (
   event: MouseEvent,
   draggedElement: HTMLElement,
-  parentDraggedElement: HTMLElement | null,
   sentenceBlock: Component,
   sourceBlock: Component,
-  continueBtn: Component,
-  checkBtn: Component,
 ) => {
   if (event && isInstanceOf(event.target, HTMLElement)) {
-    if (event.target.closest('.game-page__source') && parentDraggedElement?.className === 'cell') {
-      return;
-    }
-
     if (event.target.closest('.game-page__sentence')) {
-      handleSentenceDrop(event, draggedElement, sentenceBlock, continueBtn, checkBtn);
+      handleSentenceDrop(event, draggedElement, sentenceBlock);
     } else if (event.target.closest('.game-page__source')) {
-      moveCardToSourceBlock(draggedElement, sourceBlock, continueBtn, checkBtn);
+      moveCardToSourceBlock(draggedElement, sourceBlock);
     }
   }
 };
 
-export const handleDragDrop = (
-  resultBlock: Component,
-  sentenceBlock: Component,
-  sourceBlock: Component,
-  continueBtn: Component,
-  checkBtn: Component,
-) => {
+export const handleDragDrop = (resultBlock: Component, sentenceBlock: Component, sourceBlock: Component) => {
   let draggedElement: EventTarget | null = null;
-  let parentDraggedElement: HTMLElement | null = null;
 
   const onDragStart = (event: DragEvent | TouchEvent) => {
     if (event && isInstanceOf(event.target, HTMLElement) && event.target.closest('.card')) {
       draggedElement = event.target.closest('.card');
       removeColorHints(resultBlock);
 
-      if (draggedElement && isInstanceOf(draggedElement, HTMLElement)) {
-        parentDraggedElement = draggedElement.parentElement;
-      }
       document.body.style.overflow = 'hidden';
     }
   };
@@ -110,7 +88,7 @@ export const handleDragDrop = (
     event.preventDefault();
 
     if (event && isInstanceOf(event.target, HTMLElement)) {
-      handleDrop(event, draggedElement, parentDraggedElement, sentenceBlock, sourceBlock, continueBtn, checkBtn);
+      handleDrop(event, draggedElement, sentenceBlock, sourceBlock);
     }
 
     updateSentence(sentenceBlock);
@@ -129,6 +107,7 @@ export const handleDragDrop = (
       event.preventDefault();
 
       const touch = event.touches[0];
+
       draggedElement.style.position = 'absolute';
       draggedElement.style.left = `${touch.clientX - draggedElement.offsetWidth / 2}px`;
       draggedElement.style.top = `${touch.clientY - draggedElement.offsetHeight / 2}px`;
@@ -142,17 +121,14 @@ export const handleDragDrop = (
     draggedElement.style.top = '';
 
     const dropTarget = document.elementFromPoint(event.changedTouches[0].clientX, event.changedTouches[0].clientY);
-
-    if (dropTarget?.className === 'cell' && parentDraggedElement?.className === 'cell') {
-      return;
-    }
+    const parentCard = dropTarget?.closest('.card');
 
     if (dropTarget?.className === 'game-page__sentence') {
-      moveToResultBlock(draggedElement, sentenceBlock, continueBtn, checkBtn);
-    } else if (dropTarget?.className === 'game-page__source' || dropTarget?.className === 'cell') {
-      moveCardToSourceBlock(draggedElement, sourceBlock, continueBtn, checkBtn);
-    } else if (dropTarget?.className === 'card' && dropTarget?.parentElement?.className === 'game-page__sentence') {
-      insertCardInSentence(event, draggedElement, dropTarget, sentenceBlock);
+      moveToResultBlock(draggedElement, sentenceBlock);
+    } else if (dropTarget?.closest('.game-page__source')) {
+      moveCardToSourceBlock(draggedElement, sourceBlock);
+    } else if (parentCard && parentCard.parentElement?.className === 'game-page__sentence') {
+      insertCardInSentence(event, draggedElement, parentCard, sentenceBlock);
     }
 
     updateSentence(sentenceBlock);

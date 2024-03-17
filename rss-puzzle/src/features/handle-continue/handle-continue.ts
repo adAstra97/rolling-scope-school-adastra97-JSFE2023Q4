@@ -5,6 +5,8 @@ import { changeSentence } from 'src/shared/helpers/change-sentence';
 import { removeColorHints } from 'src/shared/helpers/remove-color-hints';
 import { updateTranslationHint } from 'src/shared/helpers/update-translation';
 import { observeSentence } from 'src/shared/helpers/observe-sentence';
+import { resetTotalWidth } from 'src/shared/helpers/render-words';
+import { mixWords } from 'src/shared/helpers/mix-words';
 import { moveToResultBlock } from '../move-to-result-block';
 import { moveCardToSourceBlock } from '../move-to-source-block';
 import { handleCheck } from '../handle-check';
@@ -24,17 +26,20 @@ export const handleContinue = async (
 ) => {
   // remove shadow colors
   removeColorHints(resultBlock);
+  resetTotalWidth();
 
   // push prev sentence to round array & clear resultSentence
   roundSentences.push(resultSentence.join(' '));
-
   resultSentence.length = 0;
+
   checkBtn.setAttribute('disabled', 'true');
   checkBtn.toggleClass('hidden');
   continueBtn.toggleClass('hidden');
 
   // next round sentence
   await changeSentence(currentRound, resultBlock, sourceBlock);
+  mixWords(sourceBlock);
+
   const sentenceBlock = wrapTag('div', 'game-page__sentence');
   resultBlock.append(sentenceBlock);
   observeSentence(sourceBlock, checkBtn, continueBtn, translateHint, pronounceBtn);
@@ -50,5 +55,5 @@ export const handleContinue = async (
   sentenceBlock.getNode().onclick = (event: Event) => moveCardToSourceBlock(event.target, sourceBlock);
   checkBtn.getNode().onclick = () => handleCheck(sentenceBlock);
   autoCompleteButton.getNode().onclick = () => handleAutoComplete(sentenceBlock, sourceBlock);
-  handleDragDrop(resultBlock, sentenceBlock, sourceBlock, continueBtn, checkBtn);
+  handleDragDrop(resultBlock, sentenceBlock, sourceBlock);
 };
