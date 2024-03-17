@@ -19,10 +19,11 @@ import { observeSentence } from 'src/shared/helpers/observe-sentence';
 import { AudioButton } from 'src/shared/ui/audio-button';
 import { handlePronounce } from 'src/features/handle-pronounce';
 import { TogglePronounceBtn } from 'src/shared/ui/toggle-pronounce-button';
+import { handleTogglePronounce } from 'src/features/handle-toggle-pronounce';
+import { BackgroundButton } from 'src/shared/ui/background-button';
+import { handleBackground } from 'src/features/hangle-background';
 
 import './game-page.scss';
-import { handleTogglePronounce } from 'src/features/handle-toggle-pronounce';
-import { mixWords } from 'src/shared/helpers/mix-words';
 
 export const roundSentences: string[] = [];
 // export const roundSentences: RoundSentence[] = [];
@@ -41,7 +42,8 @@ export const GamePage = () => {
   const translateBtn = TranslateButton();
   const pronounceBtn = AudioButton();
   const togglePronounceBtn = TogglePronounceBtn();
-  const hintsBlock = wrapTag('div', 'game-page__hints', translateBtn, togglePronounceBtn, pronounceBtn);
+  const backgroundBtn = BackgroundButton();
+  const hintsBlock = wrapTag('div', 'game-page__hints', translateBtn, togglePronounceBtn, pronounceBtn, backgroundBtn);
   const topBlock = wrapTag('div', 'game-page__top', hintsBlock, translateHint);
   const sentenceBlock = wrapTag('div', 'game-page__sentence');
   const resultBlock = wrapTag('div', 'game-page__result', sentenceBlock);
@@ -50,7 +52,6 @@ export const GamePage = () => {
 
   // render 1 level 0 round 0 sentence
   getJSONData(currentRound).then((data) => chooseSentence(currentRound.sentence, sourceBlock, data));
-  mixWords(sourceBlock);
 
   sourceBlock.getNode().onclick = (event: Event) => moveToResultBlock(event.target, sentenceBlock);
   sentenceBlock.getNode().onclick = (event: Event) => moveCardToSourceBlock(event.target, sourceBlock);
@@ -62,6 +63,7 @@ export const GamePage = () => {
   translateBtn.getNode().onclick = () => handleTranslation(translateHint, translateBtn);
   pronounceBtn.getNode().onclick = () => handlePronounce(pronounceBtn);
   togglePronounceBtn.getNode().onclick = () => handleTogglePronounce(pronounceBtn);
+  backgroundBtn.getNode().onclick = () => handleBackground(sourceBlock, backgroundBtn);
 
   handleDragDrop(resultBlock, sentenceBlock, sourceBlock);
   observeSentence(sentenceBlock, checkBtn, continueBtn, translateHint, pronounceBtn);

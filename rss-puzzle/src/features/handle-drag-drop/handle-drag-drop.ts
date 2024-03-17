@@ -71,12 +71,14 @@ const handleDrop = (
 };
 
 export const handleDragDrop = (resultBlock: Component, sentenceBlock: Component, sourceBlock: Component) => {
-  let draggedElement: EventTarget | null = null;
+  let draggedElement: HTMLElement | null = null;
 
   const onDragStart = (event: DragEvent | TouchEvent) => {
     if (event && isInstanceOf(event.target, HTMLElement) && event.target.closest('.card')) {
       draggedElement = event.target.closest('.card');
       removeColorHints(resultBlock);
+
+      if (draggedElement) draggedElement.style.zIndex = '10';
 
       document.body.style.overflow = 'hidden';
     }
