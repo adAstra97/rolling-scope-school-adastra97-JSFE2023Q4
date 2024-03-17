@@ -17,7 +17,7 @@ const initApp = () => {
   logoutBtn.addListener('click', handleLogout);
 
   if (isKeyInLocalStorage('user')) {
-    navigate(Route.Game); // поменять на Start
+    navigate(Route.Start); // поменять на Start
   } else {
     navigate(Route.Login);
   }
