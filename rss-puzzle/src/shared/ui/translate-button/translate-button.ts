@@ -4,5 +4,5 @@ import './translate-button.scss';
 
 export const TranslateButton = () => {
   const translateImage = image('img', translateIcon, 'translate');
-  return interactiveTag('button', 'translate-btn', '', 'button', translateImage);
+  return interactiveTag('button', 'translate-btn active', '', 'button', translateImage);
 };

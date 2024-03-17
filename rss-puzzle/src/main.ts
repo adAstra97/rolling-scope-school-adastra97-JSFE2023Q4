@@ -1,3 +1,3 @@
 import initApp from './app/app';
 
-document.addEventListener('DOMContentLoaded', initApp);
+window.addEventListener('load', initApp);

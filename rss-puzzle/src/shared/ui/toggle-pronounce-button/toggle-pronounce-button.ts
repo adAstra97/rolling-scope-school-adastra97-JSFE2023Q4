@@ -5,5 +5,5 @@ import './toggle-pronounce-button.scss';
 
 export const TogglePronounceBtn = () => {
   const HeadphonesImage = image('', HeadphonesIcon, 'toggle pronounce');
-  return interactiveTag('button', 'toggle-pronounce-btn', '', 'button', HeadphonesImage);
+  return interactiveTag('button', 'toggle-pronounce-btn active', '', 'button', HeadphonesImage);
 };
