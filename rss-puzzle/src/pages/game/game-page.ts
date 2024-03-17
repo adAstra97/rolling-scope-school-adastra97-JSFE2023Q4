@@ -22,6 +22,7 @@ import { TogglePronounceBtn } from 'src/shared/ui/toggle-pronounce-button';
 
 import './game-page.scss';
 import { handleTogglePronounce } from 'src/features/handle-toggle-pronounce';
+import { mixWords } from 'src/shared/helpers/mix-words';
 
 export const roundSentences: string[] = [];
 // export const roundSentences: RoundSentence[] = [];
@@ -49,6 +50,7 @@ export const GamePage = () => {
 
   // render 1 level 0 round 0 sentence
   getJSONData(currentRound).then((data) => chooseSentence(currentRound.sentence, sourceBlock, data));
+  mixWords(sourceBlock);
 
   sourceBlock.getNode().onclick = (event: Event) => moveToResultBlock(event.target, sentenceBlock);
   sentenceBlock.getNode().onclick = (event: Event) => moveCardToSourceBlock(event.target, sourceBlock);
@@ -61,11 +63,8 @@ export const GamePage = () => {
   pronounceBtn.getNode().onclick = () => handlePronounce(pronounceBtn);
   togglePronounceBtn.getNode().onclick = () => handleTogglePronounce(pronounceBtn);
 
-  handleDragDrop(resultBlock, sentenceBlock, sourceBlock, continueBtn, checkBtn);
-  observeSentence(sourceBlock, checkBtn, continueBtn, translateHint, pronounceBtn);
+  handleDragDrop(resultBlock, sentenceBlock, sourceBlock);
   observeSentence(sentenceBlock, checkBtn, continueBtn, translateHint, pronounceBtn);
-
-  // observeSentence(sourceBlock);
   updateTranslationHint(translateHint);
 
   return wrapTag('div', 'game-page', topBlock, resultBlock, sourceBlock, buttonsBlock);

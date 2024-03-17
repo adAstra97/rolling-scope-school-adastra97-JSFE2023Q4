@@ -1,23 +1,20 @@
 .card {
-  margin: 0;
   position: relative;
-  will-change: transform;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 1.8rem;
   font-family: monospace;
-  min-height: 35px;
+  height: 35px;
   min-width: 34px;
   cursor: pointer;
   border-radius: 5px;
-  border: 2px solid transparent;
-  box-shadow: 0 0 10px 0 rgba(0 0 0 / 35%);
-  transition:
-    background-color 0.2s,
-    border 0.2s,
-    box-shadow 0.2s;
+  transition: box-shadow 0.2s;
   animation: fade-in 0.5s;
+
+  &:not(:first-child) {
+    margin-left: -10px;
+  }
 
   @media (max-width: 1100px) {
     font-size: 1.6rem;
@@ -29,72 +26,7 @@
 
   @media (hover: hover) and (pointer: fine) {
     &:hover {
-      .card__concave {
-        background-color: var(--dark-pink);
-      }
-
-      .card__text {
-        background-color: var(--dark-pink);
-      }
-
-      .card__recess {
-        background-color: var(--dark-pink);
-      }
-    }
-  }
-
-  &__concave {
-    position: absolute;
-    width: 13px;
-    height: 13px;
-    border-radius: 50%;
-    background-color: var(--card);
-    right: -11px;
-    border-right: 2px solid rgba(255 255 255 / 18%);
-    transition: background-color 0.2s;
-
-    &:focus,
-    &:active {
-      background-color: var(--dark-pink);
-    }
-
-    &.no-concave {
-      display: none;
-    }
-  }
-
-  &__recess {
-    width: 10px;
-    height: 100%;
-    mask-size: 100%;
-    mask-repeat: no-repeat;
-    mask-image: radial-gradient(circle at 2% 50%, transparent 8px, #000 0);
-    background-color: var(--card);
-    transition:
-      background-color 0.2s,
-      border 0.2s,
-      box-shadow 0.2s;
-
-    &.no-recess {
-      display: none;
-    }
-  }
-
-  &__text {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100%;
-    background-color: var(--card);
-    transition:
-      background-color 0.2s,
-      border 0.2s,
-      box-shadow 0.2s;
-
-    &:focus,
-    &:active {
-      background-color: var(--dark-pink);
+      box-shadow: 0 0 10px 0 rgba(250 220 220 / 93.6%);
     }
   }
 
@@ -110,5 +42,36 @@
   &.incorrect {
     border: 2px solid var(--danger);
     box-shadow: 0 0 15px 0 var(--danger);
+  }
+
+  &__text {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background-color: var(--card);
+    text-shadow: 2px 1px 1px var(--black);
+
+    &.no-recess {
+      mask: url('../../assets/mask1.png') right / cover no-repeat;
+      mask-composite: intersect;
+    }
+
+    &.is-center {
+      mask:
+        url('../../assets/mask1.png') right / cover no-repeat,
+        url('../../assets/mask2.png') left / cover no-repeat;
+      mask-composite: intersect;
+    }
+
+    &.no-concave {
+      mask: url('../../assets/mask2.png') left / cover no-repeat;
+      mask-composite: intersect;
+
+      &:not(:last-child) {
+        margin-right: 10px;
+      }
+    }
   }
 }
