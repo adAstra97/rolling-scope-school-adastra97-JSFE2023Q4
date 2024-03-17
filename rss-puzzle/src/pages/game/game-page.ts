@@ -22,8 +22,12 @@ import { TogglePronounceBtn } from 'src/shared/ui/toggle-pronounce-button';
 import { handleTogglePronounce } from 'src/features/handle-toggle-pronounce';
 import { BackgroundButton } from 'src/shared/ui/background-button';
 import { handleBackground } from 'src/features/hangle-background';
+import { initAllHints } from 'src/shared/helpers/init-all-hints';
 
 import './game-page.scss';
+import { changeTranslationHint } from 'src/features/handle-translation/handle-translation';
+import { changeTogglePronounceHint } from 'src/features/handle-toggle-pronounce/handle-toggle-pronounce';
+import { changeBackgroundHint } from 'src/features/hangle-background/handle-background';
 
 export const roundSentences: string[] = [];
 // export const roundSentences: RoundSentence[] = [];
@@ -62,12 +66,16 @@ export const GamePage = () => {
   autoCompleteBtn.getNode().onclick = () => handleAutoComplete(sentenceBlock, sourceBlock);
   translateBtn.getNode().onclick = () => handleTranslation(translateHint, translateBtn);
   pronounceBtn.getNode().onclick = () => handlePronounce(pronounceBtn);
-  togglePronounceBtn.getNode().onclick = () => handleTogglePronounce(pronounceBtn);
+  togglePronounceBtn.getNode().onclick = () => handleTogglePronounce(pronounceBtn, togglePronounceBtn);
   backgroundBtn.getNode().onclick = () => handleBackground(sourceBlock, backgroundBtn);
 
   handleDragDrop(resultBlock, sentenceBlock, sourceBlock);
   observeSentence(sentenceBlock, checkBtn, continueBtn, translateHint, pronounceBtn);
   updateTranslationHint(translateHint);
+  initAllHints();
+  changeTranslationHint(translateHint, translateBtn);
+  changeTogglePronounceHint(pronounceBtn, togglePronounceBtn);
+  changeBackgroundHint(backgroundBtn, sourceBlock);
 
   return wrapTag('div', 'game-page', topBlock, resultBlock, sourceBlock, buttonsBlock);
 };

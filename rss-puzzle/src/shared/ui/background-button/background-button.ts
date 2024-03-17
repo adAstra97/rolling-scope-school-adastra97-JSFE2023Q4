@@ -4,5 +4,5 @@ import './background-button.scss';
 
 export const BackgroundButton = () => {
   const BackgroundImage = image('', BackgroundIcon, 'audio');
-  return interactiveTag('button', 'background-btn', '', 'button', BackgroundImage);
+  return interactiveTag('button', 'background-btn active', '', 'button', BackgroundImage);
 };

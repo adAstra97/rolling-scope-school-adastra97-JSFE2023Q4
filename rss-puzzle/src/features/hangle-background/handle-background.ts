@@ -1,24 +1,42 @@
+import { initialHint } from 'src/shared/helpers/initial-hint';
 import type { Component } from 'src/shared/types/interfaces';
 
-let isBackgroundVisible = false;
+let isBackgroundVisible = initialHint('isBackgroundVisible');
+if (isBackgroundVisible === undefined) {
+  isBackgroundVisible = true;
+}
+
+const setStateInLocalStorage = () => {
+  localStorage.setItem('isBackgroundVisible', JSON.stringify(isBackgroundVisible));
+};
+
+export const changeBackgroundHint = (backgroundBtn: Component, sourceBlock: Component) => {
+  const cardInSourceBlock = [...sourceBlock.getNode().children];
+
+  if (isBackgroundVisible) {
+    backgroundBtn.getNode().classList.add('active');
+    cardInSourceBlock.map((item) => item.classList.remove('invisible'));
+  } else {
+    backgroundBtn.getNode().classList.remove('active');
+    cardInSourceBlock.map((item) => item.classList.add('invisible'));
+  }
+};
 
 export const checkBackgroundAfterContinue = (sourceBlock: Component) => {
-  if (isBackgroundVisible) {
-    const cardInSourceBlock = sourceBlock.children;
-    cardInSourceBlock.map((item) => item.getNode().classList.remove('invisible'));
+  if (!isBackgroundVisible) {
+    const cardInSourceBlock = [...sourceBlock.getNode().children];
+    cardInSourceBlock.map((item) => item.classList.add('invisible'));
   }
 };
 
 export const handleBackground = (sourceBlock: Component, backgroundBtn: Component) => {
-  const cardInSourceBlock = sourceBlock.children;
-
   isBackgroundVisible = !isBackgroundVisible;
 
-  if (isBackgroundVisible) {
-    backgroundBtn.getNode().classList.add('active');
-    cardInSourceBlock.map((item) => item.getNode().classList.remove('invisible'));
-  } else {
-    backgroundBtn.getNode().classList.remove('active');
-    cardInSourceBlock.map((item) => item.getNode().classList.add('invisible'));
-  }
+  setStateInLocalStorage();
+  changeBackgroundHint(backgroundBtn, sourceBlock);
+};
+
+export const resetBackgroundHint = () => {
+  isBackgroundVisible = true;
+  setStateInLocalStorage();
 };
