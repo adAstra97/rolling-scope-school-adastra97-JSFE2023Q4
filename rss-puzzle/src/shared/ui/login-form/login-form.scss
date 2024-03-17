@@ -14,8 +14,9 @@
     color: var(--message);
     text-shadow: 0 0 9px var(--danger);
     max-height: 0;
-    transition: 0.7s;
-    overflow: hidden;
+    margin-top: -5px;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
   }
 
   &__input {
@@ -36,14 +37,12 @@
       color: var(--light-gray);
     }
 
-    &:invalid:focus:not(:placeholder-shown) {
-      & ~ .info-message {
-        max-height: 200px;
-      }
-    }
-
     &.invalid {
       border-bottom: 1px solid var(--danger);
+
+      & ~ .info-message {
+        opacity: 1;
+      }
     }
   }
 }
