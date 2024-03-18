@@ -3,7 +3,7 @@ import { isInstanceOf } from './check-types';
 
 export const getJSONData = async ({ level, round = 0 }: Omit<CurrentRoundJSON, 'sentence'>) => {
   try {
-    const response = await fetch(`src/shared/dictionaries/wordCollectionLevel${level}.json`);
+    const response = await fetch(`./dictionaries/wordCollectionLevel${level}.json`);
     const result = await response.json().then((data) => data.rounds[round]);
     const { levelData, words } = result;
     localStorage.setItem('sentences', JSON.stringify(words));
