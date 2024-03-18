@@ -1,19 +1,17 @@
-import { resultSentence } from 'src/pages/game/game-page';
-import { getLocalStorageData } from 'src/shared/helpers/get-ls-data';
+import { isInstanceOf } from 'src/shared/helpers/check-types';
 import type { Component } from 'src/shared/types/interfaces';
 
 export const handleCheck = (sentenceBlock: Component) => {
-  const guesedSentence = getLocalStorageData('sentence');
-  if (typeof guesedSentence.textExample !== 'string') throw new Error('Incorrect value');
-  const guesedSentenceArray = guesedSentence.textExample.split(' ');
+  const checkingWords = [...sentenceBlock.getNode().children] as HTMLElement[];
 
-  const checkingWords = [...sentenceBlock.getNode().children];
-
-  guesedSentenceArray.forEach((word: string, index: number) => {
-    if (word === resultSentence[index]) {
-      checkingWords[index].classList.add('correct');
-    } else {
-      checkingWords[index].classList.add('incorrect');
+  checkingWords.forEach((child, index) => {
+    const cardText = child.children[0];
+    if (isInstanceOf(cardText, HTMLElement)) {
+      if (child.dataset.order === index.toString()) {
+        child.classList.add('correct');
+      } else {
+        child.classList.add('incorrect');
+      }
     }
   });
 };

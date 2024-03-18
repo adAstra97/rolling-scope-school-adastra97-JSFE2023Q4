@@ -12,17 +12,17 @@ const setStateInLocalStorage = () => {
 
 export const changeTranslationHint = (translateBlock: Component, translateButton: Component) => {
   if (isTranslationVisible) {
-    translateBlock.getNode().classList.remove('hidden');
-    translateButton.getNode().classList.add('active');
+    translateBlock.removeClass('hidden');
+    translateButton.addClass('active');
   } else {
-    translateBlock.getNode().classList.add('hidden');
-    translateButton.getNode().classList.remove('active');
+    translateBlock.addClass('hidden');
+    translateButton.removeClass('active');
   }
 };
 
 export const checkTranslationAfterContinue = (translateHint: Component) => {
   if (!isTranslationVisible) {
-    translateHint.getNode().classList.add('hidden');
+    translateHint.addClass('hidden');
   }
 };
 

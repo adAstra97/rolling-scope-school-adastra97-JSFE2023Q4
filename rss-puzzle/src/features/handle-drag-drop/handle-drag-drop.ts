@@ -72,13 +72,17 @@ const handleDrop = (
 
 export const handleDragDrop = (resultBlock: Component, sentenceBlock: Component, sourceBlock: Component) => {
   let draggedElement: HTMLElement | null = null;
+  let parentDraggedElement: HTMLElement | null = null;
 
   const onDragStart = (event: DragEvent | TouchEvent) => {
     if (event && isInstanceOf(event.target, HTMLElement) && event.target.closest('.card')) {
       draggedElement = event.target.closest('.card');
       removeColorHints(resultBlock);
 
-      if (draggedElement) draggedElement.style.zIndex = '10';
+      if (draggedElement && isInstanceOf(draggedElement, HTMLElement)) {
+        parentDraggedElement = draggedElement.parentElement;
+        draggedElement.style.zIndex = '10';
+      }
 
       document.body.style.overflow = 'hidden';
     }
@@ -127,7 +131,7 @@ export const handleDragDrop = (resultBlock: Component, sentenceBlock: Component,
 
     if (dropTarget?.className === 'game-page__sentence') {
       moveToResultBlock(draggedElement, sentenceBlock);
-    } else if (dropTarget?.closest('.game-page__source')) {
+    } else if (dropTarget?.closest('.game-page__source') && parentDraggedElement?.className !== 'game-page__source') {
       moveCardToSourceBlock(draggedElement, sourceBlock);
     } else if (parentCard && parentCard.parentElement?.className === 'game-page__sentence') {
       insertCardInSentence(event, draggedElement, parentCard, sentenceBlock);

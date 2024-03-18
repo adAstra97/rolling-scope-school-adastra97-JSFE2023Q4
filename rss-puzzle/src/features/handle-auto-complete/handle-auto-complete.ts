@@ -14,7 +14,7 @@ export const handleAutoComplete = (sentenceBlock: Component, sourceBlock: Compon
   // correct result sentence to correct for pushing in round array
   resultSentence.length = 0;
   guesedSentenceArray.forEach((word: string) => resultSentence.push(word));
-  sentenceBlock.getNode().classList.add('no-pointer');
+  sentenceBlock.addClass('no-pointer');
 
   sourceBlock.children.forEach((item) => {
     item.node.innerHTML = '';

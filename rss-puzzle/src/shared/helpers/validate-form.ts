@@ -24,9 +24,9 @@ const checkInput = (input: Component, errorMessage: Component): boolean => {
   errorMessage.getNode().textContent = message;
 
   if (isValid) {
-    input.getNode().classList.remove('invalid');
+    input.removeClass('invalid');
   } else {
-    input.getNode().classList.add('invalid');
+    input.addClass('invalid');
   }
 
   return isValid;
@@ -45,19 +45,4 @@ export const validateForm = (form: Component) => {
   } else {
     button.setAttribute('disabled', 'true');
   }
-  // const nameValue = name.getAttribute('value');
-  // const surnameValue = surname.getAttribute('value');
-  // const regExp = /^[A-Z][A-z-]+$/;
-
-  // const isNameValid = nameValue && regExp.test(nameValue) && nameValue.length >= 3;
-  // const isSurnameValid = surnameValue && regExp.test(surnameValue) && surnameValue.length >= 4;
-
-  // if (isNameValid && isSurnameValid) {
-  //   button.removeAttribute('disabled');
-  // } else {
-  //   button.setAttribute('disabled', 'true');
-  // }
-
-  // checkInput(isNameValid, name);
-  // checkInput(isSurnameValid, surname);
 };
