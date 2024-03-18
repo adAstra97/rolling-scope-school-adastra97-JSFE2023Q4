@@ -8,7 +8,6 @@ export const getJSONData = async ({ level, round = 0 }: Omit<CurrentRoundJSON, '
     const { levelData, words } = result;
     localStorage.setItem('sentences', JSON.stringify(words));
     localStorage.setItem('levelInfo', JSON.stringify(levelData));
-
     return words;
   } catch (error) {
     throw isInstanceOf(error, Error) ? new Error(error.message) : error;

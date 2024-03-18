@@ -13,10 +13,10 @@ const setStateInLocalStorage = () => {
 export const changeTogglePronounceHint = (pronounceBtn: Component, togglePronounceBtn: Component) => {
   if (isPronounciatinOn) {
     pronounceBtn.removeAttribute('disabled');
-    togglePronounceBtn.getNode().classList.add('active');
+    togglePronounceBtn.addClass('active');
   } else {
     pronounceBtn.setAttribute('disabled', 'true');
-    togglePronounceBtn.getNode().classList.remove('active');
+    togglePronounceBtn.removeClass('active');
   }
 };
 

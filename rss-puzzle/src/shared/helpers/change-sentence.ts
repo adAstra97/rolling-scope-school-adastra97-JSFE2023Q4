@@ -7,6 +7,7 @@ export const changeSentence = async (
   currentRound: CurrentRoundJSON,
   resultBlock: Component,
   sourceBlock: Component,
+  translateHint: Component,
 ) => {
   const nextSentence = currentRound.sentence + 1;
 
@@ -15,15 +16,17 @@ export const changeSentence = async (
 
     // block last checked sentence
     const prevRoundSentenceIdx = roundSentences.length - 1;
-    const prevSentenceEl = resultBlock.children[prevRoundSentenceIdx].getNode();
-    prevSentenceEl.classList.add('no-pointer');
+    const prevSentenceEl = resultBlock.children[prevRoundSentenceIdx];
+    prevSentenceEl.addClass('no-pointer');
 
-    chooseSentence(currentRound.sentence, sourceBlock);
+    chooseSentence(currentRound.sentence, sourceBlock, translateHint);
   } else {
     currentRound.round += 1;
     currentRound.sentence = 0;
 
-    await getJSONData(currentRound).then((data) => chooseSentence(currentRound.sentence, sourceBlock, data));
+    await getJSONData(currentRound).then((data) =>
+      chooseSentence(currentRound.sentence, sourceBlock, translateHint, data),
+    );
     roundSentences.length = 0;
     resultBlock.clear();
   }

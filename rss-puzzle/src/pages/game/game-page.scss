@@ -23,6 +23,8 @@
   }
 
   &__sentence {
+    box-shadow: inset 0 0 8px var(--white);
+
     & .card {
       animation: fade-in 0.5s;
     }
@@ -40,28 +42,17 @@
     border: 1px solid rgba(255 255 255 / 18.8%);
     box-shadow: inset 0 0 10px 0 rgba(0 0 0 / 35%);
     min-height: 372px;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
   }
 
   &__source {
     justify-content: center;
   }
 
-  &__buttons {
-    text-align: center;
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-  }
-
   &__top {
     display: flex;
     flex-direction: column;
-    gap: 15px;
-  }
-
-  &__hints {
-    display: flex;
-    justify-content: center;
     gap: 15px;
   }
 }

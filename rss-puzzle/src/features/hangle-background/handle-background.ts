@@ -14,10 +14,10 @@ export const changeBackgroundHint = (backgroundBtn: Component, sourceBlock: Comp
   const cardInSourceBlock = [...sourceBlock.getNode().children];
 
   if (isBackgroundVisible) {
-    backgroundBtn.getNode().classList.add('active');
+    backgroundBtn.addClass('active');
     cardInSourceBlock.map((item) => item.classList.remove('invisible'));
   } else {
-    backgroundBtn.getNode().classList.remove('active');
+    backgroundBtn.removeClass('active');
     cardInSourceBlock.map((item) => item.classList.add('invisible'));
   }
 };
@@ -25,6 +25,7 @@ export const changeBackgroundHint = (backgroundBtn: Component, sourceBlock: Comp
 export const checkBackgroundAfterContinue = (sourceBlock: Component) => {
   if (!isBackgroundVisible) {
     const cardInSourceBlock = [...sourceBlock.getNode().children];
+
     cardInSourceBlock.map((item) => item.classList.add('invisible'));
   }
 };

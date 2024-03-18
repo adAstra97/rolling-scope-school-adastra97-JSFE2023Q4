@@ -32,12 +32,6 @@
     font-size: 1.4rem;
   }
 
-  @media (hover: hover) and (pointer: fine) {
-    &:hover {
-      box-shadow: 0 0 10px 0 rgba(250 220 220 / 93.6%);
-    }
-  }
-
   &:active {
     cursor: grabbing;
   }

@@ -38,8 +38,14 @@ const createComponent = <T extends HTMLElement>(
     removeAttribute(attribute) {
       this.node.removeAttribute(attribute);
     },
+    addClass(classname) {
+      this.node.classList.add(classname);
+    },
     toggleClass(classname) {
       this.node.classList.toggle(classname);
+    },
+    removeClass(classname) {
+      this.node.classList.remove(classname);
     },
     addListener(event, listener, options = false) {
       this.node.addEventListener(event, listener, options);

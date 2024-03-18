@@ -9,7 +9,9 @@ export interface Component<T extends HTMLElement = HTMLElement> {
   setAttribute: (attribute: string, value: string) => void;
   getAttribute: (attribute: string) => string | null;
   removeAttribute: (attribute: string) => void;
+  addClass: (className: string) => void;
   toggleClass: (className: string) => void;
+  removeClass: (className: string) => void;
   addListener: (
     event: string,
     listener: EventListenerOrEventListenerObject,
