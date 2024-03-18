@@ -34,7 +34,7 @@ export interface ComponentProps {
 }
 
 export interface User {
-  [key: string]: string | undefined;
+  [key: string]: string | undefined | number;
   name?: string;
   surname?: string;
 }
