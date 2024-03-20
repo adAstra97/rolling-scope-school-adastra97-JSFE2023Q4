@@ -1,14 +1,14 @@
 import { div, h2, span } from 'src/shared/components/tags';
-import { getCars } from 'src/shared/api/api';
+import { GARAGE, getQuantity } from 'src/shared/api/api';
 import './garage-page.scss';
 
 export const GaragePage = async () => {
   const wrapper = div({ className: 'garage-page' });
   const pageNumber = span({ className: 'garage-page__page-number', text: 'Page #1' });
 
-  await getCars()
+  await getQuantity(GARAGE)
     .then((data) => {
-      const carsQuantity = data.length;
+      const carsQuantity = data;
       const title = h2({ text: `Garage (${carsQuantity})` });
       wrapper.append(title);
     })

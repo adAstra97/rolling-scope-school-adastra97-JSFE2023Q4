@@ -12,7 +12,7 @@ import './styles/main.scss';
 const initApp = async () => {
   const layout = Layout();
   const header = Header();
-  const winnersPage = WinnersPage();
+  const winnersPage = await WinnersPage();
   const garagePage = await GaragePage();
   const main = Main();
   const [garageBtn, winnersBtn] = header.getChildren();
