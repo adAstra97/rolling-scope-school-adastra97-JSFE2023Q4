@@ -6,7 +6,7 @@ export function createComponent<T extends HTMLElement = HTMLElement>(
 ) {
   const tag = props.tag ?? 'div';
   const node = document.createElement(tag) as T;
-  node.textContent = props.txt || '';
+  node.textContent = props.text || '';
   Object.assign(node, props);
   const childrenComponents: BaseComponent[] = [];
 
@@ -45,6 +45,9 @@ export function createComponent<T extends HTMLElement = HTMLElement>(
     getNode() {
       return node;
     },
+    getChildren() {
+      return childrenComponents;
+    },
     addClass(classNameClassName: string) {
       node.classList.add(classNameClassName);
     },
@@ -53,6 +56,13 @@ export function createComponent<T extends HTMLElement = HTMLElement>(
     },
     removeClass(className: string) {
       node.classList.remove(className);
+    },
+    addListener(
+      event: string,
+      listener: EventListenerOrEventListenerObject,
+      options: boolean | AddEventListenerOptions = false,
+    ) {
+      node.addEventListener(event, listener, options);
     },
     destroyChildren() {
       childrenComponents.forEach((child) => {

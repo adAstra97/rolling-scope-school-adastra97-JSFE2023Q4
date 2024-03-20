@@ -3,9 +3,15 @@ export interface BaseComponent {
   appendChildren: (children: (BaseComponent | HTMLElement | null)[]) => void;
   setTextContent: (text: string) => void;
   getNode: () => HTMLElement;
+  getChildren: () => BaseComponent[];
   addClass: (className: string) => void;
-  toggleClass: (classSurname: string) => void;
+  toggleClass: (className: string) => void;
   removeClass: (className: string) => void;
+  addListener: (
+    event: string,
+    listener: EventListenerOrEventListenerObject,
+    options?: boolean | AddEventListenerOptions,
+  ) => void;
   destroyChildren: () => void;
   destroy: () => void;
 }

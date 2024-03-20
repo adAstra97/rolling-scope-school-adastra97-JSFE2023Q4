@@ -12,3 +12,4 @@ export const main = createTag('main');
 export const label = createTag<HTMLLabelElement>('label');
 export const input = createTag<HTMLInputElement>('input');
 export const button = createTag<HTMLButtonElement>('button');
+export const h2 = createTag('h2');

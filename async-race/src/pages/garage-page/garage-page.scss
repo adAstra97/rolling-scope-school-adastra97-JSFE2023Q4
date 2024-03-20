@@ -1,0 +1,14 @@
+@import 'src/app/styles/variables';
+
+.garage-page {
+  width: 100%;
+  min-height: calc(100vh - 50px);
+  position: absolute;
+  background: $black;
+
+  &__page-number {
+    color: $white;
+    font-size: 1.6rem;
+    font-weight: 700;
+  }
+}

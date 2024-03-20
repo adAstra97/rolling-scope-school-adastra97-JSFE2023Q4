@@ -1,7 +1,3 @@
 import { button } from 'src/shared/components/tags';
 
-export const GarageButton = () => {
-  const garageBtn = button({ type: 'button', className: 'header__btn' });
-  garageBtn.setTextContent('To garage');
-  return garageBtn;
-};
+export const GarageButton = () => button({ type: 'button', text: 'To garage', className: 'header__btn' });
