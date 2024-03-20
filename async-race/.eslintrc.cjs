@@ -34,6 +34,7 @@ module.exports = {
   rules: {
     '@typescript-eslint/no-unused-vars': 'error',
     '@typescript-eslint/consistent-type-imports': 'error',
+    'import/prefer-default-export': 'off',
     'prettier/prettier': [
       'warn',
       {
