@@ -7,6 +7,17 @@ const LIMIT_CARS = '?_limit=7';
 const LIMIT_WINNERS = '?_limit=10';
 const POST = 'POST';
 const PUT = 'PUT';
+const DELETE = 'DELETE';
+
+export const removeCar = async (id: string) => {
+  try {
+    await fetch(`${URL + GARAGE}/${id}`, {
+      method: DELETE,
+    });
+  } catch (error) {
+    throw new Error(`${error}`);
+  }
+};
 
 export const updateCar = async (name: string, color: string, id: string) => {
   try {
