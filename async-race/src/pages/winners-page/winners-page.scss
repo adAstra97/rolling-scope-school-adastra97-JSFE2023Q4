@@ -8,6 +8,7 @@
   z-index: -1;
   opacity: 0;
   transition: all 0.2s;
+  padding: 0 10px;
 
   &.visible {
     z-index: 2;

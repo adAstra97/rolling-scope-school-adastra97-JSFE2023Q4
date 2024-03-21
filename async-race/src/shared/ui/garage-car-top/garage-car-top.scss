@@ -1,0 +1,33 @@
+@import 'src/app/styles/variables';
+
+.garage__car_top {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+
+  .select-car,
+  .remove-car {
+    color: $blue;
+    background-color: transparent;
+    border: 2px solid $blue;
+    border-radius: 8px;
+    padding: 5px 8px;
+    text-transform: uppercase;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background-color: $blue;
+        color: $black;
+      }
+    }
+  }
+
+  .model-car {
+    color: $white;
+    font-size: 1.6rem;
+    font-weight: 600;
+  }
+}

@@ -22,3 +22,9 @@ export type Props<T extends HTMLElement = HTMLElement> = Partial<
   text?: string;
   tag?: keyof HTMLElementTagNameMap;
 };
+
+export interface Car {
+  name: string;
+  color: string;
+  id: number;
+}

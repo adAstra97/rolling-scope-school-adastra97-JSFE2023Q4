@@ -1,0 +1,14 @@
+@import 'src/app/styles/variables';
+
+.garage {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+
+  &__car {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-bottom: 2px dotted $white;
+  }
+}

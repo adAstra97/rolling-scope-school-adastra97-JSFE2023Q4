@@ -1,10 +1,11 @@
 import { resolve } from 'path';
 import { defineConfig } from 'vite';
 import tsconfigPaths from 'vite-tsconfig-paths';
+import svgLoader from 'vite-svg-loader';
 
 export default defineConfig({
   base: './',
-  plugins: [tsconfigPaths()],
+  plugins: [tsconfigPaths(), svgLoader()],
   build: {
     sourcemap: true, // enable production source maps
     rollupOptions: {

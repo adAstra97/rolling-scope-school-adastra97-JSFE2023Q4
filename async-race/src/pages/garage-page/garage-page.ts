@@ -1,21 +1,23 @@
+import type { Car } from 'src/shared/types/interfaces';
 import { div, h2, span } from 'src/shared/components/tags';
-import { GARAGE, getQuantity } from 'src/shared/api/api';
+import { CarManagement } from 'src/widgets/car-management';
+import { getCars, updatePageTitle } from 'src/shared/api/api';
+import { CarGarageBlock } from 'src/widgets/car-garage-block';
+import { updateGarageBlock } from 'src/shared/helpers/update-garage-block';
+
 import './garage-page.scss';
 
 export const GaragePage = async () => {
-  const wrapper = div({ className: 'garage-page' });
+  const PAGE = '/garage';
+  const title = h2({ text: `Garage (4)` });
+  const garageBlock = CarGarageBlock();
+  const carManagementBlock = CarManagement(title, garageBlock);
+  const wrapper = div({ className: 'garage-page' }, carManagementBlock);
   const pageNumber = span({ className: 'garage-page__page-number', text: 'Page #1' });
 
-  await getQuantity(GARAGE)
-    .then((data) => {
-      const carsQuantity = data;
-      const title = h2({ text: `Garage (${carsQuantity})` });
-      wrapper.append(title);
-    })
-    .catch((err) => {
-      throw new Error(`Server error: ${err}`);
-    });
+  await updatePageTitle(title, PAGE);
+  await getCars().then((data: Car[]) => updateGarageBlock(data, garageBlock));
 
-  wrapper.append(pageNumber);
+  wrapper.appendChildren([title, pageNumber, garageBlock]);
   return wrapper;
 };
