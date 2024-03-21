@@ -22,7 +22,7 @@ export const GaragePage = async () => {
   wrapper.appendChildren([title, pageNumber, garageBlock]);
 
   garageBlock.addListener('click', (event) => handleSelectCar(event, carManagementBlock));
-  garageBlock.addListener('click', (event) => handleRemoveCar(event, garageBlock, title));
+  garageBlock.addListener('click', (event) => handleRemoveCar(event, garageBlock, title, carManagementBlock));
 
   return wrapper;
 };
