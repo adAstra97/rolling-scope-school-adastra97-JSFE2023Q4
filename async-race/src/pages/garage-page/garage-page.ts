@@ -4,7 +4,7 @@ import { CarManagement } from 'src/widgets/car-management';
 import { getCars, updatePageTitle } from 'src/shared/api/api';
 import { CarGarageBlock } from 'src/widgets/car-garage-block';
 import { updateGarageBlock } from 'src/shared/helpers/update-garage-block';
-
+import { handleSelectCar } from 'src/features/handle-select-car';
 import './garage-page.scss';
 
 export const GaragePage = async () => {
@@ -19,5 +19,7 @@ export const GaragePage = async () => {
   await getCars().then((data: Car[]) => updateGarageBlock(data, garageBlock));
 
   wrapper.appendChildren([title, pageNumber, garageBlock]);
+
+  garageBlock.addListener('click', (event) => handleSelectCar(event, carManagementBlock));
   return wrapper;
 };

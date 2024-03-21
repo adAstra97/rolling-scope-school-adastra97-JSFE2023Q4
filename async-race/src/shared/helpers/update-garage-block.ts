@@ -9,7 +9,6 @@ export const updateGarageBlock = (data: Car[], garageBlock: BaseComponent) => {
 
   data.forEach(({ name, color, id }) => {
     const carImage = createSVG();
-    carImage.dataset.id = id.toString();
     const gElement = carImage.querySelector('g');
     if (gElement) {
       gElement.setAttribute('fill', color);
@@ -17,6 +16,7 @@ export const updateGarageBlock = (data: Car[], garageBlock: BaseComponent) => {
     const carBlockTop = GarageCarTop(name);
     const carBlockBottom = GarageCarBottom();
     const carBlock = div({ className: 'garage__car' }, carBlockTop, carBlockBottom);
+    carBlock.getNode().dataset.id = id.toString();
 
     carBlockBottom.getNode().append(carImage);
     garageBlock.append(carBlock);

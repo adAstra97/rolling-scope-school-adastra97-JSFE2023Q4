@@ -12,6 +12,7 @@ export const handleCreateCar = (createCarBlock: BaseComponent, title: BaseCompon
   if (isInstanceOf(nameInputNode, HTMLInputElement) && isInstanceOf(colorInputNode, HTMLInputElement)) {
     if (nameInputNode.value) {
       createCar(nameInputNode.value, colorInputNode.value).then(() => {
+        nameInputNode.value = '';
         updatePageTitle(title, PAGE);
         getCars().then((data: Car[]) => updateGarageBlock(data, garageBlock));
       });

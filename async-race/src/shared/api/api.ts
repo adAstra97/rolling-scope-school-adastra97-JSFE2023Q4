@@ -5,7 +5,32 @@ const GARAGE = '/garage';
 // const WINNERS = '/winners';
 const LIMIT_CARS = '?_limit=7';
 const LIMIT_WINNERS = '?_limit=10';
-const POST = 'POSt';
+const POST = 'POST';
+const PUT = 'PUT';
+
+export const updateCar = async (name: string, color: string, id: string) => {
+  try {
+    await fetch(`${URL + GARAGE}/${id}`, {
+      method: PUT,
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ name, color }),
+    });
+  } catch (error) {
+    throw new Error(`${error}`);
+  }
+};
+
+export const getCar = async (id: string) => {
+  try {
+    const response = await fetch(`${URL + GARAGE}?id=${id}`);
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    throw new Error(`${error}`);
+  }
+};
 
 export const getCars = async () => {
   try {
