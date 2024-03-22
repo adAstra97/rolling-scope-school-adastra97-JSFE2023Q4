@@ -26,9 +26,16 @@
       }
     }
 
-    &.active {
-      background-color: $yellow;
-      color: $black;
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          background-color: transparent;
+          color: $yellow;
+        }
+      }
     }
   }
 

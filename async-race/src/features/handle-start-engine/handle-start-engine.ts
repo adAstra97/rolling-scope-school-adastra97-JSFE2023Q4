@@ -3,6 +3,15 @@ import { isInstanceOf } from 'src/shared/helpers/check-type';
 import { startAnimation, animationStore } from 'src/shared/helpers/start-animation';
 import type { Engine } from 'src/shared/types/interfaces';
 
+const setDisabledState = (target: EventTarget) => {
+  if (isInstanceOf(target, HTMLElement)) {
+    const startButton = target.closest('.start-move');
+    const stopButton = startButton?.nextElementSibling;
+    startButton?.setAttribute('disabled', 'true');
+    stopButton?.removeAttribute('disabled');
+  }
+};
+
 export const handleStartEngine = (event: Event) => {
   const { target } = event;
 
@@ -16,6 +25,7 @@ export const handleStartEngine = (event: Event) => {
       if (carId) {
         startEngine(carId).then((data: Engine) => {
           startAnimation(data, selectingCarImage);
+          setDisabledState(target);
           switchToDriveMode(carId).catch((error) => {
             if (error.message === 'Ошибка 500 при выполнении запроса switchToDriveMode') {
               if (animationStore.animationId) {

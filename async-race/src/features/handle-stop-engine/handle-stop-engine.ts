@@ -2,6 +2,15 @@ import { stopEngine } from 'src/shared/api/api';
 import { isInstanceOf } from 'src/shared/helpers/check-type';
 import { animationStore } from 'src/shared/helpers/start-animation';
 
+const setDisabledState = (target: EventTarget) => {
+  if (isInstanceOf(target, HTMLElement)) {
+    const stopButton = target.closest('.stop-move');
+    const startButton = stopButton?.previousElementSibling;
+    stopButton?.setAttribute('disabled', 'true');
+    startButton?.removeAttribute('disabled');
+  }
+};
+
 export const handleStopEngine = (event: Event) => {
   const { target } = event;
 
@@ -22,6 +31,7 @@ export const handleStopEngine = (event: Event) => {
           }
 
           selectingCarImage.style.left = `${initialPosition}px`;
+          setDisabledState(target);
         });
       }
     }
