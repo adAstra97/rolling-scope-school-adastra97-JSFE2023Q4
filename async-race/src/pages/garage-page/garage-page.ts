@@ -1,4 +1,5 @@
 import type { Car } from 'src/shared/types/interfaces';
+import { state } from 'src/shared/state';
 import { div, h2, span } from 'src/shared/components/tags';
 import { CarManagement } from 'src/widgets/car-management';
 import { getCars, updatePageTitle } from 'src/shared/api/api';
@@ -11,7 +12,6 @@ import { handlePrevPage } from 'src/features/handle-prev-page';
 import { handleNextPage } from 'src/features/handle-next-page';
 
 import './garage-page.scss';
-import { state } from 'src/shared/state';
 
 export const GaragePage = async () => {
   const PAGE = '/garage';

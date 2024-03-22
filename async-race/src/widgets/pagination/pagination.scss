@@ -1,8 +1,43 @@
+@import 'src/app/styles/variables';
+
 .pagination {
+  margin-top: 20px;
+  display: flex;
+
   .prev-button,
   .next-button {
+    color: $yellow;
+    background-color: transparent;
+    border-radius: 8px;
+    padding: 5px 8px;
+    border: 2px solid $yellow;
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s;
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background-color: $yellow;
+        color: $black;
+      }
+    }
+
+    &:disabled {
+      opacity: 0.5;
+
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          background-color: transparent;
+          color: $yellow;
+          cursor: not-allowed;
+        }
+      }
+    }
   }
 
   .prev-button {
+    margin-right: 10px;
   }
 }
