@@ -28,3 +28,7 @@ export interface Car {
   color: string;
   id: number;
 }
+
+export interface State {
+  currentGaragePage: number;
+}

@@ -6,7 +6,7 @@ import { div } from 'src/shared/components/tags';
 import { handleEditCar } from 'src/features/handle-edit-car';
 import './car-management.scss';
 
-export const CarManagement = (title: BaseComponent, garageBlock: BaseComponent) => {
+export const CarManagement = (title: BaseComponent, garageBlock: BaseComponent, paginationBlock: BaseComponent) => {
   const createCarBlock = CreateCarForm();
   const updateCarBlock = EditCarForm();
   const wrapperManagement = div({ className: 'garage-page__management' }, createCarBlock, updateCarBlock);
@@ -14,7 +14,7 @@ export const CarManagement = (title: BaseComponent, garageBlock: BaseComponent) 
   const [, , createButton] = createCarBlock.getChildren();
   const [nameInput, colorInput, editButton] = updateCarBlock.getChildren();
 
-  createButton.addListener('click', () => handleCreateCar(createCarBlock, title, garageBlock));
-  editButton.addListener('click', () => handleEditCar(updateCarBlock, garageBlock));
+  createButton.addListener('click', () => handleCreateCar(createCarBlock, title, garageBlock, paginationBlock));
+  editButton.addListener('click', () => handleEditCar(updateCarBlock, garageBlock, paginationBlock));
   return wrapperManagement;
 };

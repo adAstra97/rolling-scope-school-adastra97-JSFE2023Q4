@@ -5,24 +5,36 @@ import { getCars, updatePageTitle } from 'src/shared/api/api';
 import { CarGarageBlock } from 'src/widgets/car-garage-block';
 import { updateGarageBlock } from 'src/shared/helpers/update-garage-block';
 import { handleSelectCar } from 'src/features/handle-select-car';
-import './garage-page.scss';
 import { handleRemoveCar } from 'src/features/handle-remove-car';
+import { Pagination } from 'src/widgets/pagination';
+import { handlePrevPage } from 'src/features/handle-prev-page';
+import { handleNextPage } from 'src/features/handle-next-page';
+
+import './garage-page.scss';
+import { state } from 'src/shared/state';
 
 export const GaragePage = async () => {
   const PAGE = '/garage';
   const title = h2({ text: `Garage (4)` });
   const garageBlock = CarGarageBlock();
-  const carManagementBlock = CarManagement(title, garageBlock);
-  const wrapper = div({ className: 'garage-page' }, carManagementBlock);
-  const pageNumber = span({ className: 'garage-page__page-number', text: 'Page #1' });
+  const paginationBlock = Pagination();
+  const carManagementBlock = CarManagement(title, garageBlock, paginationBlock);
+  const [prevButton, nextButton] = paginationBlock.getChildren();
+  const wrapper = div({ className: 'garage-page' });
+  const pageNumber = span({ className: 'garage-page__page-number', text: `Page #${state.currentGaragePage}` });
 
   await updatePageTitle(title, PAGE);
-  await getCars().then((data: Car[]) => updateGarageBlock(data, garageBlock));
+  await getCars(paginationBlock).then((data: Car[]) => updateGarageBlock(data, garageBlock));
 
-  wrapper.appendChildren([title, pageNumber, garageBlock]);
+  wrapper.appendChildren([carManagementBlock, title, pageNumber, garageBlock, paginationBlock]);
 
   garageBlock.addListener('click', (event) => handleSelectCar(event, carManagementBlock));
-  garageBlock.addListener('click', (event) => handleRemoveCar(event, garageBlock, title, carManagementBlock));
+  garageBlock.addListener('click', (event) =>
+    handleRemoveCar(event, garageBlock, title, carManagementBlock, paginationBlock),
+  );
+
+  prevButton.addListener('click', () => handlePrevPage(garageBlock, paginationBlock, pageNumber));
+  nextButton.addListener('click', () => handleNextPage(garageBlock, paginationBlock, pageNumber));
 
   return wrapper;
 };

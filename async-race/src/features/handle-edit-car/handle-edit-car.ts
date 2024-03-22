@@ -3,7 +3,11 @@ import { isInstanceOf } from 'src/shared/helpers/check-type';
 import { updateGarageBlock } from 'src/shared/helpers/update-garage-block';
 import type { BaseComponent, Car } from 'src/shared/types/interfaces';
 
-export const handleEditCar = (updateCarBlock: BaseComponent, garageBlock: BaseComponent) => {
+export const handleEditCar = (
+  updateCarBlock: BaseComponent,
+  garageBlock: BaseComponent,
+  paginationBlock: BaseComponent,
+) => {
   // const PAGE = '/garage';
   const [nameInput, colorInput, editButton] = updateCarBlock.getChildren();
   const nameInputNode = nameInput.getNode();
@@ -22,7 +26,7 @@ export const handleEditCar = (updateCarBlock: BaseComponent, garageBlock: BaseCo
       editButtonNode.disabled = true;
       updateCar(nameInputNode.value, colorInputNode.value, selectedCarId).then(() => {
         nameInputNode.value = '';
-        getCars().then((data: Car[]) => updateGarageBlock(data, garageBlock));
+        getCars(paginationBlock).then((data: Car[]) => updateGarageBlock(data, garageBlock));
       });
     }
   }

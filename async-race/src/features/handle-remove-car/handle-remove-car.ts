@@ -29,6 +29,7 @@ export const handleRemoveCar = (
   garageBlock: BaseComponent,
   title: BaseComponent,
   carManagementBlock: BaseComponent,
+  paginationBlock: BaseComponent,
 ) => {
   const PAGE = '/garage';
   const selectedCar = localStorage.getItem('selected-car');
@@ -43,7 +44,7 @@ export const handleRemoveCar = (
       if (carId) {
         removeCar(carId).then(() => {
           updatePageTitle(title, PAGE);
-          getCars().then((data: Car[]) => updateGarageBlock(data, garageBlock));
+          getCars(paginationBlock).then((data: Car[]) => updateGarageBlock(data, garageBlock));
         });
 
         if (carId === selectedCar) {

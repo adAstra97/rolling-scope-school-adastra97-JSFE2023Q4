@@ -3,7 +3,7 @@ import './create-car-form.scss';
 
 export const CreateCarForm = () => {
   const createForm = form({});
-  const nameInput = input({ type: 'text', name: 'name', placeholder: 'Enter model', value: '' });
+  const nameInput = input({ type: 'text', name: 'name', placeholder: 'Enter model', value: '', autocomplete: 'on' });
   const colorInput = input({ type: 'color', name: 'color', value: '#OOOOOO' });
   const createButton = button({ type: 'button', text: 'Create' });
 

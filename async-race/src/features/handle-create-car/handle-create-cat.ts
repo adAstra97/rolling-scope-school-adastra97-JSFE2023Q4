@@ -3,7 +3,12 @@ import { isInstanceOf } from 'src/shared/helpers/check-type';
 import { updateGarageBlock } from 'src/shared/helpers/update-garage-block';
 import type { BaseComponent, Car } from 'src/shared/types/interfaces';
 
-export const handleCreateCar = (createCarBlock: BaseComponent, title: BaseComponent, garageBlock: BaseComponent) => {
+export const handleCreateCar = (
+  createCarBlock: BaseComponent,
+  title: BaseComponent,
+  garageBlock: BaseComponent,
+  paginationBlock: BaseComponent,
+) => {
   const PAGE = '/garage';
   const [nameInput, colorInput] = createCarBlock.getChildren();
   const nameInputNode = nameInput.getNode();
@@ -14,7 +19,7 @@ export const handleCreateCar = (createCarBlock: BaseComponent, title: BaseCompon
       createCar(nameInputNode.value, colorInputNode.value).then(() => {
         nameInputNode.value = '';
         updatePageTitle(title, PAGE);
-        getCars().then((data: Car[]) => updateGarageBlock(data, garageBlock));
+        getCars(paginationBlock).then((data: Car[]) => updateGarageBlock(data, garageBlock));
       });
     }
   }

@@ -1,9 +1,12 @@
+import { disablePagination } from '../helpers/disabled-pagination';
+import { state } from '../state';
 import type { BaseComponent } from '../types/interfaces';
 
 const URL = 'http://127.0.0.1:3000';
 const GARAGE = '/garage';
 // const WINNERS = '/winners';
-const LIMIT_CARS = '?_limit=7';
+const CARS_PER_PAGE = 7;
+const LIMIT_CARS = `?_limit=${CARS_PER_PAGE}`;
 const LIMIT_WINNERS = '?_limit=10';
 const POST = 'POST';
 const PUT = 'PUT';
@@ -43,10 +46,14 @@ export const getCar = async (id: string) => {
   }
 };
 
-export const getCars = async () => {
+export const getCars = async (paginationBlock: BaseComponent) => {
   try {
-    const response = await fetch(URL + GARAGE + LIMIT_CARS);
+    const response = await fetch(`${URL + GARAGE + LIMIT_CARS}&_page=${state.currentGaragePage}`);
+    const totalCount = response.headers.get('X-Total-Count');
     const data = await response.json();
+
+    if (totalCount) disablePagination(paginationBlock, totalCount);
+
     return data;
   } catch (error) {
     throw new Error(`${error}`);
