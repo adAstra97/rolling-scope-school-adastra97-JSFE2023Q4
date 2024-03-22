@@ -1,5 +1,4 @@
 import { button, form, input } from 'src/shared/components/tags';
-import './create-car-form.scss';
 
 export const CreateCarForm = () => {
   const createForm = form({ className: 'create-form' });
