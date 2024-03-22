@@ -13,6 +13,7 @@ import { handleNextPage } from 'src/features/handle-next-page';
 import { handleStartEngine } from 'src/features/handle-start-engine';
 
 import './garage-page.scss';
+import { handleStopEngine } from 'src/features/handle-stop-engine';
 
 export const GaragePage = async () => {
   const PAGE = '/garage';
@@ -35,6 +36,7 @@ export const GaragePage = async () => {
   );
 
   garageBlock.addListener('click', (event) => handleStartEngine(event));
+  garageBlock.addListener('click', (event) => handleStopEngine(event));
 
   prevButton.addListener('click', () => handlePrevPage(garageBlock, paginationBlock, pageNumber));
   nextButton.addListener('click', () => handleNextPage(garageBlock, paginationBlock, pageNumber));

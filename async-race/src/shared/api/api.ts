@@ -14,6 +14,16 @@ const PUT = 'PUT';
 const DELETE = 'DELETE';
 const PATCH = 'PATCH';
 
+export const stopEngine = async (id: string) => {
+  try {
+    await fetch(`${URL + ENGINE}?id=${id}&status=stopped`, {
+      method: PATCH,
+    });
+  } catch (error) {
+    throw new Error(`${error}`);
+  }
+};
+
 export const switchToDriveMode = async (id: string) => {
   const response = await fetch(`${URL + ENGINE}?id=${id}&status=drive`, {
     method: PATCH,
