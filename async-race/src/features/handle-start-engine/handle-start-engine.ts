@@ -1,0 +1,31 @@
+import { startEngine, switchToDriveMode } from 'src/shared/api/api';
+import { isInstanceOf } from 'src/shared/helpers/check-type';
+import { startAnimation, animationStore } from 'src/shared/helpers/start-animation';
+import type { Engine } from 'src/shared/types/interfaces';
+
+export const handleStartEngine = (event: Event) => {
+  const { target } = event;
+
+  if (isInstanceOf(target, HTMLElement) && target.closest('.start-move')) {
+    const selectingCar = target.closest('.garage__car');
+    const selectingCarImage = selectingCar?.querySelector('svg');
+
+    if (isInstanceOf(selectingCar, HTMLElement) && selectingCarImage) {
+      const carId = selectingCar.dataset.id;
+
+      if (carId) {
+        startEngine(carId).then((data: Engine) => {
+          startAnimation(data, selectingCarImage);
+          switchToDriveMode(carId).catch((error) => {
+            if (error.message === 'Ошибка 500 при выполнении запроса switchToDriveMode') {
+              if (animationStore.animationId) {
+                cancelAnimationFrame(animationStore.animationId);
+                animationStore.animationId = null;
+              }
+            }
+          });
+        });
+      }
+    }
+  }
+};

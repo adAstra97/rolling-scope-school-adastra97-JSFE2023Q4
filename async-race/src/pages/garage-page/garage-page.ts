@@ -10,6 +10,7 @@ import { handleRemoveCar } from 'src/features/handle-remove-car';
 import { Pagination } from 'src/widgets/pagination';
 import { handlePrevPage } from 'src/features/handle-prev-page';
 import { handleNextPage } from 'src/features/handle-next-page';
+import { handleStartEngine } from 'src/features/handle-start-engine';
 
 import './garage-page.scss';
 
@@ -32,6 +33,8 @@ export const GaragePage = async () => {
   garageBlock.addListener('click', (event) =>
     handleRemoveCar(event, garageBlock, title, carManagementBlock, paginationBlock),
   );
+
+  garageBlock.addListener('click', (event) => handleStartEngine(event));
 
   prevButton.addListener('click', () => handlePrevPage(garageBlock, paginationBlock, pageNumber));
   nextButton.addListener('click', () => handleNextPage(garageBlock, paginationBlock, pageNumber));

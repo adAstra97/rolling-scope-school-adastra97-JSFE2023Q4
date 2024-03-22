@@ -32,3 +32,8 @@ export interface Car {
 export interface State {
   currentGaragePage: number;
 }
+
+export interface Engine {
+  distance: number;
+  velocity: number;
+}

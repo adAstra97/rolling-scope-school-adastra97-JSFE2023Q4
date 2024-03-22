@@ -4,6 +4,7 @@ import type { BaseComponent } from '../types/interfaces';
 
 const URL = 'http://127.0.0.1:3000';
 const GARAGE = '/garage';
+const ENGINE = '/engine';
 // const WINNERS = '/winners';
 const CARS_PER_PAGE = 7;
 const LIMIT_CARS = `?_limit=${CARS_PER_PAGE}`;
@@ -11,6 +12,31 @@ const LIMIT_WINNERS = '?_limit=10';
 const POST = 'POST';
 const PUT = 'PUT';
 const DELETE = 'DELETE';
+const PATCH = 'PATCH';
+
+export const switchToDriveMode = async (id: string) => {
+  const response = await fetch(`${URL + ENGINE}?id=${id}&status=drive`, {
+    method: PATCH,
+  });
+
+  if (!response.ok) {
+    if (response.status === 500) {
+      throw new Error('Ошибка 500 при выполнении запроса switchToDriveMode');
+    }
+  }
+};
+
+export const startEngine = async (id: string) => {
+  try {
+    const response = await fetch(`${URL + ENGINE}?id=${id}&status=started`, {
+      method: PATCH,
+    });
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    throw new Error(`${error}`);
+  }
+};
 
 export const removeCar = async (id: string) => {
   try {
