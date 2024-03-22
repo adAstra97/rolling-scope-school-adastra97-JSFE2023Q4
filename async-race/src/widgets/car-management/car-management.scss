@@ -1,0 +1,62 @@
+@import 'src/app/styles/variables';
+
+.garage-page__management {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.create-form,
+.edit-form {
+  display: flex;
+  gap: 5px;
+
+  input[type='text'] {
+    width: 170px;
+    font-size: 1.4rem;
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+
+  input[type='color'] {
+    cursor: pointer;
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+
+  button {
+    width: 61px;
+    color: $blue;
+    background-color: transparent;
+    border: 2px solid $blue;
+    border-radius: 8px;
+    padding: 5px 8px;
+    text-transform: uppercase;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background-color: $blue;
+        color: $black;
+      }
+    }
+
+    &:disabled {
+      opacity: 0.5;
+
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          background-color: transparent;
+          color: $blue;
+          cursor: not-allowed;
+        }
+      }
+    }
+  }
+}

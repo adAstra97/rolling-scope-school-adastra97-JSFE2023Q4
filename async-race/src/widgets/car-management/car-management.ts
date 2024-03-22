@@ -12,7 +12,7 @@ export const CarManagement = (title: BaseComponent, garageBlock: BaseComponent, 
   const wrapperManagement = div({ className: 'garage-page__management' }, createCarBlock, updateCarBlock);
 
   const [, , createButton] = createCarBlock.getChildren();
-  const [nameInput, colorInput, editButton] = updateCarBlock.getChildren();
+  const [, , editButton] = updateCarBlock.getChildren();
 
   createButton.addListener('click', () => handleCreateCar(createCarBlock, title, garageBlock, paginationBlock));
   editButton.addListener('click', () => handleEditCar(updateCarBlock, garageBlock, paginationBlock));
