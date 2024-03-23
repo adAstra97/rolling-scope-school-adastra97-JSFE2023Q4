@@ -1,10 +1,8 @@
 import type { Engine } from '../types/interfaces';
 
-export const animationStore = {
-  animationId: null as number | null,
-};
+export const animationStores = new Map();
 
-export const startAnimation = ({ distance, velocity }: Engine, selectingCarImage: SVGSVGElement) => {
+export const startAnimation = ({ distance, velocity }: Engine, selectingCarImage: SVGSVGElement, carId: string) => {
   const timeInSeconds = distance / velocity;
   let startTime: number | null = null;
   const carWidth = 128;
@@ -23,10 +21,10 @@ export const startAnimation = ({ distance, velocity }: Engine, selectingCarImage
     selectingCarImage.style.left = `${position}px`;
 
     if (elapsed < timeInSeconds) {
-      animationStore.animationId = requestAnimationFrame(animateCar);
+      animationStores.get(carId).animationId = requestAnimationFrame(animateCar);
     }
   }
 
-  animationStore.animationId = requestAnimationFrame(animateCar);
-  return animationStore.animationId;
+  animationStores.set(carId, { animationId: requestAnimationFrame(animateCar) });
+  return animationStores.get(carId).animationId;
 };

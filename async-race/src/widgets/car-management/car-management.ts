@@ -5,9 +5,11 @@ import { EditCarForm } from 'src/shared/ui/edit-car-form';
 import { div } from 'src/shared/components/tags';
 import { handleEditCar } from 'src/features/handle-edit-car';
 import { ControlsBlock } from 'src/shared/ui/controls-block';
+import { handleGenerateCars } from 'src/features/handle-generate-cars';
+import { handleRaceStart } from 'src/features/handle-race-start';
 
 import './car-management.scss';
-import { handleGenerateCars } from 'src/features/handle-generate-cars';
+import { handleRaceReset } from 'src/features/handle-race-reset';
 
 export const CarManagement = (title: BaseComponent, garageBlock: BaseComponent, paginationBlock: BaseComponent) => {
   const createCarBlock = CreateCarForm();
@@ -23,11 +25,13 @@ export const CarManagement = (title: BaseComponent, garageBlock: BaseComponent, 
 
   const [, , createButton] = createCarBlock.getChildren();
   const [, , editButton] = updateCarBlock.getChildren();
-  const [, , generateCarsButton] = controlsBlock.getChildren();
+  const [raceButton, resetButton, generateCarsButton] = controlsBlock.getChildren();
 
   createButton.addListener('click', () => handleCreateCar(createCarBlock, title, garageBlock, paginationBlock));
   editButton.addListener('click', () => handleEditCar(updateCarBlock, garageBlock, paginationBlock));
   generateCarsButton.addListener('click', () => handleGenerateCars(title, garageBlock, paginationBlock));
+  raceButton.addListener('click', () => handleRaceStart(garageBlock, controlsBlock));
+  resetButton.addListener('click', () => handleRaceReset(garageBlock, controlsBlock));
 
   return wrapperManagement;
 };

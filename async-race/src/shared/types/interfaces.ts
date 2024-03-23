@@ -31,6 +31,7 @@ export interface Car {
 
 export interface State {
   currentGaragePage: number;
+  isWinner: boolean;
 }
 
 export interface Engine {
