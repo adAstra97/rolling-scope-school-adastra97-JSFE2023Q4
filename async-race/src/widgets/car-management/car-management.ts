@@ -23,7 +23,7 @@ export const CarManagement = (title: BaseComponent, garageBlock: BaseComponent, 
 
   const [, , createButton] = createCarBlock.getChildren();
   const [, , editButton] = updateCarBlock.getChildren();
-  const [raceButton, resetButton, generateCarsButton] = controlsBlock.getChildren();
+  const [, , generateCarsButton] = controlsBlock.getChildren();
 
   createButton.addListener('click', () => handleCreateCar(createCarBlock, title, garageBlock, paginationBlock));
   editButton.addListener('click', () => handleEditCar(updateCarBlock, garageBlock, paginationBlock));
