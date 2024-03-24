@@ -1,6 +1,6 @@
 import { disableGaragePagination } from '../helpers/disabled-pagination';
 import { state } from '../state';
-import type { BaseComponent } from '../types/interfaces';
+import type { BaseComponent, WinnerData } from '../types/interfaces';
 
 const URL = 'http://127.0.0.1:3000';
 const GARAGE = '/garage';
@@ -131,6 +131,20 @@ export const getWinners = async () => {
     // if (totalCount) disableGaragePagination(paginationBlock, totalCount);
 
     return data;
+  } catch (error) {
+    throw new Error(`${error}`);
+  }
+};
+
+export const createWinner = async ({ id, wins, time }: WinnerData) => {
+  try {
+    await fetch(URL + WINNERS, {
+      method: POST,
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ id, wins, time }),
+    });
   } catch (error) {
     throw new Error(`${error}`);
   }

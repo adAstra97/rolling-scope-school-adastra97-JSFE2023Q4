@@ -1,4 +1,4 @@
-import { getCar, startEngine, switchToDriveMode } from 'src/shared/api/api';
+import { createWinner, getCar, startEngine, switchToDriveMode } from 'src/shared/api/api';
 import { animationStores, startAnimation } from 'src/shared/helpers/start-animation';
 import type { BaseComponent, Engine, WinnerCar } from 'src/shared/types/interfaces';
 
@@ -56,7 +56,7 @@ export const handleRaceStart = (garageBlock: BaseComponent, controlsBlock: BaseC
         winnerText.setTextContent(text);
         winnerText.addClass('visible');
 
-        console.log(data);
+        createWinner({ id: +carId, wins: 1, time: +timeInSeconds });
       });
     } else {
       throw new Error('Invalid type');
