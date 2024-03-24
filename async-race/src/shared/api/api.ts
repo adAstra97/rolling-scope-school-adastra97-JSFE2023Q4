@@ -1,4 +1,4 @@
-import { disableGaragePagination } from '../helpers/disabled-pagination';
+import { disablePagination } from '../helpers/disabled-pagination';
 import { state } from '../state';
 import type { BaseComponent, WinnerData } from '../types/interfaces';
 
@@ -89,7 +89,7 @@ export const getCars = async (paginationBlock: BaseComponent) => {
     const totalCount = response.headers.get('X-Total-Count');
     const data = await response.json();
 
-    if (totalCount) disableGaragePagination(paginationBlock, totalCount);
+    if (totalCount) disablePagination(paginationBlock, totalCount, CARS_PER_PAGE, state.currentGaragePage);
 
     return data;
   } catch (error) {
@@ -122,13 +122,13 @@ export const createCar = async (name: string, color: string) => {
   }
 };
 
-export const getWinners = async () => {
+export const getWinners = async (paginationBlock: BaseComponent) => {
   try {
     const response = await fetch(`${URL + WINNERS + LIMIT_WINNERS}&_page=${state.currentWinnersPage}`);
     const totalCount = response.headers.get('X-Total-Count');
     const data = await response.json();
 
-    // if (totalCount) disableGaragePagination(paginationBlock, totalCount);
+    if (totalCount) disablePagination(paginationBlock, totalCount, WINNERS_PER_PAGE, state.currentWinnersPage);
 
     return data;
   } catch (error) {

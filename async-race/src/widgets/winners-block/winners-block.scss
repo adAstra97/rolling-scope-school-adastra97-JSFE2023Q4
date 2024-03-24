@@ -3,6 +3,7 @@
 .winners-table {
   color: $white;
   font-size: 1.4rem;
+  transition: opacity 0.5s;
 
   td {
     padding: 0 20px;

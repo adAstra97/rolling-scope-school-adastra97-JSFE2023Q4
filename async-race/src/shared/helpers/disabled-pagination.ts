@@ -1,9 +1,13 @@
-import { state } from '../state';
 import type { BaseComponent } from '../types/interfaces';
 
-export const disableGaragePagination = (paginationBlock: BaseComponent, totalCount: string) => {
+export const disablePagination = (
+  paginationBlock: BaseComponent,
+  totalCount: string,
+  itemsPerPage: number,
+  currentPage: number,
+) => {
   const [prevButton, nextButton] = paginationBlock.getChildren();
-  const totalPages = Math.ceil(+totalCount / 7);
-  (prevButton.getNode() as HTMLButtonElement).disabled = state.currentGaragePage === 1;
-  (nextButton.getNode() as HTMLButtonElement).disabled = state.currentGaragePage >= totalPages;
+  const totalPages = Math.ceil(+totalCount / itemsPerPage);
+  (prevButton.getNode() as HTMLButtonElement).disabled = currentPage === 1;
+  (nextButton.getNode() as HTMLButtonElement).disabled = currentPage >= totalPages;
 };
