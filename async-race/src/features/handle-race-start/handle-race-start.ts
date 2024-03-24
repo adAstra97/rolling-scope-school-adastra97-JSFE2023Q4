@@ -20,7 +20,7 @@ const handleCarRace = (carBlock: BaseComponent) =>
         const timeInSeconds = distance / velocity;
         const animationPromise = startAnimation(timeInSeconds, selectingCarImage, finishFlagImage, carId);
         setEngineState(controlEngineButtons);
-        const driveModePromise = switchToDriveMode(carId).catch((error) => {
+        switchToDriveMode(carId).catch((error) => {
           if (error.message === 'Ошибка 500 при выполнении запроса switchToDriveMode') {
             if (animationStores.has(carId)) {
               cancelAnimationFrame(animationStores.get(carId).animationId);
@@ -29,7 +29,7 @@ const handleCarRace = (carBlock: BaseComponent) =>
           }
         });
 
-        Promise.all([animationPromise, driveModePromise]).then(() => {
+        Promise.all([animationPromise]).then(() => {
           const winCar: WinnerCar = { carId, timeInSeconds };
           resolve(winCar);
         });
