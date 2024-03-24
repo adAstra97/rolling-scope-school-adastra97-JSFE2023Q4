@@ -1,10 +1,10 @@
 import { getCar } from '../api/api';
-import { td, th, tr } from '../components/tags';
+import { div } from '../components/tags';
 import { state } from '../state';
 import type { BaseComponent, Car, WinnerData } from '../types/interfaces';
 import { createSVG } from './create-svg';
 
-const tableHeaders = ['Number', 'Car', 'Name', 'Wins', 'Best time (seconds)'];
+const tableHeaders = ['Number', 'Car', 'Name', 'Wins', 'Best time (s)'];
 
 const setSortArrow = (headerCell: BaseComponent, index: number) => {
   if (index === tableHeaders.length - 1) {
@@ -25,9 +25,9 @@ const setSortArrow = (headerCell: BaseComponent, index: number) => {
 };
 
 const createHeaderRow = () => {
-  const winnersHeadRow = tr({ className: 'winners-table__header' });
+  const winnersHeadRow = div({ className: 'winners-table__header' });
   tableHeaders.forEach((header, index) => {
-    const headerCell = th({ text: header });
+    const headerCell = div({ text: header });
     setSortArrow(headerCell, index);
     winnersHeadRow.append(headerCell);
   });
@@ -36,21 +36,21 @@ const createHeaderRow = () => {
 };
 
 const createWinnerRow = async ({ id, wins, time }: WinnerData, index: number) => {
-  const winnerTableRow = tr({ className: 'winners-table__row' });
+  const winnerTableRow = div({ className: 'winners-table__row' });
 
   await getCar(String(id)).then((car: Car[]) => {
     const { name, color } = car[0];
-    const cellId = td({ text: String(index + 1 + (state.currentWinnersPage - 1) * 10) });
+    const cellId = div({ text: String(index + 1 + (state.currentWinnersPage - 1) * 10) });
     const carImage = createSVG();
     const gElement = carImage.querySelector('g');
     if (gElement) {
       gElement.setAttribute('fill', color);
     }
-    const cellImage = td({});
+    const cellImage = div({});
     cellImage.getNode().append(carImage);
-    const cellName = td({ text: name });
-    const cellWins = td({ text: String(wins) });
-    const cellBestTime = td({ text: String(time) });
+    const cellName = div({ text: name });
+    const cellWins = div({ text: String(wins) });
+    const cellBestTime = div({ text: String(time) });
 
     winnerTableRow.appendChildren([cellId, cellImage, cellName, cellWins, cellBestTime]);
   });

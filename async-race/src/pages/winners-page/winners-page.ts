@@ -19,7 +19,7 @@ export const WinnersPage = async () => {
   // await updatePageTitle(title, PAGE);
   wrapper.appendChildren([title, pageNumber, winnersBlock, paginationBlock]);
 
-  winnersBlock.addListener('click', () => handleSortWinners(event, winnersBlock));
+  winnersBlock.addListener('click', (event) => handleSortWinners(event, winnersBlock));
   paginationBlock.addListener('click', (event) => handleWinnersPage(event, winnersBlock, paginationBlock, pageNumber));
 
   return wrapper;

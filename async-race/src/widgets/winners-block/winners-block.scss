@@ -4,9 +4,35 @@
   color: $white;
   font-size: 1.4rem;
   transition: opacity 0.5s;
+  display: flex;
+  flex-direction: column;
+  height: 415px;
 
-  td {
-    padding: 0 20px;
+  &__header,
+  &__row {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+
+    & div:nth-child(1) {
+      width: 56px;
+    }
+
+    & div:nth-child(2) {
+      width: 40px;
+    }
+
+    & div:nth-child(3) {
+      width: 140px;
+    }
+
+    & div:nth-child(4) {
+      width: 40px;
+    }
+
+    & div:nth-child(5) {
+      width: 85px;
+    }
   }
 
   &__header {
@@ -29,8 +55,8 @@
       &:after {
         position: absolute;
         font-size: 1.8rem;
-        top: -3px;
-        right: -11px;
+        top: -5px;
+        right: -14px;
       }
     }
 
@@ -48,12 +74,10 @@
   }
 
   .sort-wins {
-    width: 70px;
-
     &.sort-asc,
     &.sort-desc {
       &:after {
-        right: 5px;
+        right: -7px;
       }
     }
   }
