@@ -14,3 +14,7 @@ export const button = createTag<HTMLButtonElement>('button');
 export const h2 = createTag('h2');
 export const form = createTag<HTMLFormElement>('form');
 export const image = createTag<HTMLImageElement>('img');
+export const table = createTag<HTMLTableElement>('table');
+export const tr = createTag<HTMLTableRowElement>('tr');
+export const th = createTag<HTMLTableCellElement>('th');
+export const td = createTag<HTMLTableCellElement>('td');

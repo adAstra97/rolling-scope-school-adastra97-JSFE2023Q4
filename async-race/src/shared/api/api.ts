@@ -1,14 +1,15 @@
-import { disablePagination } from '../helpers/disabled-pagination';
+import { disableGaragePagination } from '../helpers/disabled-pagination';
 import { state } from '../state';
 import type { BaseComponent } from '../types/interfaces';
 
 const URL = 'http://127.0.0.1:3000';
 const GARAGE = '/garage';
 const ENGINE = '/engine';
-// const WINNERS = '/winners';
 const CARS_PER_PAGE = 7;
 const LIMIT_CARS = `?_limit=${CARS_PER_PAGE}`;
-const LIMIT_WINNERS = '?_limit=10';
+const WINNERS = '/winners';
+const WINNERS_PER_PAGE = 10;
+const LIMIT_WINNERS = `?_limit=${WINNERS_PER_PAGE}`;
 const POST = 'POST';
 const PUT = 'PUT';
 const DELETE = 'DELETE';
@@ -88,7 +89,7 @@ export const getCars = async (paginationBlock: BaseComponent) => {
     const totalCount = response.headers.get('X-Total-Count');
     const data = await response.json();
 
-    if (totalCount) disablePagination(paginationBlock, totalCount);
+    if (totalCount) disableGaragePagination(paginationBlock, totalCount);
 
     return data;
   } catch (error) {
@@ -116,6 +117,20 @@ export const createCar = async (name: string, color: string) => {
       },
       body: JSON.stringify({ name, color }),
     });
+  } catch (error) {
+    throw new Error(`${error}`);
+  }
+};
+
+export const getWinners = async () => {
+  try {
+    const response = await fetch(`${URL + WINNERS + LIMIT_WINNERS}&_page=${state.currentWinnersPage}`);
+    const totalCount = response.headers.get('X-Total-Count');
+    const data = await response.json();
+
+    // if (totalCount) disableGaragePagination(paginationBlock, totalCount);
+
+    return data;
   } catch (error) {
     throw new Error(`${error}`);
   }

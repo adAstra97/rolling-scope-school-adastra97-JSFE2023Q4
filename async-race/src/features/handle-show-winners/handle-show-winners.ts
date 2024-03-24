@@ -1,5 +1,14 @@
-import type { BaseComponent } from 'src/shared/types/interfaces';
+import { getWinners, updatePageTitle } from 'src/shared/api/api';
+import { updateWinnersBlock } from 'src/shared/helpers/update-winners-block';
+import type { BaseComponent, WinnerData } from 'src/shared/types/interfaces';
 
-export const handleShowWinners = (winnersPage: BaseComponent) => {
+export const handleShowWinners = async (winnersPage: BaseComponent, garagePage: BaseComponent) => {
+  const PAGE = '/winners';
+  const [title, pageNumber, winnersBlock] = winnersPage.getChildren();
+
+  await updatePageTitle(title, PAGE);
+  await getWinners().then((data: WinnerData[]) => updateWinnersBlock(data, winnersBlock));
+
   winnersPage.addClass('visible');
+  garagePage.addClass('hidden');
 };

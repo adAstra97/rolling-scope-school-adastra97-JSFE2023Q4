@@ -31,6 +31,7 @@ export interface Car {
 
 export interface State {
   currentGaragePage: number;
+  currentWinnersPage: number;
   isWinner: boolean;
 }
 
@@ -42,4 +43,10 @@ export interface Engine {
 export interface WinnerCar {
   carId: string;
   timeInSeconds: number;
+}
+
+export interface WinnerData {
+  id: number;
+  wins: number;
+  time: number;
 }

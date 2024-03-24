@@ -7,6 +7,10 @@
   background: $black;
   padding: 0 10px;
 
+  &.hidden {
+    opacity: 0;
+  }
+
   &__page-number {
     display: inline-block;
     color: $white;

@@ -48,13 +48,15 @@ export const handleRaceStart = (garageBlock: BaseComponent, controlsBlock: BaseC
   Promise.race(racePromises).then((winCar) => {
     if (winCar && typeof winCar === 'object' && 'carId' in winCar && 'timeInSeconds' in winCar) {
       const carId = String(winCar.carId);
-      const timeInSeconds = (Number(winCar.timeInSeconds) / 1000).toFixed(1);
+      const timeInSeconds = (Number(winCar.timeInSeconds) / 1000).toFixed(2);
 
       getCar(carId).then((data) => {
         resetButton.getNode().removeAttribute('disabled');
         const text = `${data[0].name} went 1st (time: ${timeInSeconds}s)`;
         winnerText.setTextContent(text);
         winnerText.addClass('visible');
+
+        console.log(data);
       });
     } else {
       throw new Error('Invalid type');

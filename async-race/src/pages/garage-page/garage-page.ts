@@ -11,9 +11,9 @@ import { Pagination } from 'src/widgets/pagination';
 import { handlePrevPage } from 'src/features/handle-prev-page';
 import { handleNextPage } from 'src/features/handle-next-page';
 import { handleStartEngine } from 'src/features/handle-start-engine';
+import { handleStopEngine } from 'src/features/handle-stop-engine';
 
 import './garage-page.scss';
-import { handleStopEngine } from 'src/features/handle-stop-engine';
 
 export const GaragePage = async () => {
   const PAGE = '/garage';

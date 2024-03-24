@@ -1,0 +1,20 @@
+@import 'src/app/styles/variables';
+
+.winners-table {
+  color: $white;
+  font-size: 1.4rem;
+
+  td {
+    padding: 0 20px;
+  }
+
+  &__header {
+    color: $violet;
+  }
+
+  &__row {
+    svg {
+      max-width: 30px;
+    }
+  }
+}
