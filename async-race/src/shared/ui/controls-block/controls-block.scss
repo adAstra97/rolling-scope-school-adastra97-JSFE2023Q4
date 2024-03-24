@@ -1,0 +1,107 @@
+@import 'src/app/styles/variables';
+
+.controls {
+  display: flex;
+  gap: 5px;
+  max-width: 290px;
+
+  .winner-text {
+    display: none;
+    position: fixed;
+    text-align: center;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: $white;
+    font-size: 2.8rem;
+    font-weight: 500;
+    background-color: $black;
+    border: 2px solid $yellow;
+    padding: 25px 10px;
+    border-radius: 10px;
+
+    &.visible {
+      display: flex;
+      z-index: 10;
+    }
+  }
+
+  .race-button,
+  .reset-button,
+  .generate-button {
+    color: $blue;
+    background-color: transparent;
+    border: 2px solid $blue;
+    border-radius: 8px;
+    padding: 5px 8px;
+    text-transform: uppercase;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background-color: $blue;
+        color: $black;
+      }
+    }
+
+    &:disabled {
+      opacity: 0.5;
+
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          background-color: transparent;
+          color: $blue;
+          cursor: not-allowed;
+        }
+      }
+    }
+  }
+
+  .race-button {
+    flex: 0.5;
+    color: $green;
+    border: 2px solid $green;
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background-color: $green;
+        color: $black;
+      }
+    }
+
+    &:disabled {
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          color: $green;
+        }
+      }
+    }
+  }
+
+  .reset-button {
+    flex: 0.5;
+    color: $red;
+    border: 2px solid $red;
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background-color: $red;
+        color: $black;
+      }
+    }
+
+    &:disabled {
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          color: $red;
+        }
+      }
+    }
+  }
+
+  .generate-button {
+    flex: 1;
+  }
+}

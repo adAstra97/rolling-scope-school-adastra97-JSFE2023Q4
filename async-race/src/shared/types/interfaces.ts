@@ -38,3 +38,8 @@ export interface Engine {
   distance: number;
   velocity: number;
 }
+
+export interface WinnerCar {
+  carId: string;
+  timeInSeconds: number;
+}

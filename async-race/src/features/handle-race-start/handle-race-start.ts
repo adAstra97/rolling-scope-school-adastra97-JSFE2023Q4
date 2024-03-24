@@ -1,6 +1,6 @@
-import { startEngine, switchToDriveMode } from 'src/shared/api/api';
+import { getCar, startEngine, switchToDriveMode } from 'src/shared/api/api';
 import { animationStores, startAnimation } from 'src/shared/helpers/start-animation';
-import type { BaseComponent, Engine } from 'src/shared/types/interfaces';
+import type { BaseComponent, Engine, WinnerCar } from 'src/shared/types/interfaces';
 
 const setEngineState = (controlEngineButtons: BaseComponent) => {
   const [startEngineBtn, stopEngineBtn] = controlEngineButtons.getChildren();
@@ -8,27 +8,19 @@ const setEngineState = (controlEngineButtons: BaseComponent) => {
   stopEngineBtn.getNode().removeAttribute('disabled');
 };
 
-const setDisabledButtons = (controlsBlock: BaseComponent) => {
-  const [raceButton, resetButton, generateCarsButton] = controlsBlock.getChildren();
-  raceButton.getNode().setAttribute('disabled', 'true');
-  generateCarsButton.getNode().setAttribute('disabled', 'true');
-  resetButton.getNode().removeAttribute('disabled');
-};
-
-export const handleRaceStart = (garageBlock: BaseComponent, controlsBlock: BaseComponent) => {
-  const carsInRace = garageBlock.getChildren();
-  setDisabledButtons(controlsBlock);
-
-  carsInRace.forEach((carBlock: BaseComponent) => {
+const handleCarRace = (carBlock: BaseComponent) =>
+  new Promise((resolve) => {
     const [, controlEngineButtons] = carBlock.getChildren();
     const carId = carBlock.getNode().dataset.id;
+    const finishFlagImage = carBlock.getNode().querySelector('.finish') as HTMLImageElement;
     const selectingCarImage = carBlock.getNode().querySelector('svg');
 
     if (carId && selectingCarImage) {
-      startEngine(carId).then((data: Engine) => {
-        startAnimation(data, selectingCarImage, carId);
+      startEngine(carId).then(({ distance, velocity }: Engine) => {
+        const timeInSeconds = distance / velocity;
+        const animationPromise = startAnimation(timeInSeconds, selectingCarImage, finishFlagImage, carId);
         setEngineState(controlEngineButtons);
-        switchToDriveMode(carId).catch((error) => {
+        const driveModePromise = switchToDriveMode(carId).catch((error) => {
           if (error.message === 'Ошибка 500 при выполнении запроса switchToDriveMode') {
             if (animationStores.has(carId)) {
               cancelAnimationFrame(animationStores.get(carId).animationId);
@@ -36,7 +28,36 @@ export const handleRaceStart = (garageBlock: BaseComponent, controlsBlock: BaseC
             }
           }
         });
+
+        Promise.all([animationPromise, driveModePromise]).then(() => {
+          const winCar: WinnerCar = { carId, timeInSeconds };
+          resolve(winCar);
+        });
       });
+    }
+  });
+
+export const handleRaceStart = (garageBlock: BaseComponent, controlsBlock: BaseComponent) => {
+  const carsInRace = garageBlock.getChildren();
+  const [raceButton, resetButton, generateCarsButton, winnerText] = controlsBlock.getChildren();
+  raceButton.getNode().setAttribute('disabled', 'true');
+  generateCarsButton.getNode().setAttribute('disabled', 'true');
+
+  const racePromises = carsInRace.map(handleCarRace);
+
+  Promise.race(racePromises).then((winCar) => {
+    if (winCar && typeof winCar === 'object' && 'carId' in winCar && 'timeInSeconds' in winCar) {
+      const carId = String(winCar.carId);
+      const timeInSeconds = (Number(winCar.timeInSeconds) / 1000).toFixed(1);
+
+      getCar(carId).then((data) => {
+        resetButton.getNode().removeAttribute('disabled');
+        const text = `${data[0].name} went 1st (time: ${timeInSeconds}s)`;
+        winnerText.setTextContent(text);
+        winnerText.addClass('visible');
+      });
+    } else {
+      throw new Error('Invalid type');
     }
   });
 };

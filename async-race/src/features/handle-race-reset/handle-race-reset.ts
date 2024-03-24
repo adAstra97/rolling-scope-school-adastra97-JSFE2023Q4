@@ -9,7 +9,8 @@ const setEngineState = (controlEngineButtons: BaseComponent) => {
 };
 
 const setDisabledButtons = (controlsBlock: BaseComponent) => {
-  const [raceButton, resetButton, generateCarsButton] = controlsBlock.getChildren();
+  const [raceButton, resetButton, generateCarsButton, winnerText] = controlsBlock.getChildren();
+  winnerText.removeClass('visible');
   raceButton.getNode().removeAttribute('disabled');
   generateCarsButton.getNode().removeAttribute('disabled');
   resetButton.getNode().setAttribute('disabled', 'true');
@@ -32,12 +33,12 @@ export const handleRaceReset = (garageBlock: BaseComponent, controlsBlock: BaseC
             cancelAnimationFrame(animationStores.get(carId).animationId);
             animationStores.delete(carId);
           }
-
-          setDisabledButtons(controlsBlock);
-          setEngineState(controlEngineButtons);
         })
         .then(() => {
           selectingCarImage.style.left = `${initialPosition}px`;
+
+          setDisabledButtons(controlsBlock);
+          setEngineState(controlEngineButtons);
         });
     }
   });

@@ -17,14 +17,16 @@ export const handleStartEngine = (event: Event) => {
 
   if (isInstanceOf(target, HTMLElement) && target.closest('.start-move')) {
     const selectingCar = target.closest('.garage__car');
+    const finishFlagImage = selectingCar?.querySelector('.finish') as HTMLImageElement;
     const selectingCarImage = selectingCar?.querySelector('svg');
 
     if (isInstanceOf(selectingCar, HTMLElement) && selectingCarImage) {
       const carId = selectingCar.dataset.id;
 
       if (carId) {
-        startEngine(carId).then((data: Engine) => {
-          startAnimation(data, selectingCarImage, carId);
+        startEngine(carId).then(({ distance, velocity }: Engine) => {
+          const timeInSeconds = distance / velocity;
+          startAnimation(timeInSeconds, selectingCarImage, finishFlagImage, carId);
           setDisabledState(target);
           switchToDriveMode(carId).catch((error) => {
             if (error.message === 'Ошибка 500 при выполнении запроса switchToDriveMode') {
