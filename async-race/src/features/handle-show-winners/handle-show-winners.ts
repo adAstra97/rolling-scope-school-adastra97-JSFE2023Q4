@@ -5,7 +5,7 @@ import type { BaseComponent, WinnerData } from 'src/shared/types/interfaces';
 
 export const handleShowWinners = async (winnersPage: BaseComponent, garagePage: BaseComponent) => {
   const PAGE = '/winners';
-  const [title, pageNumber, winnersBlock, paginationBlock] = winnersPage.getChildren();
+  const [title, , winnersBlock, paginationBlock] = winnersPage.getChildren();
 
   localStorage.setItem('current-winners-page', JSON.stringify(state.currentWinnersPage));
 
