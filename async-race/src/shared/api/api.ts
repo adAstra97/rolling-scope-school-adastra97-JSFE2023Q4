@@ -188,3 +188,13 @@ export const sortByParams = async () => {
     throw new Error(`${error}`);
   }
 };
+
+export const removeWinner = async (id: string) => {
+  try {
+    await fetch(`${URL + WINNERS}/${id}`, {
+      method: DELETE,
+    });
+  } catch (error) {
+    throw new Error(`${error}`);
+  }
+};

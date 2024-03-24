@@ -1,7 +1,7 @@
-import { getCars, removeCar, updatePageTitle } from 'src/shared/api/api';
+import { getCars, getWinner, removeCar, removeWinner, updatePageTitle } from 'src/shared/api/api';
 import { isInstanceOf } from 'src/shared/helpers/check-type';
 import { updateGarageBlock } from 'src/shared/helpers/update-garage-block';
-import type { BaseComponent, Car } from 'src/shared/types/interfaces';
+import type { BaseComponent, Car, WinnerData } from 'src/shared/types/interfaces';
 
 const disableInputs = (carManagementBlock: BaseComponent) => {
   const [, updateCarBlock] = carManagementBlock.getChildren();
@@ -45,6 +45,11 @@ export const handleRemoveCar = (
         removeCar(carId).then(() => {
           updatePageTitle(title, PAGE);
           getCars(paginationBlock).then((data: Car[]) => updateGarageBlock(data, garageBlock));
+          getWinner(carId).then((data: WinnerData[]) => {
+            if (data.length !== 0) {
+              removeWinner(carId);
+            }
+          });
         });
 
         if (carId === selectedCar) {
