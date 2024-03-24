@@ -124,7 +124,9 @@ export const createCar = async (name: string, color: string) => {
 
 export const getWinners = async (paginationBlock: BaseComponent) => {
   try {
-    const response = await fetch(`${URL + WINNERS + LIMIT_WINNERS}&_page=${state.currentWinnersPage}`);
+    const response = await fetch(
+      `${URL + WINNERS + LIMIT_WINNERS}&_page=${state.currentWinnersPage}&_sort=${state.sortBy}&_order=${state.order}`,
+    );
     const totalCount = response.headers.get('X-Total-Count');
     const data = await response.json();
 
@@ -169,6 +171,19 @@ export const updateWinner = async ({ id, wins, time }: WinnerData) => {
       },
       body: JSON.stringify({ wins, time }),
     });
+  } catch (error) {
+    throw new Error(`${error}`);
+  }
+};
+
+export const sortByParams = async () => {
+  try {
+    const response = await fetch(
+      `${URL + WINNERS + LIMIT_WINNERS}&_page=${state.currentWinnersPage}&_sort=${state.sortBy}&_order=${state.order}`,
+    );
+    const data = await response.json();
+
+    return data;
   } catch (error) {
     throw new Error(`${error}`);
   }

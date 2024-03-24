@@ -33,6 +33,8 @@ export interface State {
   currentGaragePage: number;
   currentWinnersPage: number;
   isWinner: boolean;
+  sortBy: 'wins' | 'time';
+  order: 'ASC' | 'DESC';
 }
 
 export interface Engine {

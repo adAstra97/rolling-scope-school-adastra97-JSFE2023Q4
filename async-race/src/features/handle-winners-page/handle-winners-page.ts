@@ -20,8 +20,6 @@ export const handleWinnersPage = async (
     state.currentWinnersPage += 1;
   }
 
-  localStorage.setItem('current-winners-page', JSON.stringify(state.currentWinnersPage));
-
   await getWinners(paginationBlock).then((data: WinnerData[]) => updateWinnersBlock(data, winnersBlock));
   pageNumber.setTextContent(`Page #${state.currentWinnersPage}`);
 };

@@ -3,6 +3,7 @@ import { WinnersBlock } from 'src/widgets/winners-block';
 import { Pagination } from 'src/widgets/pagination';
 // import { updatePageTitle } from 'src/shared/api/api';
 import { handleWinnersPage } from 'src/features/handle-winners-page';
+import { handleSortWinners } from 'src/features/handle-sort-winners';
 
 import './winners-page.scss';
 
@@ -18,6 +19,7 @@ export const WinnersPage = async () => {
   // await updatePageTitle(title, PAGE);
   wrapper.appendChildren([title, pageNumber, winnersBlock, paginationBlock]);
 
+  winnersBlock.addListener('click', () => handleSortWinners(event, winnersBlock));
   paginationBlock.addListener('click', (event) => handleWinnersPage(event, winnersBlock, paginationBlock, pageNumber));
 
   return wrapper;

@@ -18,4 +18,43 @@
       max-width: 30px;
     }
   }
+
+  .sort-time,
+  .sort-wins {
+    position: relative;
+    cursor: pointer;
+
+    &.sort-asc,
+    &.sort-desc {
+      &:after {
+        position: absolute;
+        font-size: 1.8rem;
+        top: -3px;
+        right: -11px;
+      }
+    }
+
+    &.sort-asc {
+      &:after {
+        content: '↑';
+      }
+    }
+
+    &.sort-desc {
+      &:after {
+        content: '↓';
+      }
+    }
+  }
+
+  .sort-wins {
+    width: 70px;
+
+    &.sort-asc,
+    &.sort-desc {
+      &:after {
+        right: 5px;
+      }
+    }
+  }
 }
