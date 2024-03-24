@@ -149,3 +149,27 @@ export const createWinner = async ({ id, wins, time }: WinnerData) => {
     throw new Error(`${error}`);
   }
 };
+
+export const getWinner = async (id: string) => {
+  try {
+    const response = await fetch(`${URL + WINNERS}?id=${id}`);
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    throw new Error(`${error}`);
+  }
+};
+
+export const updateWinner = async ({ id, wins, time }: WinnerData) => {
+  try {
+    await fetch(`${URL + WINNERS}/${id}`, {
+      method: PUT,
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ wins, time }),
+    });
+  } catch (error) {
+    throw new Error(`${error}`);
+  }
+};

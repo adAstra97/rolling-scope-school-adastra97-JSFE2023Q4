@@ -1,6 +1,6 @@
-import { createWinner, getCar, startEngine, switchToDriveMode } from 'src/shared/api/api';
+import { createWinner, getCar, getWinner, startEngine, switchToDriveMode, updateWinner } from 'src/shared/api/api';
 import { animationStores, startAnimation } from 'src/shared/helpers/start-animation';
-import type { BaseComponent, Engine, WinnerCar } from 'src/shared/types/interfaces';
+import type { BaseComponent, Engine, WinnerCar, WinnerData } from 'src/shared/types/interfaces';
 
 const setEngineState = (controlEngineButtons: BaseComponent) => {
   const [startEngineBtn, stopEngineBtn] = controlEngineButtons.getChildren();
@@ -56,7 +56,16 @@ export const handleRaceStart = (garageBlock: BaseComponent, controlsBlock: BaseC
         winnerText.setTextContent(text);
         winnerText.addClass('visible');
 
-        createWinner({ id: +carId, wins: 1, time: +timeInSeconds });
+        getWinner(carId).then((winnerData: WinnerData[]) => {
+          if (winnerData.length === 0) {
+            createWinner({ id: +carId, wins: 1, time: +timeInSeconds });
+          } else {
+            let { wins, time } = winnerData[0];
+            wins += 1;
+            time = time < +timeInSeconds ? time : +timeInSeconds;
+            updateWinner({ id: +carId, wins, time });
+          }
+        });
       });
     } else {
       throw new Error('Invalid type');
