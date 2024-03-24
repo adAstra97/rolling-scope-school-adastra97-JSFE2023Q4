@@ -1,4 +1,4 @@
-import { div, table } from 'src/shared/components/tags';
+import { div } from 'src/shared/components/tags';
 import './winners-block.scss';
 
 export const WinnersBlock = () => {
