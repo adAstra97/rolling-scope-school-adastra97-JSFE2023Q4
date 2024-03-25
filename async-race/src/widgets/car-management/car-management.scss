@@ -16,7 +16,7 @@
     font-size: 1.4rem;
 
     &:disabled {
-      cursor: not-allowed;
+      cursor: default;
     }
   }
 
@@ -24,7 +24,7 @@
     cursor: pointer;
 
     &:disabled {
-      cursor: not-allowed;
+      cursor: default;
     }
   }
 
@@ -54,9 +54,14 @@
         &:hover {
           background-color: transparent;
           color: $blue;
-          cursor: not-allowed;
+          cursor: default;
         }
       }
     }
   }
+}
+
+.create-form.disabled {
+  pointer-events: none;
+  opacity: 0.5;
 }

@@ -30,8 +30,8 @@ export const CarManagement = (title: BaseComponent, garageBlock: BaseComponent, 
   createButton.addListener('click', () => handleCreateCar(createCarBlock, title, garageBlock, paginationBlock));
   editButton.addListener('click', () => handleEditCar(updateCarBlock, garageBlock, paginationBlock));
   generateCarsButton.addListener('click', () => handleGenerateCars(title, garageBlock, paginationBlock));
-  raceButton.addListener('click', () => handleRaceStart(garageBlock, controlsBlock));
-  resetButton.addListener('click', () => handleRaceReset(garageBlock, controlsBlock));
+  raceButton.addListener('click', () => handleRaceStart(garageBlock, wrapperManagement, paginationBlock));
+  resetButton.addListener('click', () => handleRaceReset(garageBlock, wrapperManagement, paginationBlock));
 
   return wrapperManagement;
 };

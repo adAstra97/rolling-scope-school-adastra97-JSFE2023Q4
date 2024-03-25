@@ -16,6 +16,9 @@ export const handleStartEngine = (event: Event) => {
   const { target } = event;
 
   if (isInstanceOf(target, HTMLElement) && target.closest('.start-move')) {
+    const startButton = target.closest('.start-move');
+    startButton?.setAttribute('disabled', 'true');
+
     const selectingCar = target.closest('.garage__car');
     const finishFlagImage = selectingCar?.querySelector('.finish') as HTMLImageElement;
     const selectingCarImage = selectingCar?.querySelector('svg');

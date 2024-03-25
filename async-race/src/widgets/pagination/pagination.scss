@@ -31,7 +31,7 @@
         &:hover {
           background-color: transparent;
           color: $yellow;
-          cursor: not-allowed;
+          cursor: default;
         }
       }
     }
@@ -39,5 +39,10 @@
 
   .prev-button {
     margin-right: 10px;
+  }
+
+  &.disabled {
+    opacity: 0.5;
+    pointer-events: none;
   }
 }

@@ -30,4 +30,9 @@
     font-size: 1.6rem;
     font-weight: 600;
   }
+
+  &.disabled {
+    opacity: 0.7;
+    pointer-events: none;
+  }
 }
