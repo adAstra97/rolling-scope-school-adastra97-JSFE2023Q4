@@ -3,7 +3,7 @@ import { createRandomCar } from 'src/shared/helpers/generate-random-car';
 import { updateGarageBlock } from 'src/shared/helpers/update-garage-block';
 import type { BaseComponent, Car } from 'src/shared/types/interfaces';
 
-export const handleGenerateCars = (
+export const handleGenerateCars = async (
   title: BaseComponent,
   garageBlock: BaseComponent,
   paginationBlock: BaseComponent,
@@ -14,7 +14,7 @@ export const handleGenerateCars = (
     const { name, color }: Omit<Car, 'id'> = createRandomCar();
     createCar(name, color).then(() => {
       updatePageTitle(title, PAGE);
-      getCars(paginationBlock).then((data: Car[]) => updateGarageBlock(data, garageBlock));
     });
   }
+  await getCars(paginationBlock).then((data: Car[]) => updateGarageBlock(data, garageBlock));
 };

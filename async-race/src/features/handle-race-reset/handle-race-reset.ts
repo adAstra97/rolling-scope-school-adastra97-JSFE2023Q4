@@ -21,25 +21,33 @@ const initialPosition = 55;
 export const handleRaceReset = (garageBlock: BaseComponent, controlsBlock: BaseComponent) => {
   const carsInRace = garageBlock.getChildren();
 
-  carsInRace.forEach((carBlock: BaseComponent) => {
-    const [, controlEngineButtons] = carBlock.getChildren();
-    const carId = carBlock.getNode().dataset.id;
-    const selectingCarImage = carBlock.getNode().querySelector('svg');
+  const promises = carsInRace.map(
+    (carBlock: BaseComponent) =>
+      new Promise<{ controlEngineButtons: BaseComponent; controlsBlock: BaseComponent }>((resolve) => {
+        const [, controlEngineButtons] = carBlock.getChildren();
+        const carId = carBlock.getNode().dataset.id;
+        const selectingCarImage = carBlock.getNode().querySelector('svg');
 
-    if (carId && selectingCarImage) {
-      stopEngine(carId)
-        .then(() => {
-          if (animationStores.has(carId)) {
-            cancelAnimationFrame(animationStores.get(carId).animationId);
-            animationStores.delete(carId);
-          }
-        })
-        .then(() => {
-          selectingCarImage.style.left = `${initialPosition}px`;
+        if (carId && selectingCarImage) {
+          stopEngine(carId)
+            .then(() => {
+              if (animationStores.has(carId)) {
+                cancelAnimationFrame(animationStores.get(carId).animationId);
+                animationStores.delete(carId);
+              }
+            })
+            .then(() => {
+              selectingCarImage.style.left = `${initialPosition}px`;
+              resolve({ controlEngineButtons, controlsBlock });
+            });
+        }
+      }),
+  );
 
-          setDisabledButtons(controlsBlock);
-          setEngineState(controlEngineButtons);
-        });
-    }
+  Promise.all(promises).then((results: { controlEngineButtons: BaseComponent; controlsBlock: BaseComponent }[]) => {
+    results.forEach((result) => {
+      setDisabledButtons(result.controlsBlock);
+      setEngineState(result.controlEngineButtons);
+    });
   });
 };
