@@ -55,6 +55,8 @@ export const handleRaceStart = (
   paginationBlock: BaseComponent,
 ) => {
   const carsInRace = garageBlock.getChildren();
+  if (carsInRace.length === 0) return;
+
   const [createCarBlock, , controlsBlock] = wrapperManagement.getChildren();
   const [raceButton, resetButton, generateCarsButton, winnerText] = controlsBlock.getChildren();
   paginationBlock.addClass('disabled');

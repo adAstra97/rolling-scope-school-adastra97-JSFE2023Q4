@@ -34,10 +34,8 @@ export const GaragePage = async () => {
   garageBlock.addListener('click', (event) =>
     handleRemoveCar(event, garageBlock, title, carManagementBlock, paginationBlock),
   );
-
-  garageBlock.addListener('click', (event) => handleStartEngine(event));
-  garageBlock.addListener('click', (event) => handleStopEngine(event));
-
+  garageBlock.addListener('click', (event) => handleStartEngine(event, carManagementBlock, paginationBlock));
+  garageBlock.addListener('click', (event) => handleStopEngine(event, carManagementBlock, paginationBlock));
   prevButton.addListener('click', () => handlePrevPage(garageBlock, paginationBlock, pageNumber));
   nextButton.addListener('click', () => handleNextPage(garageBlock, paginationBlock, pageNumber));
 
