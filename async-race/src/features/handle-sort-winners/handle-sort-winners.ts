@@ -15,6 +15,7 @@ export const handleSortWinners = (event: Event, winnersBlock: BaseComponent) => 
         state.sortBy = 'time';
         state.order = 'ASC';
       }
+      sortByParams().then((data) => updateWinnersBlock(data, winnersBlock));
     } else if (event.target.closest('.sort-wins')) {
       if (state.sortBy === 'wins' && state.order === 'ASC') {
         state.order = 'DESC';
@@ -24,8 +25,7 @@ export const handleSortWinners = (event: Event, winnersBlock: BaseComponent) => 
         state.sortBy = 'wins';
         state.order = 'ASC';
       }
+      sortByParams().then((data) => updateWinnersBlock(data, winnersBlock));
     }
-
-    sortByParams().then((data) => updateWinnersBlock(data, winnersBlock));
   }
 };
