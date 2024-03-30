@@ -1,5 +1,5 @@
 import { image, interactiveTag } from 'src/shared/components/tags';
-import playIcon from '../../assets/icons/play.svg';
+import playIcon from 'src/shared/assets/icons/play.svg';
 
 import './continue-button.scss';
 

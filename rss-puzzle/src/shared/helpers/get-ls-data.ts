@@ -1,4 +1,4 @@
-import { isKeyInLocalStorage } from './check-login';
+import { isKeyInLocalStorage } from 'src/shared/helpers/check-login';
 
 export const getLocalStorageData = (key: string) => {
   let data: Record<string, string | number> = {};

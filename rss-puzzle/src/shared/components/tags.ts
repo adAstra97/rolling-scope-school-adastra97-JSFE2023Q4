@@ -1,6 +1,6 @@
-import { isInstanceOf } from '../helpers/check-types';
-import type { Component } from '../types/interfaces';
-import createComponent from './base-component';
+import { isInstanceOf } from 'src/shared/helpers/check-types';
+import type { Component } from 'src/shared/types/interfaces';
+import createComponent from 'src/shared/components/base-component';
 
 const createElement = <T extends HTMLElement>(tag: string, className: string, ...children: Component<T>[]) =>
   createComponent<T>({ tag, className }, ...children);

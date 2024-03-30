@@ -1,4 +1,4 @@
-import type { Component } from '../types/interfaces';
+import type { Component } from 'src/shared/types/interfaces';
 
 const checkInput = (input: Component, errorMessage: Component): boolean => {
   const value = input.getAttribute('value');

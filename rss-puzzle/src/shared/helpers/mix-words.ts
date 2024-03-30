@@ -1,4 +1,4 @@
-import type { Component } from '../types/interfaces';
+import type { Component } from 'src/shared/types/interfaces';
 
 export const mixWords = (sourceBlock: Component) => {
   const blocks = Array.prototype.slice.call(sourceBlock.getNode().children);

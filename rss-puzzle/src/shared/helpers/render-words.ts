@@ -2,8 +2,8 @@ import { roundSentences } from 'src/pages/game/game-page';
 import { calculateSizes } from 'src/shared/helpers/calculate-sizes';
 import type { Component } from 'src/shared/types/interfaces';
 import { Card } from 'src/shared/ui/card';
-import { textTag } from '../components/tags';
-import { getLocalStorageData } from './get-ls-data';
+import { textTag } from 'src/shared/components/tags';
+import { getLocalStorageData } from 'src/shared/helpers/get-ls-data';
 
 let totalWidth = 0;
 

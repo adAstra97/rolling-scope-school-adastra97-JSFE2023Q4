@@ -1,11 +1,9 @@
-import { interactiveTag, wrapTag, input, textTag } from '../../components/tags';
+import { interactiveTag, wrapTag, input, textTag } from 'src/shared/components/tags';
 import './login-form.scss';
 
 export const LoginForm = () => {
   const nameInput = input('login-form__input', 'text', 'name', '', 'First Name');
   const surnameInput = input('login-form__input', 'text', 'surname', '', 'Surname');
-  // nameInput.setAttribute('pattern', '^[A-Z][A-z\\-]{2,}$');
-  // surnameInput.setAttribute('pattern', '^[A-Z][A-z\\-]{3,}$');
 
   const nameErrorMessage = textTag('span', 'info-message', '');
   const surnameErrorMessage = textTag('span', 'info-message', '');

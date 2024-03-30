@@ -1,4 +1,4 @@
-import { initialHint } from './initial-hint';
+import { initialHint } from 'src/shared/helpers/initial-hint';
 
 export const initAllHints = () => {
   initialHint('isPronounciatinAvailable');

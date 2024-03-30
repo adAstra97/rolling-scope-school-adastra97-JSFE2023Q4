@@ -2,8 +2,8 @@ import { isInstanceOf } from 'src/shared/helpers/check-types';
 import type { Component } from 'src/shared/types/interfaces';
 import { resultSentence } from 'src/pages/game/game-page';
 import { removeColorHints } from 'src/shared/helpers/remove-color-hints';
-import { moveToResultBlock } from '../move-to-result-block';
-import { moveCardToSourceBlock } from '../move-to-source-block';
+import { moveToResultBlock } from 'src/features/move-to-result-block';
+import { moveCardToSourceBlock } from 'src/features/move-to-source-block';
 
 const updateSentence = (sentenceBlock: Component) => {
   const cards = [...sentenceBlock.getNode().children];

@@ -1,7 +1,7 @@
 import { roundSentences } from 'src/pages/game/game-page';
-import type { Component, CurrentRoundJSON } from '../types/interfaces';
-import { chooseSentence } from './choose-sentence';
-import { getJSONData } from './get-json-data';
+import type { Component, CurrentRoundJSON } from 'src/shared/types/interfaces';
+import { chooseSentence } from 'src/shared/helpers/choose-sentence';
+import { getJSONData } from 'src/shared/helpers/get-json-data';
 
 export const changeSentence = async (
   currentRound: CurrentRoundJSON,

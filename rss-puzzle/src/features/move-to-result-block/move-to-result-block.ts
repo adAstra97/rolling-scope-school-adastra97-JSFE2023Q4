@@ -1,6 +1,6 @@
 import { resultSentence } from 'src/pages/game/game-page';
-import type { Component } from '../../shared/types/interfaces';
-import { isInstanceOf } from '../../shared/helpers/check-types';
+import { isInstanceOf } from 'src/shared/helpers/check-types';
+import type { Component } from 'src/shared/types/interfaces';
 
 export const moveToResultBlock = (eventTarget: EventTarget | null, resultBlock: Component) => {
   if (isInstanceOf(eventTarget, HTMLElement)) {

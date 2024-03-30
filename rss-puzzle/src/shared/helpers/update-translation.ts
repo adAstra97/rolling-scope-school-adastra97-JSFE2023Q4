@@ -1,5 +1,5 @@
-import type { Component } from '../types/interfaces';
-import { getLocalStorageData } from './get-ls-data';
+import type { Component } from 'src/shared/types/interfaces';
+import { getLocalStorageData } from 'src/shared/helpers/get-ls-data';
 
 export const updateTranslationHint = (translateBlock: Component) => {
   const dataSentence = getLocalStorageData('sentence');

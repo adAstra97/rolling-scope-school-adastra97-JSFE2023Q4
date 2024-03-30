@@ -1,7 +1,7 @@
-import { renderWords } from './render-words';
-import type { Component, SentenceData } from '../types/interfaces';
-import { mixWords } from './mix-words';
-import { updateTranslationHint } from './update-translation';
+import { renderWords } from 'src/shared/helpers/render-words';
+import { mixWords } from 'src/shared/helpers/mix-words';
+import type { Component, SentenceData } from 'src/shared/types/interfaces';
+import { updateTranslationHint } from 'src/shared/helpers/update-translation';
 
 export const chooseSentence = (
   index: number,

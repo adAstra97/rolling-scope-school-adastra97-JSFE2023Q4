@@ -1,4 +1,4 @@
-import type { Component, ComponentProps } from '../types/interfaces';
+import type { Component, ComponentProps } from 'src/shared/types/interfaces';
 
 const createComponent = <T extends HTMLElement>(
   { tag = 'div', className = '', text = '' }: ComponentProps,

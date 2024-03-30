@@ -1,5 +1,5 @@
-import type { CurrentRoundJSON } from '../types/interfaces';
-import { isInstanceOf } from './check-types';
+import type { CurrentRoundJSON } from 'src/shared/types/interfaces';
+import { isInstanceOf } from 'src/shared/helpers/check-types';
 
 export const getJSONData = async ({ level, round = 0 }: Omit<CurrentRoundJSON, 'sentence'>) => {
   try {

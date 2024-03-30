@@ -1,4 +1,4 @@
-import type { Component } from '../types/interfaces';
+import type { Component } from 'src/shared/types/interfaces';
 
 const GAP = 2;
 const BORDER = 2;

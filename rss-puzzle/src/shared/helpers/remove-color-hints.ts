@@ -1,4 +1,4 @@
-import type { Component } from '../types/interfaces';
+import type { Component } from 'src/shared/types/interfaces';
 
 export const removeColorHints = (resultBlock: Component) => {
   const checkedSentence = [...resultBlock.getNode().children];

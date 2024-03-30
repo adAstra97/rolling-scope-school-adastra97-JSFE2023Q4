@@ -6,14 +6,14 @@ import { removeColorHints } from 'src/shared/helpers/remove-color-hints';
 import { observeSentence } from 'src/shared/helpers/observe-sentence';
 import { resetTotalWidth } from 'src/shared/helpers/render-words';
 import { mixWords } from 'src/shared/helpers/mix-words';
-import { moveToResultBlock } from '../move-to-result-block';
-import { moveCardToSourceBlock } from '../move-to-source-block';
-import { handleCheck } from '../handle-check';
-import { handleAutoComplete } from '../handle-auto-complete';
-import { handleDragDrop } from '../handle-drag-drop';
-import { checkTranslationAfterContinue } from '../handle-translation/handle-translation';
-import { checkAudioBtnAfterContinue } from '../handle-toggle-pronounce/handle-toggle-pronounce';
-import { checkBackgroundAfterContinue } from '../hangle-background/handle-background';
+import { moveToResultBlock } from 'src/features/move-to-result-block';
+import { moveCardToSourceBlock } from 'src/features/move-to-source-block';
+import { handleCheck } from 'src/features/handle-check';
+import { handleAutoComplete } from 'src/features/handle-auto-complete';
+import { handleDragDrop } from 'src/features/handle-drag-drop';
+import { checkTranslationAfterContinue } from 'src/features/handle-translation/handle-translation';
+import { checkAudioBtnAfterContinue } from 'src/features/handle-toggle-pronounce/handle-toggle-pronounce';
+import { checkBackgroundAfterContinue } from 'src/features/hangle-background/handle-background';
 
 export const handleContinue = async (wrapper: Component, pronounceBtn: Component) => {
   const [topBlock, resultBlock, sourceBlock, buttonsBlock] = wrapper.getChildren();

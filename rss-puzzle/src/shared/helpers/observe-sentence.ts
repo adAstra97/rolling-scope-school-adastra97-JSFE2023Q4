@@ -1,7 +1,7 @@
 import { resultSentence } from 'src/pages/game/game-page';
-import type { Component } from '../types/interfaces';
-import { getLocalStorageData } from './get-ls-data';
-import { toggleDisabledBtn } from './toggle-disabled-btn';
+import type { Component } from 'src/shared/types/interfaces';
+import { getLocalStorageData } from 'src/shared/helpers/get-ls-data';
+import { toggleDisabledBtn } from 'src/shared/helpers/toggle-disabled-btn';
 
 const checkSentence = (
   checkBtn: Component,
