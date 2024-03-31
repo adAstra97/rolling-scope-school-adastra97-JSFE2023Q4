@@ -20,8 +20,8 @@ const initApp = async () => {
   layout.appendChildren([header, main]);
   document.body.append(layout.getNode());
 
-  garageBtn.addListener('click', () => handleHiddenWinners(winnersPage, garagePage));
-  winnersBtn.addListener('click', () => handleShowWinners(winnersPage, garagePage));
+  garageBtn.addListener('click', () => handleHiddenWinners(winnersPage, garagePage, header));
+  winnersBtn.addListener('click', () => handleShowWinners(winnersPage, garagePage, header));
 };
 
 export default initApp;
