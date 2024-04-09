@@ -7,6 +7,9 @@ export interface BaseComponent {
   addClass: (className: string) => void;
   toggleClass: (className: string) => void;
   removeClass: (className: string) => void;
+  setAttribute: (name: string, value: string) => void;
+  removeAttribute: (name: string) => void;
+  getAttribute: (name: string) => string | null;
   addListener: (
     event: string,
     listener: EventListenerOrEventListenerObject,

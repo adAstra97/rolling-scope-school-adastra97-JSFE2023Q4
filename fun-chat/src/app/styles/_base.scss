@@ -1,0 +1,66 @@
+* {
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  font-size: 62.5%;
+  font-family: 'Open Sans', sans-serif;
+}
+
+html,
+body {
+  min-height: 100vh;
+}
+
+body {
+  background-color: $background;
+  display: flex;
+  align-items: center;
+}
+
+h2 {
+  margin: 0;
+}
+
+.button {
+  font-family: Montserrat, sans-serif;
+  font-size: 2.2rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 10px 15px;
+  min-width: 120px;
+  transition: 0.8s;
+  background-size: 280% auto;
+  background-image: linear-gradient(325deg, $dark-pink 0%, $burgundy 55%, $dark-pink 90%);
+  border: none;
+  border-radius: 10px;
+  color: $white;
+  box-shadow:
+    0 0 20px rgba(255, 71, 252, 0.5),
+    0 5px 5px -1px rgba(233, 58, 224, 0.25),
+    inset 4px 4px 8px rgba(248 175 255 / 50%),
+    inset -4px -4px 8px rgba(193, 19, 216, 0.35);
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background-position: right top;
+    }
+  }
+
+  &:is(:focus, :focus-visible, :active) {
+    outline: none;
+    box-shadow:
+      0 0 0 2px $burgundy,
+      0 0 0 4px $dark-pink;
+  }
+
+  &:disabled {
+    background-color: $burgundy;
+    color: $light-gray;
+    background-image: none;
+    box-shadow: none;
+    cursor: default;
+  }
+}

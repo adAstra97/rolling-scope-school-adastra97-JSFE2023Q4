@@ -57,6 +57,15 @@ export function createComponent<T extends HTMLElement = HTMLElement>(
     removeClass(className: string) {
       node.classList.remove(className);
     },
+    setAttribute(name: string, value: string) {
+      node.setAttribute(name, value);
+    },
+    removeAttribute(name: string) {
+      node.removeAttribute(name);
+    },
+    getAttribute(name: string): string | null {
+      return node.getAttribute(name);
+    },
     addListener(
       event: string,
       listener: EventListenerOrEventListenerObject,
