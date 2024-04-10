@@ -25,3 +25,21 @@ export type Props<T extends HTMLElement = HTMLElement> = Partial<
   text?: string;
   tag?: keyof HTMLElementTagNameMap;
 };
+
+export interface CurrentUser {
+  login: null | string;
+  password: null | string;
+  isLogined: boolean;
+}
+
+export interface ServerRequest {
+  id: `${string}-${string}-${string}-${string}-${string}`;
+  type: string;
+  payload: {
+    error?: string;
+    user?: {
+      login: string | null;
+      password: string | null;
+    };
+  };
+}
