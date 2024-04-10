@@ -1,27 +1,18 @@
 import { isInstanceOf } from 'src/shared/helpers/check-types';
+import { createRequest } from 'src/shared/helpers/create-user-request';
+import { redirectUser } from 'src/shared/helpers/redirect-user';
 import { setSessionStorage } from 'src/shared/helpers/set-session-storage';
 import { currentUser } from 'src/shared/state';
-import type { CurrentUser, ServerRequest } from 'src/shared/types/interfaces';
+import type { ServerRequest } from 'src/shared/types/interfaces';
 import { sendMessage, subscribeToUpdates } from 'src/shared/websocket';
 
-const createRequest = (user: CurrentUser) => ({
-  id: crypto.randomUUID(),
-  type: 'USER_LOGIN',
-  payload: {
-    user: {
-      login: user.login,
-      password: user.password,
-    },
-  },
-});
-
-const handleSuccess = (data: ServerRequest) => {
-  window.location.hash = '#main';
+export const handleSuccess = (data: ServerRequest) => {
   setSessionStorage();
+  redirectUser();
   console.log(data);
 };
 
-const handleError = (error: ServerRequest) => {
+export const handleError = (error: ServerRequest) => {
   const modal = document.querySelector('.modal-error')!;
   const text = modal.querySelector('.modal-error__text');
   const textError = error.payload.error;
@@ -40,9 +31,7 @@ const serializeForm = (formNode: HTMLFormElement) => {
     currentUser.password = entries.password;
     currentUser.isLogined = true;
 
-    const request: ServerRequest = createRequest(currentUser);
-
-    sendMessage(request);
+    sendMessage(createRequest(currentUser));
     subscribeToUpdates(handleSuccess, handleError);
   }
 };
