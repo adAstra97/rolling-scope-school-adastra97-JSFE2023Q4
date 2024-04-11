@@ -1,0 +1,50 @@
+@import 'src/app/styles/variables';
+
+.main {
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: $violet;
+    font-size: 1.8rem;
+  }
+
+  &__school,
+  &__author {
+    color: $violet;
+    text-decoration: none;
+  }
+
+  &__school {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    &:hover {
+      span {
+        border-bottom: 1px solid $violet;
+      }
+    }
+
+    img {
+      background-color: $white;
+      padding: 8px 10px;
+      border-radius: 8px;
+      max-width: 100px;
+    }
+
+    span {
+      border-bottom: 1px solid transparent;
+      transition: 0.2s;
+    }
+  }
+
+  &__author {
+    border-bottom: 1px solid transparent;
+    transition: 0.2s;
+
+    &:hover {
+      border-bottom: 1px solid $violet;
+    }
+  }
+}
