@@ -1,7 +1,11 @@
+import { currentUser } from 'src/shared/state';
 import type { BaseComponent } from 'src/shared/types/interfaces';
 
-export const closeModalError = async (modal: BaseComponent) => {
-  sessionStorage.setItem('fun-chat', JSON.stringify({ login: null, password: null, isLogined: false }));
+export const closeModalError = (modal: BaseComponent) => {
+  currentUser.isLogined = false;
+  currentUser.login = null;
+  currentUser.password = null;
+  sessionStorage.setItem('fun-chat', JSON.stringify(currentUser));
   window.location.hash = '#login';
   modal.addClass('hidden');
 };
