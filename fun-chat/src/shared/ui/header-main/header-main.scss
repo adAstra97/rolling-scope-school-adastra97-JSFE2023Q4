@@ -1,0 +1,32 @@
+@import 'src/app/styles/variables';
+
+.main {
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 1.8rem;
+    color: $violet;
+    gap: 20px;
+  }
+
+  &__user {
+  }
+
+  &__title {
+    font-size: 2rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  &__buttons {
+    display: flex;
+    gap: 10px;
+
+    .button {
+      font-size: 1.6rem;
+      min-width: 75px;
+    }
+  }
+}

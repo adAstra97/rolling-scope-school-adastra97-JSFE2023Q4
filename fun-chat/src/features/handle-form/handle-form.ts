@@ -1,5 +1,5 @@
 import { isInstanceOf } from 'src/shared/helpers/check-types';
-import { createRequest } from 'src/shared/helpers/create-user-request';
+import { createLoginRequest } from 'src/shared/helpers/create-request';
 import { redirectUser } from 'src/shared/helpers/redirect-user';
 import { setSessionStorage } from 'src/shared/helpers/set-session-storage';
 import { currentUser } from 'src/shared/state';
@@ -31,7 +31,7 @@ const serializeForm = (formNode: HTMLFormElement) => {
     currentUser.password = entries.password;
     currentUser.isLogined = true;
 
-    sendMessage(createRequest(currentUser));
+    sendMessage(createLoginRequest(currentUser));
     subscribeToUpdates(handleSuccess, handleError);
   }
 };

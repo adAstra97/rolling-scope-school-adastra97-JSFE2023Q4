@@ -1,11 +1,8 @@
-import { currentUser } from 'src/shared/state';
+import { setNoUserState } from 'src/shared/helpers/set-no-user-state';
 import type { BaseComponent } from 'src/shared/types/interfaces';
 
 export const closeModalError = (modal: BaseComponent) => {
-  currentUser.isLogined = false;
-  currentUser.login = null;
-  currentUser.password = null;
-  sessionStorage.setItem('fun-chat', JSON.stringify(currentUser));
+  setNoUserState();
   window.location.hash = '#login';
   modal.addClass('hidden');
 };

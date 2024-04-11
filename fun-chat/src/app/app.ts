@@ -1,21 +1,22 @@
 import { Layout } from 'src/shared/ui/layout';
 import { checkAuth, redirectUser } from 'src/shared/helpers/redirect-user';
 import { sendMessage, subscribeToUpdates } from 'src/shared/websocket';
-import { createRequest } from 'src/shared/helpers/create-user-request';
+import { createLoginRequest } from 'src/shared/helpers/create-request';
 import { currentUser } from 'src/shared/state';
 import type { CurrentUser } from 'src/shared/types/interfaces';
 import { ModalError } from 'src/shared/ui/modal-error';
 import { closeModalError } from 'src/features/close-error-modal';
 import { handleError, handleSuccess } from 'src/features/handle-form/handle-form';
+import { getUserData } from 'src/shared/helpers/get-user-data';
 import { hashChangeHandler } from './navigate/navigate';
 
 import 'node_modules/modern-normalize/modern-normalize.css';
 import './styles/main.scss';
 
 const setStateAfterReload = () => {
-  const dataCurrentUser: CurrentUser = JSON.parse(sessionStorage.getItem('fun-chat'));
-  currentUser.login = dataCurrentUser.login;
-  currentUser.password = dataCurrentUser.password;
+  const user: CurrentUser = getUserData();
+  currentUser.login = user.login;
+  currentUser.password = user.password;
   currentUser.isLogined = true;
 
   return currentUser;
@@ -32,7 +33,7 @@ const initApp = () => {
   hashChangeHandler(layout);
 
   if (checkAuth()) {
-    sendMessage(createRequest(setStateAfterReload()));
+    sendMessage(createLoginRequest(setStateAfterReload()));
     subscribeToUpdates(handleSuccess, handleError);
   }
 

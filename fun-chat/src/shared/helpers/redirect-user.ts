@@ -1,9 +1,8 @@
+import type { CurrentUser } from '../types/interfaces';
+import { getUserData } from './get-user-data';
+
 export const checkAuth = () => {
-  const userItem = sessionStorage.getItem('fun-chat');
-  if (userItem == null) {
-    return false;
-  }
-  const user = JSON.parse(userItem);
+  const user: CurrentUser = getUserData();
   return user && user.isLogined;
 };
 

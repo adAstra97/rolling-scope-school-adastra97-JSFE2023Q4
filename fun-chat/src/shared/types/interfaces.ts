@@ -33,7 +33,7 @@ export interface CurrentUser {
 }
 
 export interface ServerRequest {
-  id: `${string}-${string}-${string}-${string}-${string}`;
+  id: `${string}-${string}-${string}-${string}-${string}` | null;
   type: string;
   payload: {
     error?: string;
