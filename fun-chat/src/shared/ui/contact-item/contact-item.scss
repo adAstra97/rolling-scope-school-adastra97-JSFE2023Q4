@@ -18,6 +18,18 @@
     cursor: pointer;
     transition: 0.2s;
 
+    &.active {
+      .status {
+        background-color: $success;
+      }
+    }
+
+    &.inactive {
+      .status {
+        background-color: $danger;
+      }
+    }
+
     &_left {
       display: flex;
       align-items: center;
@@ -32,14 +44,6 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-
-      &.active {
-        background-color: $success;
-      }
-
-      &.inactive {
-        background-color: $danger;
-      }
     }
 
     span {
