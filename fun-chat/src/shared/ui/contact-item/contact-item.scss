@@ -10,6 +10,7 @@
   overflow-y: auto;
   height: 100%;
   padding-left: 0;
+  overflow-x: hidden;
 
   &__item {
     display: flex;
