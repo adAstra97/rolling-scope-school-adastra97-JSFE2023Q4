@@ -1,25 +1,11 @@
 .main {
   width: 90vw;
-  max-width: 1200px;
-  display: grid;
-  grid-template-areas:
-    'header header'
-    'contacts messages'
-    'footer footer';
+  max-width: 1000px;
+  display: flex;
+  flex-direction: column;
+  height: 90svh;
 
-  &__header {
-    grid-area: header;
-  }
-
-  &__contacts {
-    grid-area: contacts;
-  }
-
-  &__messages {
-    grid-area: messages;
-  }
-
-  &__footer {
-    grid-area: footer;
+  &__content {
+    width: 100%;
   }
 }

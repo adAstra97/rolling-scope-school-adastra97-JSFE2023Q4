@@ -3,6 +3,7 @@ import { Login } from 'src/pages/login';
 import { Main } from 'src/pages/main';
 import { checkAuth } from 'src/shared/helpers/redirect-user';
 import type { BaseComponent } from 'src/shared/types/interfaces';
+import { closeConnection, openConnection } from 'src/shared/websocket';
 
 const routes: Record<string, () => HTMLElement | BaseComponent> = {
   login: () => Login(),
@@ -21,5 +22,10 @@ export const hashChangeHandler = (layout: BaseComponent) => {
     const callPage = routes[hash];
     layout.destroyChildren();
     layout.append(callPage());
+  }
+
+  if (hash === 'main' && checkAuth()) {
+    closeConnection();
+    openConnection();
   }
 };

@@ -1,0 +1,9 @@
+.main {
+  &__contacts {
+    height: 75svh;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 35%;
+  }
+}

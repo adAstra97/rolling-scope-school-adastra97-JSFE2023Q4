@@ -21,3 +21,15 @@ export const createLogoutRequest = (user: CurrentUser) => ({
     },
   },
 });
+
+export const getAllAuthUsers = () => ({
+  id: crypto.randomUUID(),
+  type: 'USER_ACTIVE',
+  payload: null,
+});
+
+export const getAllUnauthUsers = () => ({
+  id: crypto.randomUUID(),
+  type: 'USER_INACTIVE',
+  payload: null,
+});

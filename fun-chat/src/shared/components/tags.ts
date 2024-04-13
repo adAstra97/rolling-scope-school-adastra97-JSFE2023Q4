@@ -15,3 +15,5 @@ export const h2 = createTag('h2');
 export const form = createTag<HTMLFormElement>('form');
 export const image = createTag<HTMLImageElement>('img');
 export const a = createTag<HTMLAnchorElement>('a');
+export const ul = createTag<HTMLUListElement>('ul');
+export const li = createTag<HTMLLIElement>('li');

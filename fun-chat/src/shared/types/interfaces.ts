@@ -32,6 +32,11 @@ export interface CurrentUser {
   isLogined: boolean;
 }
 
+export interface User {
+  login: string;
+  isLogined: boolean;
+}
+
 export interface ServerRequest {
   id: `${string}-${string}-${string}-${string}-${string}` | null;
   type: string;
@@ -41,5 +46,6 @@ export interface ServerRequest {
       login: string | null;
       password: string | null;
     };
-  };
+    users?: User[];
+  } | null;
 }
