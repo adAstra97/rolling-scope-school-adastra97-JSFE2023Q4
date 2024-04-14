@@ -37,6 +37,19 @@ export interface User {
   isLogined: boolean;
 }
 
+export interface MessageAnswer {
+  id?: string;
+  from?: string;
+  to: string;
+  text: string;
+  datetime?: number;
+  status?: {
+    isDelivered: boolean;
+    isReaded: boolean;
+    isEdited: boolean;
+  };
+}
+
 export interface ServerRequest {
   id: `${string}-${string}-${string}-${string}-${string}` | null;
   type: string;
@@ -47,5 +60,6 @@ export interface ServerRequest {
       password: string | null;
     };
     users?: User[];
+    message?: MessageAnswer;
   } | null;
 }

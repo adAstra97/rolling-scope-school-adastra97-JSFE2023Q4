@@ -1,8 +1,8 @@
-import { handleError, handleSuccess } from 'src/features/handle-form/handle-form';
 import { createLoginRequest, getAllAuthUsers, getAllUnauthUsers } from '../helpers/create-request';
 import { setStateAfterReload } from '../helpers/set-state-after-reload';
 import type { ServerRequest } from '../types/interfaces';
 import type { CallbackFunction } from '../types/types';
+import { handleError, handleSuccess } from './callbacks';
 
 const API = 'ws://localhost:4000';
 let socket = new WebSocket(API);

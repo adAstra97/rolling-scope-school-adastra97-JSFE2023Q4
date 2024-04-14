@@ -33,3 +33,14 @@ export const getAllUnauthUsers = () => ({
   type: 'USER_INACTIVE',
   payload: null,
 });
+
+export const sendMessageToUser = (to: string, text: string) => ({
+  id: crypto.randomUUID(),
+  type: 'MSG_SEND',
+  payload: {
+    message: {
+      to,
+      text,
+    },
+  },
+});

@@ -1,27 +1,58 @@
 import { isInstanceOf } from 'src/shared/helpers/check-types';
+import { recipientData } from 'src/shared/state';
 import type { BaseComponent } from 'src/shared/types/interfaces';
 
-export const handleChooseUser = (recipientBlock: BaseComponent, event: Event) => {
+const isInputElement = (element: HTMLElement): element is HTMLInputElement => 'value' in element;
+
+const handleDisabledForm = (sendForm: BaseComponent) => {
+  const [messageInput, sendButton] = sendForm.getChildren();
+  messageInput.removeAttribute('disabled');
+  const node = messageInput.getNode();
+
+  if (isInputElement(node)) {
+    node.value = '';
+  }
+
+  node.focus();
+  sendButton.removeAttribute('disabled');
+};
+
+const handleChangeInfoMessage = (infoFirstMessage: BaseComponent) => {
+  // if (messages.getChildren().length === 1) {
+  infoFirstMessage.setTextContent('Write your first message...');
+  // }
+};
+
+const handleChangeDialogHeader = (user: Element, status: BaseComponent, recipient: BaseComponent) => {
+  const text = user.querySelector('span');
+
+  if (user.classList.contains('active')) {
+    status.setTextContent('online');
+    status.removeClass('inactive');
+    status.addClass('active');
+  } else {
+    status.setTextContent('offline');
+    status.removeClass('active');
+    status.addClass('inactive');
+  }
+
+  if (text?.textContent) {
+    recipientData.name = text.textContent;
+    recipient.setTextContent(text.textContent);
+  }
+};
+
+export const handleChooseUser = (dialogMain: BaseComponent, event: Event) => {
   if (!isInstanceOf(event.target, HTMLElement)) return;
 
   const user = event.target.closest('.users__item');
+  const [recipientBlock, messages, sendForm] = dialogMain.getChildren();
   const [recipient, status] = recipientBlock.getChildren();
+  const [infoFirstMessage] = messages.getChildren();
 
   if (user) {
-    const text = user.querySelector('span');
-
-    if (user.classList.contains('active')) {
-      status.setTextContent('online');
-      status.removeClass('inactive');
-      status.addClass('active');
-    } else {
-      status.setTextContent('offline');
-      status.removeClass('active');
-      status.addClass('inactive');
-    }
-
-    if (text?.textContent) {
-      recipient.setTextContent(text.textContent);
-    }
+    handleChangeDialogHeader(user, status, recipient);
+    handleChangeInfoMessage(infoFirstMessage);
+    handleDisabledForm(sendForm);
   }
 };
