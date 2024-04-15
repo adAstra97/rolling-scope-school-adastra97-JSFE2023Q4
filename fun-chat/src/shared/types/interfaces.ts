@@ -37,17 +37,19 @@ export interface User {
   isLogined: boolean;
 }
 
+export interface MessageStatus {
+  isDelivered: boolean;
+  isReaded: boolean;
+  isEdited: boolean;
+}
+
 export interface MessageAnswer {
   id?: string;
   from?: string;
   to: string;
   text: string;
   datetime?: number;
-  status?: {
-    isDelivered: boolean;
-    isReaded: boolean;
-    isEdited: boolean;
-  };
+  status?: MessageStatus;
 }
 
 export interface ServerRequest {

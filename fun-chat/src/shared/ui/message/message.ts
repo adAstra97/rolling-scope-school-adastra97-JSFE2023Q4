@@ -1,11 +1,11 @@
 import { div, span } from 'src/shared/components/tags';
-import type { MessageAnswer, ServerRequest } from 'src/shared/types/interfaces';
+import type { MessageAnswer, MessageStatus, ServerRequest } from 'src/shared/types/interfaces';
 import { currentUser } from 'src/shared/state';
 import { transformToDate } from 'src/shared/helpers/transform-to-date';
 
 import './message.scss';
 
-export const Message = (data: ServerRequest | MessageAnswer) => {
+const extractData = (data: ServerRequest | MessageAnswer) => {
   let id;
   let from;
   let text;
@@ -26,6 +26,30 @@ export const Message = (data: ServerRequest | MessageAnswer) => {
     status = data.status;
   }
 
+  return { id, from, text, datetime, status };
+};
+
+const getStatusText = (status: MessageStatus) => {
+  let changedText = '';
+  if (currentUser.login && status?.isEdited) {
+    changedText = 'Changed';
+  }
+
+  return changedText;
+};
+
+const getDeliveryStatus = (isCurrentUser: boolean, status: MessageStatus) => {
+  let deliveredText = '';
+  if (isCurrentUser) {
+    deliveredText = status?.isDelivered ? 'Delivered' : 'Sended';
+  }
+
+  return deliveredText;
+};
+
+export const Message = (data: ServerRequest | MessageAnswer) => {
+  const { id, from, text, datetime, status } = extractData(data);
+
   const isCurrentUser = from === currentUser.login;
   let senderText = from;
   if (isCurrentUser) {
@@ -33,20 +57,10 @@ export const Message = (data: ServerRequest | MessageAnswer) => {
   }
   const sender = span({ text: senderText });
   const date = span({ text: transformToDate(datetime!) });
-
-  let changedText = '';
-  if (currentUser && status?.isEdited) {
-    changedText = 'Changed';
-  }
-  const isChangedMessage = span({ text: changedText });
-
-  let deliveredText = '';
-  if (isCurrentUser) {
-    deliveredText = status?.isDelivered ? 'Delivered' : 'Sended';
-  }
+  const isChangedMessage = span({ text: status ? getStatusText(status) : undefined });
   const isDeliveredMessage = span({
     className: 'message__delivered',
-    text: deliveredText,
+    text: status ? getDeliveryStatus(isCurrentUser, status) : undefined,
   });
   const messageHeader = div({ className: 'message__header' }, sender, date);
   const messageText = span({ className: 'message__text', text });
