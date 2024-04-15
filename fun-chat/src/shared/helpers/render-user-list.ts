@@ -1,17 +1,19 @@
-import type { CurrentUser, ServerRequest, User } from '../types/interfaces';
+import { sendMessage } from 'src/shared/websocket';
+import type { ServerRequest, User } from '../types/interfaces';
 import { ContactItem } from '../ui/contact-item';
-import { getUserData } from './get-user-data';
+import { fetchMessageHistory } from './create-request';
+import { currentUser } from '../state';
 
 const createUser = (user: User, contactsList: HTMLUListElement) => {
   const li = ContactItem(user.isLogined, user.login);
   const liNode = li.getNode();
   liNode.dataset.login = user.login;
-
   contactsList?.append(liNode);
+
+  sendMessage(fetchMessageHistory(user.login));
 };
 
-const handleUserActive = async (users: User[], contactsList: HTMLUListElement) => {
-  const currentUser: CurrentUser = await getUserData();
+const handleUserActive = (users: User[], contactsList: HTMLUListElement) => {
   const filteredUsers = users.filter((user) => user.login !== currentUser.login);
   filteredUsers.forEach((user) => createUser(user, contactsList));
 };
@@ -51,6 +53,8 @@ const handleUserExternalStatus = (
 };
 
 export const renderUserList = async (data: ServerRequest) => {
+  if (!currentUser.login) return;
+
   const contactsEl = document.querySelector('.main__contacts');
   const contactsList = contactsEl?.querySelector('.users') as HTMLUListElement;
   const dialogHeaderEl = document.querySelector('.dialog__header');

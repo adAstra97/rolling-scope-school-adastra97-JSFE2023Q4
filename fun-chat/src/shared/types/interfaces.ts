@@ -57,9 +57,10 @@ export interface ServerRequest {
     error?: string;
     user?: {
       login: string | null;
-      password: string | null;
+      password?: string | null;
     };
     users?: User[];
     message?: MessageAnswer;
+    messages?: MessageAnswer[];
   } | null;
 }

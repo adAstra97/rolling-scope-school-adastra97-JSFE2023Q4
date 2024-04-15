@@ -6,7 +6,8 @@ export const DialogMain = () => {
   const status = span({ className: 'dialog__header_status' });
   const recipientBlock = div({ className: 'dialog__header' }, recipient, status);
   const infoFirstMessage = span({ className: 'dialog__info', text: 'Select a user to send a message to...' });
-  const messages = div({ className: 'dialog__content' }, infoFirstMessage);
+  const messagesContainer = div({ className: 'dialog__messages' });
+  const messages = div({ className: 'dialog__content' }, infoFirstMessage, messagesContainer);
   const messageInput = input({
     type: 'text',
     name: 'message',

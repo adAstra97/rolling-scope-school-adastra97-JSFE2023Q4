@@ -15,7 +15,7 @@
       max-height: 35px;
       height: 10%;
       display: flex;
-      justify-content: space-between;
+      justify-content: space-around;
       align-items: center;
       border-bottom: 1px solid $light-gray;
       color: $white;
@@ -45,6 +45,13 @@
       &.hidden {
         display: none;
       }
+    }
+
+    &__messages {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
     }
 
     &__content {

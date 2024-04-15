@@ -44,3 +44,13 @@ export const sendMessageToUser = (to: string, text: string) => ({
     },
   },
 });
+
+export const fetchMessageHistory = (login: string) => ({
+  id: crypto.randomUUID(),
+  type: 'MSG_FROM_USER',
+  payload: {
+    user: {
+      login,
+    },
+  },
+});

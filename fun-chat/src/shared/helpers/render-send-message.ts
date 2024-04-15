@@ -1,20 +1,22 @@
 import type { ServerRequest } from '../types/interfaces';
 import { Message } from '../ui/message';
+import { searchDOMDialog } from './search-dom-dialog';
 
-export const renderSendMessage = (data: ServerRequest) => {
-  const dialogContent = document.querySelector('.dialog');
-  const dialogUserName = dialogContent?.querySelector('.dialog__header_name');
-  const dialogMessages = dialogContent?.querySelector('.dialog__content');
-  const infoMessage = dialogMessages?.querySelector('.dialog__info');
-  const messageInput = dialogContent?.querySelector('input');
-  infoMessage?.remove(); // удаляю информацию
+export const renderOneMessage = (data: ServerRequest) => {
+  const { dialogUserName, infoMessage, messagesContainer, messageInput } = searchDOMDialog();
 
-  if (data.payload && data.payload.message) {
-    const message = Message(data.payload.message);
+  const message = Message(data);
 
-    if (dialogUserName?.textContent === data.payload.message.to) {
-      dialogMessages?.append(message.getNode());
-    }
+  if (typeof data.id === 'string') {
+    messagesContainer?.append(message.getNode());
+  } else if (dialogUserName?.textContent === data.payload?.message?.from) {
+    messagesContainer?.append(message.getNode());
+  } else if (dialogUserName?.textContent !== data.payload?.message?.from) {
+    infoMessage?.classList.remove('hidden');
+  }
+
+  if (messagesContainer && messagesContainer.children.length > 0) {
+    infoMessage?.classList.add('hidden');
   }
 
   if (messageInput) {

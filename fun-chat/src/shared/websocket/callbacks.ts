@@ -1,13 +1,20 @@
+import { changeDeliveryStatus } from '../helpers/change-delivery-status';
 import { redirectUser } from '../helpers/redirect-user';
-import { renderSendMessage } from '../helpers/render-send-message';
+import { renderHistory } from '../helpers/render-history';
+import { renderOneMessage } from '../helpers/render-send-message';
 import { renderUserList } from '../helpers/render-user-list';
 import { setNoUserState } from '../helpers/set-no-user-state';
 import { setSessionStorage } from '../helpers/set-session-storage';
+import { recipientData } from '../state';
 import type { ServerRequest } from '../types/interfaces';
 
 export const handleSuccess = (data: ServerRequest) => {
   if (data.type === 'MSG_SEND') {
-    renderSendMessage(data);
+    renderOneMessage(data);
+  } else if (data.type === 'MSG_DELIVER') {
+    changeDeliveryStatus(data);
+  } else if (data.type === 'MSG_FROM_USER' && recipientData.name) {
+    renderHistory(data);
   } else {
     setSessionStorage();
     redirectUser();

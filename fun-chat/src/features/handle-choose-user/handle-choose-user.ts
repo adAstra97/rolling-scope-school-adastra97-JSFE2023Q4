@@ -1,6 +1,8 @@
 import { isInstanceOf } from 'src/shared/helpers/check-types';
+import { fetchMessageHistory } from 'src/shared/helpers/create-request';
 import { recipientData } from 'src/shared/state';
 import type { BaseComponent } from 'src/shared/types/interfaces';
+import { sendMessage } from 'src/shared/websocket';
 
 const isInputElement = (element: HTMLElement): element is HTMLInputElement => 'value' in element;
 
@@ -54,5 +56,6 @@ export const handleChooseUser = (dialogMain: BaseComponent, event: Event) => {
     handleChangeDialogHeader(user, status, recipient);
     handleChangeInfoMessage(infoFirstMessage);
     handleDisabledForm(sendForm);
+    sendMessage(fetchMessageHistory(recipientData.name));
   }
 };
