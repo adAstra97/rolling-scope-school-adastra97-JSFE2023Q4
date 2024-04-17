@@ -3,6 +3,7 @@ import { fetchMessageHistory } from 'src/shared/helpers/create-request';
 import { recipientData } from 'src/shared/state';
 import type { BaseComponent } from 'src/shared/types/interfaces';
 import { sendMessage } from 'src/shared/websocket';
+import { addScrollListener } from '../remove-dividing-line/remove-dividing-line';
 
 const isInputElement = (element: HTMLElement): element is HTMLInputElement => 'value' in element;
 

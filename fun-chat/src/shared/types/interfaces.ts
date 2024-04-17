@@ -46,8 +46,8 @@ export interface MessageStatus {
 export interface MessageAnswer {
   id?: string;
   from?: string;
-  to: string;
-  text: string;
+  to?: string;
+  text?: string;
   datetime?: number;
   status?: MessageStatus;
 }

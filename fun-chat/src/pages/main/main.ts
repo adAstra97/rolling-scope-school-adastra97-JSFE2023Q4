@@ -7,6 +7,7 @@ import { handleSearchUsers } from 'src/features/handle-search-users';
 import { DialogMain } from 'src/shared/ui/dialog-main';
 import { handleChooseUser } from 'src/features/handle-choose-user';
 import { handleSendMessage } from 'src/features/handle-send-message';
+import { addScrollListener, removeDivider } from 'src/features/remove-dividing-line/remove-dividing-line';
 
 import './main.scss';
 
@@ -22,10 +23,12 @@ export const Main = () => {
 
   const [recipientBlock, messages, sendForm] = dialogMain.getChildren();
 
+  // addScrollListener(messages);
   exitButton.addListener('click', handleExit);
   searchInput.addListener('input', (event) => handleSearchUsers(usersList, event));
   usersList.addListener('click', (event) => handleChooseUser(dialogMain, event));
   sendForm.addListener('submit', handleSendMessage);
+  messages.addListener('click', removeDivider);
 
   return div({ className: 'main' }, headerMain, contentMain, footerMain);
 };

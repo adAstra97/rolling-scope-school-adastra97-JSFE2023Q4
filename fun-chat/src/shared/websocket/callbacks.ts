@@ -1,4 +1,5 @@
 import { changeDeliveryStatus } from '../helpers/change-delivery-status';
+import { changeReadStatus } from '../helpers/change-read-status';
 import { redirectUser } from '../helpers/redirect-user';
 import { renderHistory } from '../helpers/render-history';
 import { renderOneMessage } from '../helpers/render-send-message';
@@ -15,6 +16,8 @@ export const handleSuccess = (data: ServerRequest) => {
     changeDeliveryStatus(data);
   } else if (data.type === 'MSG_FROM_USER' && recipientData.name) {
     renderHistory(data);
+  } else if (data.type === 'MSG_READ') {
+    changeReadStatus(data);
   } else {
     setSessionStorage();
     redirectUser();

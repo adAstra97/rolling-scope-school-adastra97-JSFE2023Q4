@@ -54,3 +54,13 @@ export const fetchMessageHistory = (login: string) => ({
     },
   },
 });
+
+export const readMessage = (id: string) => ({
+  id: crypto.randomUUID(),
+  type: 'MSG_READ',
+  payload: {
+    message: {
+      id,
+    },
+  },
+});
