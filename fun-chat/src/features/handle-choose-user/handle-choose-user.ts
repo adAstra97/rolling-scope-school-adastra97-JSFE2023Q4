@@ -20,9 +20,7 @@ const handleDisabledForm = (sendForm: BaseComponent) => {
 };
 
 const handleChangeInfoMessage = (infoFirstMessage: BaseComponent) => {
-  // if (messages.getChildren().length === 1) {
   infoFirstMessage.setTextContent('Write your first message...');
-  // }
 };
 
 const handleChangeDialogHeader = (user: Element, status: BaseComponent, recipient: BaseComponent) => {
