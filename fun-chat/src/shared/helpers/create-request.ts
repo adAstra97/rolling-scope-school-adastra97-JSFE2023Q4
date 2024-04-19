@@ -75,3 +75,13 @@ export const editUserMessage = (id: string, text: string) => ({
     },
   },
 });
+
+export const removeUserMessage = (id: string) => ({
+  id: crypto.randomUUID(),
+  type: 'MSG_DELETE',
+  payload: {
+    message: {
+      id,
+    },
+  },
+});

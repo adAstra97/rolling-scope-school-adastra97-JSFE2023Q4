@@ -67,7 +67,7 @@ export interface ServerRequest {
   } | null;
 }
 
-export interface EditableMessage {
+export interface ChosenMessage {
   isEditable: boolean;
   text: string;
   id: string;

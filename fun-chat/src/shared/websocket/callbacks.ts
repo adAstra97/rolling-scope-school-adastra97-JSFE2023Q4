@@ -1,3 +1,4 @@
+import { changeDeleteStatus } from '../helpers/change-delete-status';
 import { changeDeliveryStatus } from '../helpers/change-delivery-status';
 import { changeEditableStatus } from '../helpers/change-editable-status';
 import { changeReadStatus } from '../helpers/change-read-status';
@@ -21,6 +22,8 @@ export const handleSuccess = (data: ServerRequest) => {
     changeReadStatus(data);
   } else if (data.type === 'MSG_EDIT') {
     changeEditableStatus(data);
+  } else if (data.type === 'MSG_DELETE') {
+    changeDeleteStatus(data);
   } else {
     setSessionStorage();
     redirectUser();

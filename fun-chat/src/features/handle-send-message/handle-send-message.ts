@@ -1,6 +1,6 @@
 import { isInstanceOf } from 'src/shared/helpers/check-types';
 import { editUserMessage, sendMessageToUser } from 'src/shared/helpers/create-request';
-import { editableMessage, recipientData } from 'src/shared/state';
+import { chosenMessage, recipientData } from 'src/shared/state';
 import { sendMessage } from 'src/shared/websocket';
 import { removeDivider } from '../remove-dividing-line/remove-dividing-line';
 
@@ -10,9 +10,9 @@ const serializeForm = (formNode: HTMLFormElement) => {
   const userMessage = entries.message;
 
   if (typeof userMessage === 'string' && userMessage.trim() !== '') {
-    if (editableMessage.isEditable) {
-      sendMessage(editUserMessage(editableMessage.id, userMessage));
-      editableMessage.isEditable = false;
+    if (chosenMessage.isEditable) {
+      sendMessage(editUserMessage(chosenMessage.id, userMessage));
+      chosenMessage.isEditable = false;
     } else {
       sendMessage(sendMessageToUser(recipientData.name, userMessage));
     }

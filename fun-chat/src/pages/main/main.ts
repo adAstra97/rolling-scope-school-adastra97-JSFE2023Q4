@@ -11,6 +11,7 @@ import { removeDivider } from 'src/features/remove-dividing-line/remove-dividing
 import { ContextMenu } from 'src/shared/ui/context-menu';
 import { showContextMenu } from 'src/features/show-context-menu';
 import { handleChangeMessage } from 'src/features/handle-change-message';
+import { handleRemoveMessage } from 'src/features/handle-remove-message';
 
 import './main.scss';
 
@@ -36,6 +37,7 @@ export const Main = () => {
   messages.addListener('touchmove', (event) => removeDivider(event));
   messages.addListener('contextmenu', (event) => showContextMenu(messages, contextMenu, event as MouseEvent));
   changeBtn.addListener('click', handleChangeMessage);
+  removeBtn.addListener('click', handleRemoveMessage);
 
   return div({ className: 'main' }, headerMain, contentMain, contextMenu, footerMain);
 };
