@@ -9,7 +9,7 @@ export const Info = () => {
   const author = a({ href: 'https://github.com/adAstra97', text: 'Author: adAstra97' });
   const returnButton = button({ className: 'button', text: 'Back' });
 
-  returnButton.addListener('click', () => window.history.back());
+  returnButton.addListener('click', () => setTimeout(() => window.history.back(), 0));
 
   return div({ className: 'info' }, title, text, author, returnButton);
 };
