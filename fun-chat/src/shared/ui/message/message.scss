@@ -36,5 +36,9 @@
       max-width: 367px;
       overflow-x: auto;
     }
+
+    &:hover {
+      cursor: pointer;
+    }
   }
 }
