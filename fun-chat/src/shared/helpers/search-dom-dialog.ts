@@ -6,9 +6,5 @@ export const searchDOMDialog = () => {
   const messagesContainer = dialogMessages?.querySelector('.dialog__messages');
   const messageInput = dialogContent?.querySelector('input');
 
-  // if (!isInstanceOf(dialogUserName, HTMLDivElement)) throw new Error('Invalid type');
-  // if (!isInstanceOf(infoMessage, HTMLDivElement)) throw new Error('Invalid type');
-  // if (!isInstanceOf(messagesContainer, HTMLDivElement)) throw new Error('Invalid type');
-
-  return { dialogUserName, infoMessage, messagesContainer, messageInput };
+  return { dialogUserName, dialogMessages, infoMessage, messagesContainer, messageInput };
 };

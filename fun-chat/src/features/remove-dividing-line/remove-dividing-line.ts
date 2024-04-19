@@ -1,8 +1,14 @@
 import { isInstanceOf } from 'src/shared/helpers/check-types';
 import { readMessage } from 'src/shared/helpers/create-request';
+import { searchDOMDialog } from 'src/shared/helpers/search-dom-dialog';
 import { sendMessage } from 'src/shared/websocket';
 
-export const removeDivider = () => {
+export const removeDivider = (event?: Event) => {
+  const { dialogMessages } = searchDOMDialog();
+  if (!isInstanceOf(dialogMessages, HTMLDivElement)) throw new Error('Incorrect type');
+  const isScroll = dialogMessages.scrollHeight > dialogMessages.offsetHeight;
+  if (event && event.type === 'wheel' && !isScroll) return;
+
   let dividingLine = document.querySelector('.divider');
   const originalDividingLine = dividingLine;
 

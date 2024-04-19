@@ -27,9 +27,9 @@ export const Main = () => {
   searchInput.addListener('input', (event) => handleSearchUsers(usersList, event));
   usersList.addListener('click', (event) => handleChooseUser(dialogMain, event));
   sendForm.addListener('submit', handleSendMessage);
-  messages.addListener('click', removeDivider);
-  messages.addListener('wheel', removeDivider);
-  messages.addListener('touchmove', removeDivider);
+  messages.addListener('click', (event) => removeDivider(event));
+  messages.addListener('wheel', (event) => removeDivider(event));
+  messages.addListener('touchmove', (event) => removeDivider(event));
 
   return div({ className: 'main' }, headerMain, contentMain, footerMain);
 };
