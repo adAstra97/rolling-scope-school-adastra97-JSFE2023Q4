@@ -59,7 +59,7 @@ export const Message = (data: ServerRequest | MessageAnswer) => {
   if (isCurrentUser) {
     senderText = 'You';
   }
-  const sender = span({ text: senderText });
+  const sender = span({ className: 'message__sender', text: senderText });
   const date = span({ text: transformToDate(datetime!) });
   const isChangedMessage = span({ text: status ? getStatusText(status) : undefined });
   const isDeliveredMessage = span({

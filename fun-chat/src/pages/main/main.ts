@@ -8,19 +8,23 @@ import { DialogMain } from 'src/shared/ui/dialog-main';
 import { handleChooseUser } from 'src/features/handle-choose-user';
 import { handleSendMessage } from 'src/features/handle-send-message';
 import { removeDivider } from 'src/features/remove-dividing-line/remove-dividing-line';
+import { ContextMenu } from 'src/shared/ui/context-menu';
+import { showContextMenu } from 'src/features/show-context-menu';
 
 import './main.scss';
+import { hideContextMenu } from 'src/features/hide-context-menu';
 
 export const Main = () => {
   const headerMain = HeaderMain();
   const footerMain = FooterMain();
   const contactsMain = ContactsMain();
   const dialogMain = DialogMain();
+  const contextMenu = ContextMenu();
   const [searchInput, usersList] = contactsMain.getChildren();
   const contentMain = div({ className: 'main__content' }, contactsMain, dialogMain);
   const [, , buttons] = headerMain.getChildren();
   const [infoButton, exitButton] = buttons.getChildren();
-
+  const [changeBtn, removeBtn] = contextMenu.getChildren();
   const [recipientBlock, messages, sendForm] = dialogMain.getChildren();
 
   exitButton.addListener('click', handleExit);
@@ -30,6 +34,7 @@ export const Main = () => {
   messages.addListener('click', (event) => removeDivider(event));
   messages.addListener('wheel', (event) => removeDivider(event));
   messages.addListener('touchmove', (event) => removeDivider(event));
+  messages.addListener('contextmenu', (event) => showContextMenu(messages, contextMenu, event as MouseEvent));
 
-  return div({ className: 'main' }, headerMain, contentMain, footerMain);
+  return div({ className: 'main' }, headerMain, contentMain, contextMenu, footerMain);
 };
