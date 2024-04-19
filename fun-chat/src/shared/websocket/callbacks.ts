@@ -1,4 +1,5 @@
 import { changeDeliveryStatus } from '../helpers/change-delivery-status';
+import { changeEditableStatus } from '../helpers/change-editable-status';
 import { changeReadStatus } from '../helpers/change-read-status';
 import { redirectUser } from '../helpers/redirect-user';
 import { renderHistory } from '../helpers/render-history';
@@ -18,6 +19,8 @@ export const handleSuccess = (data: ServerRequest) => {
     renderHistory(data);
   } else if (data.type === 'MSG_READ') {
     changeReadStatus(data);
+  } else if (data.type === 'MSG_EDIT') {
+    changeEditableStatus(data);
   } else {
     setSessionStorage();
     redirectUser();

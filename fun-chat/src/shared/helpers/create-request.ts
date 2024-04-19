@@ -64,3 +64,14 @@ export const readMessage = (id: string) => ({
     },
   },
 });
+
+export const editUserMessage = (id: string, text: string) => ({
+  id: crypto.randomUUID(),
+  type: 'MSG_EDIT',
+  payload: {
+    message: {
+      id,
+      text,
+    },
+  },
+});

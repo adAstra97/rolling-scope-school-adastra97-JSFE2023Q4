@@ -66,3 +66,9 @@ export interface ServerRequest {
     messages?: MessageAnswer[];
   } | null;
 }
+
+export interface EditableMessage {
+  isEditable: boolean;
+  text: string;
+  id: string;
+}

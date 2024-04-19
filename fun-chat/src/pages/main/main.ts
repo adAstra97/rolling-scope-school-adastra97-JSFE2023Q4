@@ -10,9 +10,9 @@ import { handleSendMessage } from 'src/features/handle-send-message';
 import { removeDivider } from 'src/features/remove-dividing-line/remove-dividing-line';
 import { ContextMenu } from 'src/shared/ui/context-menu';
 import { showContextMenu } from 'src/features/show-context-menu';
+import { handleChangeMessage } from 'src/features/handle-change-message';
 
 import './main.scss';
-import { hideContextMenu } from 'src/features/hide-context-menu';
 
 export const Main = () => {
   const headerMain = HeaderMain();
@@ -35,6 +35,7 @@ export const Main = () => {
   messages.addListener('wheel', (event) => removeDivider(event));
   messages.addListener('touchmove', (event) => removeDivider(event));
   messages.addListener('contextmenu', (event) => showContextMenu(messages, contextMenu, event as MouseEvent));
+  changeBtn.addListener('click', handleChangeMessage);
 
   return div({ className: 'main' }, headerMain, contentMain, contextMenu, footerMain);
 };
