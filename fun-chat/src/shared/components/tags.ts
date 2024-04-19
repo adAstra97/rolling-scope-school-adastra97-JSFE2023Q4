@@ -17,3 +17,4 @@ export const image = createTag<HTMLImageElement>('img');
 export const a = createTag<HTMLAnchorElement>('a');
 export const ul = createTag<HTMLUListElement>('ul');
 export const li = createTag<HTMLLIElement>('li');
+export const p = createTag<HTMLParagraphElement>('p');

@@ -1,4 +1,5 @@
 import { handleForm } from 'src/features/handle-form/handle-form';
+import { handleToInfoPage } from 'src/features/handle-to-info-page';
 import { validateForm } from 'src/features/validate-form';
 import { div, h2 } from 'src/shared/components/tags';
 import { setSessionStorage } from 'src/shared/helpers/set-session-storage';
@@ -14,7 +15,7 @@ export const Login = () => {
   passwordInput.addListener('input', () => validateForm(loginForm));
   loginForm.addListener('submit', handleForm);
 
-  // infoButton.addListener('click', navigateToInfoPage);
+  infoButton.addListener('click', handleToInfoPage);
 
   return div({ className: 'login' }, title, loginForm, infoButton);
 };

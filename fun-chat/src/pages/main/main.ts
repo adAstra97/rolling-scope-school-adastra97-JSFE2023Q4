@@ -12,6 +12,7 @@ import { ContextMenu } from 'src/shared/ui/context-menu';
 import { showContextMenu } from 'src/features/show-context-menu';
 import { handleChangeMessage } from 'src/features/handle-change-message';
 import { handleRemoveMessage } from 'src/features/handle-remove-message';
+import { handleToInfoPage } from 'src/features/handle-to-info-page';
 
 import './main.scss';
 
@@ -29,6 +30,7 @@ export const Main = () => {
   const [recipientBlock, messages, sendForm] = dialogMain.getChildren();
 
   exitButton.addListener('click', handleExit);
+  infoButton.addListener('click', handleToInfoPage);
   searchInput.addListener('input', (event) => handleSearchUsers(usersList, event));
   usersList.addListener('click', (event) => handleChooseUser(dialogMain, event));
   sendForm.addListener('submit', handleSendMessage);
