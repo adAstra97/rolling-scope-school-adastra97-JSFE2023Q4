@@ -26,15 +26,10 @@ export type Props<T extends HTMLElement = HTMLElement> = Partial<
   tag?: keyof HTMLElementTagNameMap;
 };
 
-export interface CurrentUser {
-  login: null | string;
-  password: null | string;
-  isLogined: boolean;
-}
-
 export interface User {
   login: string;
-  isLogined: boolean;
+  isLogined?: boolean;
+  password?: string | null;
 }
 
 export interface MessageStatus {
@@ -57,10 +52,7 @@ export interface ServerRequest {
   type: string;
   payload: {
     error?: string;
-    user?: {
-      login: string | null;
-      password?: string | null;
-    };
+    user?: User;
     users?: User[];
     message?: MessageAnswer;
     messages?: MessageAnswer[];

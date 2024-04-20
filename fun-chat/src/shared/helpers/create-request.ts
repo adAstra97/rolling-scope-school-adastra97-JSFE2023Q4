@@ -1,6 +1,6 @@
-import type { CurrentUser } from '../types/interfaces';
+import type { User } from '../types/interfaces';
 
-export const createLoginRequest = (user: CurrentUser) => ({
+export const createLoginRequest = (user: User) => ({
   id: crypto.randomUUID(),
   type: 'USER_LOGIN',
   payload: {
@@ -11,7 +11,7 @@ export const createLoginRequest = (user: CurrentUser) => ({
   },
 });
 
-export const createLogoutRequest = (user: CurrentUser) => ({
+export const createLogoutRequest = (user: User) => ({
   id: null,
   type: 'USER_LOGOUT',
   payload: {

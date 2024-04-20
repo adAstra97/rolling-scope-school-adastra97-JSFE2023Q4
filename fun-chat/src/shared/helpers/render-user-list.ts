@@ -5,7 +5,7 @@ import { fetchMessageHistory } from './create-request';
 import { currentUser } from '../state';
 
 const createUser = (user: User, contactsList: HTMLUListElement) => {
-  const li = ContactItem(user.isLogined, user.login);
+  const li = ContactItem(user.isLogined ?? false, user.login);
   const liNode = li.getNode();
   liNode.dataset.login = user.login;
   contactsList?.append(liNode);
@@ -37,6 +37,11 @@ const handleUserExternalStatus = (
   } else if (userElement && data.type === 'USER_EXTERNAL_LOGIN') {
     contactsList.prepend(userElement);
     userElement.className = 'users__item active';
+  } else {
+    const li = ContactItem(user?.isLogined ?? false, user!.login);
+    const liNode = li.getNode();
+    liNode.dataset.login = user?.login;
+    contactsList?.append(liNode);
   }
 
   if (user?.login === dialogUser?.textContent) {

@@ -27,10 +27,14 @@
     }
 
     img {
-      background-color: $white;
+      background-color: $logo;
       padding: 8px 10px;
       border-radius: 8px;
       max-width: 100px;
+
+      @media (max-width: 500px) {
+        max-width: 50px;
+      }
     }
 
     span {

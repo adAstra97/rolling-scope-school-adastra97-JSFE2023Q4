@@ -12,31 +12,22 @@ import { recipientData } from '../state';
 import type { ServerRequest } from '../types/interfaces';
 
 export const handleSuccess = (data: ServerRequest) => {
-  switch (data.type) {
-    case 'MSG_SEND':
-      renderOneMessage(data);
-      break;
-    case 'MSG_DELIVER':
-      changeDeliveryStatus(data);
-      break;
-    case 'MSG_FROM_USER':
-      if (recipientData.name) {
-        renderHistory(data);
-      }
-      break;
-    case 'MSG_READ':
-      changeReadStatus(data);
-      break;
-    case 'MSG_EDIT':
-      changeEditableStatus(data);
-      break;
-    case 'MSG_DELETE':
-      changeDeleteStatus(data);
-      break;
-    default:
-      setSessionStorage();
-      redirectUser();
-      renderUserList(data);
+  if (data.type === 'MSG_SEND') {
+    renderOneMessage(data);
+  } else if (data.type === 'MSG_DELIVER') {
+    changeDeliveryStatus(data);
+  } else if (data.type === 'MSG_FROM_USER' && recipientData.name) {
+    renderHistory(data);
+  } else if (data.type === 'MSG_READ') {
+    changeReadStatus(data);
+  } else if (data.type === 'MSG_EDIT') {
+    changeEditableStatus(data);
+  } else if (data.type === 'MSG_DELETE') {
+    changeDeleteStatus(data);
+  } else {
+    setSessionStorage();
+    redirectUser();
+    renderUserList(data);
   }
 };
 

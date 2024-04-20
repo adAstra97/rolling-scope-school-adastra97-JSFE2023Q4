@@ -10,9 +10,6 @@
     gap: 20px;
   }
 
-  &__user {
-  }
-
   &__title {
     font-size: 2rem;
     font-weight: 400;
@@ -27,6 +24,11 @@
     .button {
       font-size: 1.6rem;
       min-width: 75px;
+
+      @media (max-width: 500px) {
+        padding: 5px 10px;
+        min-width: 50px;
+      }
     }
   }
 }

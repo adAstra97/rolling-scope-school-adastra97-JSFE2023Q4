@@ -1,8 +1,8 @@
-import type { CurrentUser } from '../types/interfaces';
+import type { User } from '../types/interfaces';
 import { getUserData } from './get-user-data';
 
 export const checkAuth = () => {
-  const user: CurrentUser = getUserData();
+  const user: User = getUserData();
   return user && user.isLogined;
 };
 
