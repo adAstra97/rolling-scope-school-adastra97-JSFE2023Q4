@@ -2,7 +2,7 @@ import { isInstanceOf } from 'src/shared/helpers/check-types';
 import { editUserMessage, sendMessageToUser } from 'src/shared/helpers/create-request';
 import { chosenMessage, recipientData } from 'src/shared/state';
 import { sendMessage } from 'src/shared/websocket';
-import { removeDivider } from '../remove-dividing-line/remove-dividing-line';
+import { removeDivider } from 'src/features/remove-dividing-line';
 
 const serializeForm = (formNode: HTMLFormElement) => {
   const formData = new FormData(formNode);

@@ -1,9 +1,9 @@
-import type { ServerRequest } from '../types/interfaces';
-import { Divider } from '../ui/divider';
-import { Message } from '../ui/message';
-import { isInstanceOf } from './check-types';
-import { scrollHistoryWithUnreadMessage } from './scroll-history-with-unread-message';
-import { searchDOMDialog } from './search-dom-dialog';
+import type { ServerRequest } from 'src/shared/types/interfaces';
+import { Divider } from 'src/shared/ui/divider';
+import { Message } from 'src/shared/ui/message';
+import { isInstanceOf } from 'src/shared/helpers/check-types';
+import { scrollHistoryWithUnreadMessage } from 'src/shared/helpers/scroll-history-with-unread-message';
+import { searchDOMDialog } from 'src/shared/helpers/search-dom-dialog';
 
 const scrollToLastMessage = (messageNode: HTMLDivElement) => {
   messageNode.scrollIntoView({ behavior: 'smooth', block: 'end' });

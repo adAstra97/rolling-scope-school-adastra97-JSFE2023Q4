@@ -1,4 +1,4 @@
-import type { Props, BaseComponent } from '../types/interfaces';
+import type { Props, BaseComponent } from 'src/shared/types/interfaces';
 
 export function createComponent<T extends HTMLElement = HTMLElement>(
   props: Props<T>,

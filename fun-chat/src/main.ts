@@ -1,3 +1,3 @@
-import initApp from './app/app';
+import initApp from 'src/app/app';
 
 window.addEventListener('load', initApp);

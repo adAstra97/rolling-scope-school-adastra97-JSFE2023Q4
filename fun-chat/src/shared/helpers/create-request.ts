@@ -1,4 +1,4 @@
-import type { User } from '../types/interfaces';
+import type { User } from 'src/shared/types/interfaces';
 
 export const createLoginRequest = (user: User) => ({
   id: crypto.randomUUID(),

@@ -1,16 +1,16 @@
-import { changeDeleteStatus } from '../helpers/change-delete-status';
-import { changeDeliveryStatus } from '../helpers/change-delivery-status';
-import { changeEditableStatus } from '../helpers/change-editable-status';
-import { changeReadStatus } from '../helpers/change-read-status';
-import { redirectUser } from '../helpers/redirect-user';
-import { renderHistory } from '../helpers/render-history';
-import { renderOneMessage } from '../helpers/render-send-message';
-import { renderUnreadNumMessagesAfterLoad } from '../helpers/render-unread-messages-num-after-load';
-import { renderUserList } from '../helpers/render-user-list';
-import { setNoUserState } from '../helpers/set-no-user-state';
-import { setSessionStorage } from '../helpers/set-session-storage';
-import { recipientData } from '../state';
-import type { ServerRequest } from '../types/interfaces';
+import { changeDeleteStatus } from 'src/shared/helpers/change-delete-status';
+import { changeDeliveryStatus } from 'src/shared/helpers/change-delivery-status';
+import { changeEditableStatus } from 'src/shared/helpers/change-editable-status';
+import { changeReadStatus } from 'src/shared/helpers/change-read-status';
+import { redirectUser } from 'src/shared/helpers/redirect-user';
+import { renderHistory } from 'src/shared/helpers/render-history';
+import { renderOneMessage } from 'src/shared/helpers/render-send-message';
+import { renderUnreadNumMessagesAfterLoad } from 'src/shared/helpers/render-unread-messages-num-after-load';
+import { renderUserList } from 'src/shared/helpers/render-user-list';
+import { setNoUserState } from 'src/shared/helpers/set-no-user-state';
+import { setSessionStorage } from 'src/shared/helpers/set-session-storage';
+import { recipientData } from 'src/shared/state';
+import type { ServerRequest } from 'src/shared/types/interfaces';
 
 export const handleSuccess = (data: ServerRequest) => {
   if (data.type === 'MSG_SEND') {

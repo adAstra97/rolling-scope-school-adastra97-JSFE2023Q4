@@ -1,5 +1,5 @@
-import type { ServerRequest } from '../types/interfaces';
-import { searchDOMDialog } from './search-dom-dialog';
+import type { ServerRequest } from 'src/shared/types/interfaces';
+import { searchDOMDialog } from 'src/shared/helpers/search-dom-dialog';
 
 export const changeDeleteStatus = (data: ServerRequest) => {
   const { messagesContainer, infoMessage } = searchDOMDialog();

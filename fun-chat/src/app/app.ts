@@ -3,7 +3,7 @@ import { redirectUser } from 'src/shared/helpers/redirect-user';
 import { ModalError } from 'src/shared/ui/modal-error';
 import { closeModalError } from 'src/features/close-error-modal';
 import { ConnectMessage } from 'src/shared/ui/connect-message';
-import { hashChangeHandler } from './navigate/navigate';
+import { hashChangeHandler } from 'src/app/navigate';
 
 import 'node_modules/modern-normalize/modern-normalize.css';
 import './styles/main.scss';

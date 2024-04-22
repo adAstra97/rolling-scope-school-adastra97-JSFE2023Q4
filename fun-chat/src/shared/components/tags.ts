@@ -1,5 +1,5 @@
-import type { BaseComponent, Props } from '../types/interfaces';
-import { createComponent } from './base-component';
+import type { BaseComponent, Props } from 'src/shared/types/interfaces';
+import { createComponent } from 'src/shared/components/base-component';
 
 export function createTag<T extends HTMLElement = HTMLElement>(tag: keyof HTMLElementTagNameMap) {
   return (props: Props<T>, ...children: BaseComponent[]) => createComponent<T>({ ...props, tag }, ...children);

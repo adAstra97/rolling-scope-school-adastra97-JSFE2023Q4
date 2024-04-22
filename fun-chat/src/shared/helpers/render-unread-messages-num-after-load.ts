@@ -1,5 +1,5 @@
-import { currentUser } from '../state';
-import type { ServerRequest } from '../types/interfaces';
+import type { ServerRequest } from 'src/shared/types/interfaces';
+import { currentUser } from 'src/shared/state';
 
 export const renderUnreadNumMessagesAfterLoad = (data: ServerRequest) => {
   const messages = data.payload?.messages;

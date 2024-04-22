@@ -1,5 +1,5 @@
-import type { User } from '../types/interfaces';
-import { getUserData } from './get-user-data';
+import type { User } from 'src/shared/types/interfaces';
+import { getUserData } from 'src/shared/helpers/get-user-data';
 
 export const checkAuth = () => {
   const user: User = getUserData();

@@ -1,8 +1,8 @@
 import { sendMessage } from 'src/shared/websocket';
-import type { ServerRequest, User } from '../types/interfaces';
-import { ContactItem } from '../ui/contact-item';
-import { fetchMessageHistory } from './create-request';
-import { currentUser } from '../state';
+import type { ServerRequest, User } from 'src/shared/types/interfaces';
+import { ContactItem } from 'src/shared/ui/contact-item';
+import { fetchMessageHistory } from 'src/shared/helpers/create-request';
+import { currentUser } from 'src/shared/state';
 
 const createUser = (user: User, contactsList: HTMLUListElement) => {
   const userElement = contactsList.querySelector(`[data-login="${user?.login}"]`);

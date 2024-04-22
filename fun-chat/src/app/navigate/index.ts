@@ -1,1 +1,1 @@
-export { navigate } from './navigate';
+export { hashChangeHandler } from './navigate';

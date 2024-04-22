@@ -1,11 +1,11 @@
-import { createLoginRequest, getAllAuthUsers, getAllUnauthUsers } from '../helpers/create-request';
-import { hideConnectMessage } from '../helpers/hide-connect-message';
-import { checkAuth } from '../helpers/redirect-user';
-import { searchDOMDialog } from '../helpers/search-dom-dialog';
-import { setStateAfterReload } from '../helpers/set-state-after-reload';
-import type { ServerRequest } from '../types/interfaces';
-import type { CallbackFunction } from '../types/types';
-import { handleError, handleSuccess } from './callbacks';
+import { createLoginRequest, getAllAuthUsers, getAllUnauthUsers } from 'src/shared/helpers/create-request';
+import { hideConnectMessage } from 'src/shared/helpers/hide-connect-message';
+import { checkAuth } from 'src/shared/helpers/redirect-user';
+import { searchDOMDialog } from 'src/shared/helpers/search-dom-dialog';
+import { setStateAfterReload } from 'src/shared/helpers/set-state-after-reload';
+import type { ServerRequest } from 'src/shared/types/interfaces';
+import type { CallbackFunction } from 'src/shared/types/types';
+import { handleError, handleSuccess } from 'src/shared/websocket/callbacks';
 
 const API = 'ws://localhost:4000';
 let socket = new WebSocket(API);

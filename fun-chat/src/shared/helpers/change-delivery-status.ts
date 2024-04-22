@@ -1,4 +1,4 @@
-import type { ServerRequest } from '../types/interfaces';
+import type { ServerRequest } from 'src/shared/types/interfaces';
 
 export const changeDeliveryStatus = (data: ServerRequest) => {
   const messageId = data.payload?.message?.id;

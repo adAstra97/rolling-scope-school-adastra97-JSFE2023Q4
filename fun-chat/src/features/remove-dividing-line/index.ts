@@ -1,1 +1,1 @@
-export { removeDividingLine } from './remove-dividing-line';
+export { removeDivider } from './remove-dividing-line';
