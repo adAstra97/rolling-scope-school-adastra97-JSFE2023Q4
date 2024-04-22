@@ -23,6 +23,7 @@ export const renderHistory = (data: ServerRequest) => {
 
   if (!isInstanceOf(messagesContainer, HTMLDivElement)) throw new Error('Invalid type');
   if (messagesContainer) messagesContainer.innerHTML = '';
+  if (dialogUserName && dialogUserName.textContent === '') return;
 
   messages?.forEach((message) => {
     messageNode = Message(message).getNode();

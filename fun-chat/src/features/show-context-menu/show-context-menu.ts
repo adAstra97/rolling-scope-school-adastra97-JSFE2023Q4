@@ -1,5 +1,5 @@
 import { isInstanceOf } from 'src/shared/helpers/check-types';
-import { chosenMessage } from 'src/shared/state';
+import { chosenMessage, currentUser } from 'src/shared/state';
 import type { BaseComponent } from 'src/shared/types/interfaces';
 
 export const showContextMenu = (messages: BaseComponent, contextMenu: BaseComponent, event: MouseEvent) => {
@@ -11,7 +11,12 @@ export const showContextMenu = (messages: BaseComponent, contextMenu: BaseCompon
     const message = event.target.closest('.message');
     const sender = message?.querySelector('.message__sender');
     const messageText = message?.querySelector('.message__text');
-    if (message && sender?.textContent === 'You' && messageText?.textContent && isInstanceOf(message, HTMLElement)) {
+    if (
+      message &&
+      sender?.textContent === currentUser.login &&
+      messageText?.textContent &&
+      isInstanceOf(message, HTMLElement)
+    ) {
       chosenMessage.text = messageText.textContent;
       chosenMessage.id = message.dataset.id || '';
       contextMenuNode.style.display = 'flex';

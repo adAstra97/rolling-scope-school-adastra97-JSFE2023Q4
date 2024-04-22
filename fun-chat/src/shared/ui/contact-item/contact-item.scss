@@ -7,7 +7,8 @@
   color: $white;
   list-style: none;
   font-size: 1.6rem;
-  overflow-y: auto;
+  overflow-y: scroll;
+  padding-right: 10px;
   height: 100%;
   padding-left: 0;
   overflow-x: hidden;
@@ -35,6 +36,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      width: 90%;
     }
 
     &:hover {
@@ -47,10 +49,14 @@
       border-radius: 50%;
     }
 
-    span {
+    .username {
+      width: 70%;
+      overflow: hidden;
     }
 
     .num-messages {
+      font-size: 1.4rem;
+      color: $danger;
     }
   }
 }

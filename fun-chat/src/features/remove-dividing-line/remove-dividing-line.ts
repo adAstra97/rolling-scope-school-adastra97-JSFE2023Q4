@@ -1,7 +1,14 @@
 import { isInstanceOf } from 'src/shared/helpers/check-types';
 import { readMessage } from 'src/shared/helpers/create-request';
 import { searchDOMDialog } from 'src/shared/helpers/search-dom-dialog';
+import { recipientData } from 'src/shared/state';
 import { sendMessage } from 'src/shared/websocket';
+
+const removeUnreadMessageNum = () => {
+  const contactEl = document.querySelector(`[data-login="${recipientData.name}"]`);
+  const numMessages = contactEl?.querySelector('.num-messages');
+  if (numMessages) numMessages.textContent = '';
+};
 
 export const removeDivider = (event?: Event) => {
   const { dialogMessages } = searchDOMDialog();
@@ -30,5 +37,8 @@ export const removeDivider = (event?: Event) => {
     });
   }
 
-  if (originalDividingLine) originalDividingLine.remove();
+  if (originalDividingLine) {
+    originalDividingLine.remove();
+    removeUnreadMessageNum();
+  }
 };

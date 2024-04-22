@@ -2,23 +2,34 @@
 
 .main {
   &__header {
-    display: flex;
+    display: grid;
+    grid-template-areas: 'user title buttons';
     align-items: center;
     justify-content: space-between;
     font-size: 1.8rem;
     color: $violet;
     gap: 20px;
+
+    @media (max-width: 660px) {
+      grid-template-areas: 'title buttons' 'user user';
+    }
+  }
+
+  &__user {
+    grid-area: user;
   }
 
   &__title {
     font-size: 2rem;
     font-weight: 400;
+    grid-area: title;
     text-transform: uppercase;
     font-family: 'Montserrat', sans-serif;
   }
 
   &__buttons {
     display: flex;
+    grid-area: buttons;
     gap: 10px;
 
     .button {

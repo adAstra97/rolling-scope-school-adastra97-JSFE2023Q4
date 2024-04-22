@@ -5,6 +5,8 @@ import { fetchMessageHistory } from './create-request';
 import { currentUser } from '../state';
 
 const createUser = (user: User, contactsList: HTMLUListElement) => {
+  const userElement = contactsList.querySelector(`[data-login="${user?.login}"]`);
+  if (userElement) return;
   const li = ContactItem(user.isLogined ?? false, user.login);
   const liNode = li.getNode();
   liNode.dataset.login = user.login;
@@ -61,6 +63,7 @@ export const renderUserList = async (data: ServerRequest) => {
   if (!currentUser.login) return;
 
   const contactsEl = document.querySelector('.main__contacts');
+  if (!contactsEl) return;
   const contactsList = contactsEl?.querySelector('.users') as HTMLUListElement;
   const dialogHeaderEl = document.querySelector('.dialog__header');
   const dialogUser = dialogHeaderEl?.querySelector('.dialog__header_name') as HTMLSpanElement;

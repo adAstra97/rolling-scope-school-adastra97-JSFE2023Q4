@@ -12,5 +12,9 @@
     justify-content: space-between;
     align-items: center;
     min-height: 75svh;
+
+    @media (max-width: 660px) {
+      min-height: 70svh;
+    }
   }
 }

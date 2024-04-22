@@ -9,6 +9,14 @@ const scrollToLastMessage = (messageNode: HTMLDivElement) => {
   messageNode.scrollIntoView({ behavior: 'smooth', block: 'end' });
 };
 
+const addUnreadMessageNum = (from: string | undefined) => {
+  const contactEl = document.querySelector(`[data-login="${from}"]`);
+  const numMessages = contactEl?.querySelector('.num-messages');
+  if (numMessages && numMessages.textContent !== null) {
+    numMessages.textContent = (+numMessages.textContent + 1).toString();
+  }
+};
+
 const addDivider = (messagesContainer: HTMLDivElement) => {
   const dividerEl = document.querySelector('.divider') as HTMLDivElement;
   if (!dividerEl) {
@@ -24,6 +32,10 @@ export const renderOneMessage = (data: ServerRequest) => {
 
   const message = Message(data);
   const messageNode = message.getNode();
+
+  if (!data.id) {
+    addUnreadMessageNum(data.payload?.message?.from);
+  }
 
   if (typeof data.id === 'string' && messagesContainer) {
     messagesContainer.append(messageNode);

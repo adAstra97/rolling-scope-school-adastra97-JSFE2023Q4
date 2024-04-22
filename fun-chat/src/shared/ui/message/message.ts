@@ -57,7 +57,7 @@ export const Message = (data: ServerRequest | MessageAnswer) => {
   const isCurrentUser = from === currentUser.login;
   let senderText = from;
   if (isCurrentUser) {
-    senderText = 'You';
+    senderText = currentUser.login;
   }
   const sender = span({ className: 'message__sender', text: senderText });
   const date = span({ text: transformToDate(datetime!) });

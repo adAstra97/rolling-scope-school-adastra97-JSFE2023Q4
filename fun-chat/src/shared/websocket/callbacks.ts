@@ -5,6 +5,7 @@ import { changeReadStatus } from '../helpers/change-read-status';
 import { redirectUser } from '../helpers/redirect-user';
 import { renderHistory } from '../helpers/render-history';
 import { renderOneMessage } from '../helpers/render-send-message';
+import { renderUnreadNumMessagesAfterLoad } from '../helpers/render-unread-messages-num-after-load';
 import { renderUserList } from '../helpers/render-user-list';
 import { setNoUserState } from '../helpers/set-no-user-state';
 import { setSessionStorage } from '../helpers/set-session-storage';
@@ -18,6 +19,9 @@ export const handleSuccess = (data: ServerRequest) => {
     changeDeliveryStatus(data);
   } else if (data.type === 'MSG_FROM_USER' && recipientData.name) {
     renderHistory(data);
+    renderUnreadNumMessagesAfterLoad(data);
+  } else if (data.type === 'MSG_FROM_USER' && !recipientData.name) {
+    renderUnreadNumMessagesAfterLoad(data);
   } else if (data.type === 'MSG_READ') {
     changeReadStatus(data);
   } else if (data.type === 'MSG_EDIT') {

@@ -1,6 +1,6 @@
 import type { ChosenMessage, User } from '../types/interfaces';
 
-export const currentUser: User = { login: null, password: null, isLogined: false };
+export const currentUser: User = { login: '', password: null, isLogined: false };
 export const recipientData: { name: string } = {
   name: '',
 };

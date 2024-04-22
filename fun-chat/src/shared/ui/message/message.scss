@@ -21,6 +21,12 @@
     background-color: $dark-gray;
     padding: 5px;
 
+    &__header {
+      @media (max-width: 770px) {
+        flex-direction: column;
+      }
+    }
+
     &__header,
     &__footer {
       display: flex;

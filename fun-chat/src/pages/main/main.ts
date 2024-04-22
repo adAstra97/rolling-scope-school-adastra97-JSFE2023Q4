@@ -27,7 +27,7 @@ export const Main = () => {
   const [, , buttons] = headerMain.getChildren();
   const [infoButton, exitButton] = buttons.getChildren();
   const [changeBtn, removeBtn] = contextMenu.getChildren();
-  const [recipientBlock, messages, sendForm] = dialogMain.getChildren();
+  const [, messages, sendForm] = dialogMain.getChildren();
 
   exitButton.addListener('click', handleExit);
   infoButton.addListener('click', handleToInfoPage);
