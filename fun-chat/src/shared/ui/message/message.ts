@@ -40,12 +40,10 @@ const getStatusText = (status: MessageStatus) => {
 
 const getDeliveryStatus = (isCurrentUser: boolean, status: MessageStatus) => {
   let deliveredText = '';
-  if (isCurrentUser) {
-    if (status?.isReaded) {
-      deliveredText = 'Read';
-    } else {
-      deliveredText = status?.isDelivered ? 'Delivered' : 'Sended';
-    }
+  if (isCurrentUser && status?.isReaded) {
+    deliveredText = 'Read';
+  } else {
+    deliveredText = status?.isDelivered ? 'Delivered' : 'Sended';
   }
 
   return deliveredText;

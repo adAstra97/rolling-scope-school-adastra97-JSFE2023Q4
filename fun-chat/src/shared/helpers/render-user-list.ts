@@ -46,15 +46,13 @@ const handleUserExternalStatus = (
     contactsList?.append(liNode);
   }
 
-  if (user?.login === dialogUser?.textContent) {
-    if (dialogStatus) {
-      if (data.type === 'USER_EXTERNAL_LOGOUT') {
-        dialogStatus.textContent = 'offline';
-        dialogStatus.className = 'dialog__header_status inactive';
-      } else if (data.type === 'USER_EXTERNAL_LOGIN') {
-        dialogStatus.textContent = 'online';
-        dialogStatus.className = 'dialog__header_status active';
-      }
+  if (user?.login === dialogUser?.textContent && dialogStatus) {
+    if (data.type === 'USER_EXTERNAL_LOGOUT') {
+      dialogStatus.textContent = 'offline';
+      dialogStatus.className = 'dialog__header_status inactive';
+    } else if (data.type === 'USER_EXTERNAL_LOGIN') {
+      dialogStatus.textContent = 'online';
+      dialogStatus.className = 'dialog__header_status active';
     }
   }
 };

@@ -6,10 +6,8 @@ export const changeDeleteStatus = (data: ServerRequest) => {
   const messageId = data.payload?.message?.id;
   const messageEl = document.querySelector(`[data-id="${messageId}"]`);
   const messageStatusEl = messageEl?.querySelector('.message__delivered');
-  if (messageStatusEl?.textContent !== 'Read') {
-    if (!data.id) {
-      window.location.reload();
-    }
+  if (messageStatusEl?.textContent !== 'Read' && !data.id) {
+    window.location.reload();
   }
 
   messageEl?.closest('.message-container')?.remove();

@@ -13,26 +13,29 @@ import { recipientData } from 'src/shared/state';
 import type { ServerRequest } from 'src/shared/types/interfaces';
 
 export const handleSuccess = (data: ServerRequest) => {
-  if (data.type === 'MSG_SEND') {
-    renderOneMessage(data);
-  } else if (data.type === 'MSG_DELIVER') {
-    changeDeliveryStatus(data);
-  } else if (data.type === 'MSG_FROM_USER' && recipientData.name) {
-    renderHistory(data);
-    renderUnreadNumMessagesAfterLoad(data);
-  } else if (data.type === 'MSG_FROM_USER' && !recipientData.name) {
-    renderUnreadNumMessagesAfterLoad(data);
-  } else if (data.type === 'MSG_READ') {
-    changeReadStatus(data);
-  } else if (data.type === 'MSG_EDIT') {
-    changeEditableStatus(data);
-  } else if (data.type === 'MSG_DELETE') {
-    changeDeleteStatus(data);
-  } else {
-    setSessionStorage();
-    redirectUser();
-    renderUserList(data);
-  }
+  const actions: Record<string, () => void> = {
+    MSG_SEND: () => renderOneMessage(data),
+    MSG_DELIVER: () => changeDeliveryStatus(data),
+    MSG_FROM_USER: () => {
+      if (recipientData.name) {
+        renderHistory(data);
+        renderUnreadNumMessagesAfterLoad(data);
+      } else {
+        renderUnreadNumMessagesAfterLoad(data);
+      }
+    },
+    MSG_READ: () => changeReadStatus(data),
+    MSG_EDIT: () => changeEditableStatus(data),
+    MSG_DELETE: () => changeDeleteStatus(data),
+    default: () => {
+      setSessionStorage();
+      redirectUser();
+      renderUserList(data);
+    },
+  };
+
+  const action = actions[data.type] || actions.default;
+  action();
 };
 
 export const handleError = (error: ServerRequest) => {

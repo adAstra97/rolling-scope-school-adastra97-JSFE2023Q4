@@ -13,12 +13,10 @@ const initApp = () => {
   const modalError = ModalError();
   const connectMessage = ConnectMessage();
   const { modal, okButton } = modalError;
-  const modalErrorNode = modalError.modal.getNode();
-  const connectMessageNode = connectMessage.getNode();
-  const layoutNode = layout.getNode();
-  document.body.append(layoutNode);
-  document.body.append(modalErrorNode);
-  document.body.append(connectMessageNode);
+  const modalErrorEl = modal.getNode();
+  const connectMessageEl = connectMessage.getNode();
+  const layoutEl = layout.getNode();
+  document.body.append(modalErrorEl, connectMessageEl, layoutEl);
   hashChangeHandler(layout);
 
   window.addEventListener('hashchange', () => hashChangeHandler(layout));

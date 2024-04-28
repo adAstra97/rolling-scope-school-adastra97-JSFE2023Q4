@@ -11,10 +11,12 @@ const routes: Record<string, () => HTMLElement | BaseComponent> = {
   info: () => Info(),
 };
 
+const isAuth = (hash: string) => hash !== 'info' && (!window.location.hash || !checkAuth());
+
 export const hashChangeHandler = (layout: BaseComponent) => {
   const hash = window.location.hash.slice(1);
 
-  if (hash !== 'info' && (!window.location.hash || !checkAuth())) {
+  if (isAuth(hash)) {
     window.location.hash = '#login';
   }
 
